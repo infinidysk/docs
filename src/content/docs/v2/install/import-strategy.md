@@ -16,6 +16,10 @@ Categories owned by a music or book Arr always hand off as symlinks.
 
 STRM needs a [public URL](/v2/operate/reverse-proxy/#public-url) that your media server can reach, because every `.strm` file points to it.
 
+**Shared group.** When infinidysk and the Arr run as different users, use a trusted shared numeric group and set the infinidysk service umask to `0002` or `0007`. Choose `0007` to grant the group write access while keeping other users out (`UMask=0007` in a systemd service). If new handoffs already have the shared group, no setgid change is needed. Otherwise, make the parent directory group-owned by the shared group and set its setgid bit so new children inherit that group. Apply this to existing category directories too if new jobs below them would otherwise get the wrong group. Setgid controls group inheritance, not write access.
+
+**On upgrade.** Changing the service umask does not change existing directories. For each existing category owned by the shared group that already grants group search but lacks group write, run `chmod g+w "$category_dir"` once as the directory owner or administrator, with `category_dir` set to that category's full path. The Arr then has the source-directory permissions to remove an empty job folder. For jobs already pending, check group write and search on the job and nested directories as well. Do not recursively change the whole tree.
+
 ## Switching strategy
 
 Switching needs [library folders](/v2/operate/library-folders/), so infinidysk can find the files to convert.
