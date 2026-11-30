@@ -6,7 +6,7 @@ description: Set up a new infinidysk 2.x install from a Compose file and secret 
 This page sets up a new 2.x install without the web UI. The Compose file and secret files create the admin account, the providers, the Arr instances and the delivery settings. A restart keeps the same settings, IDs and password.
 
 :::note[Needs a newer build]
-This needs the `edge` image built after [infinidysk#1970](https://github.com/infinidysk/infinidysk/pull/1970) merged, or the next beta. Older builds ignore the admin account variables and `_FILE` names.
+This needs 2.0.0-beta.12 or later. Older builds ignore the admin account variables and `_FILE` names.
 :::
 
 Read [Run with Docker](/v2/install/docker/) first for the volumes, `/dev/fuse` and the mount. This page adds only the deployment inputs. [Environment variables](/v2/reference/environment/) lists every setting.

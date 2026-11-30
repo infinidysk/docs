@@ -3,10 +3,6 @@ title: Environment variables
 description: Every environment variable infinidysk 2.x reads, including the INFINIDYSK__ variables that set any setting from Docker Compose.
 ---
 
-:::caution[Subject to change during the beta]
-2.x is in beta. Variable names, value formats and defaults on this page may change between beta releases without a migration. Check this page when you update the image.
-:::
-
 There are two kinds of variables:
 
 - **Startup variables** (`INFINIDYSK_LISTEN`, `PUID`, …) are read once when the process starts. They are not settings and cannot be changed in the UI.
