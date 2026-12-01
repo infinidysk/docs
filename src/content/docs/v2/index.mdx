@@ -1,14 +1,14 @@
 ---
 title: infinidysk 2.x, rewritten in Rust
-description: The Rust rewrite of infinidysk (formerly NzbDAV). In beta, with a built-in FUSE mount, lower CPU and memory use, and a one-step upgrade from 1.x.
+description: The Rust rewrite of infinidysk (formerly NzbDAV), with a built-in FUSE mount, lower CPU and memory use, and a one-step upgrade from 1.x.
 ---
 
 import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 infinidysk 2.x is infinidysk (formerly NzbDAV) rewritten from scratch in Rust. It keeps what Sonarr, Radarr and your media server talk to (the SABnzbd API and the WebDAV paths) and replaces everything behind it with one native binary.
 
-<Aside type="caution" title="Beta">
-2.x is in beta. Expect bugs, and keep your 1.x install and its config until you are happy. 1.x stays supported with bug fixes while 2.x matures. The source code is on [GitHub](https://github.com/infinidysk/infinidysk).
+<Aside type="note" title="Coming from 1.x?">
+Keep your 1.x install and its config until you are happy with 2.x. 1.x stays supported with bug fixes. The source code is on [GitHub](https://github.com/infinidysk/infinidysk).
 </Aside>
 
 ## Start here
@@ -43,8 +43,10 @@ Some 1.x features are not in 2.x yet. [What's new in 2.x](/v2/whats-new/) lists 
 
 | Tag | What it is |
 |-----|------------|
-| `edge` | The latest 2.x build, updated with every change. The docs use this tag during the beta. |
-| `v2.0.0-beta.N` | One beta release. |
+| `latest` | The newest stable 2.x release. The docs use this tag. |
+| `2` | The newest stable 2.x release. It never moves to another major version. |
+| `v2.x.y` | One release. |
+| `edge` | The newest 2.x release of any kind, so it can be a pre-release. Installs from before 2.0 use it. |
 | `sha-<commit>` | One exact build, for reproducing a bug. |
 
-There is no `latest` tag on purpose, so nothing upgrades onto a pre-release by accident. When 2.0 ships it moves to the main `infinidysk` image and this one stops updating.
+2.x keeps the `infinidysk-next` image name. `ghcr.io/infinidysk/infinidysk` is 1.x, and its `latest` tag stays on 1.x, so no 1.x install moves to 2.x by accident. To move, follow [Upgrade from 1.x](/v2/upgrade/).

@@ -10,7 +10,7 @@ This sets up a new 2.x install. Coming from 1.x? Follow [Upgrade from 1.x](/v2/u
 ```yaml
 services:
   infinidysk:
-    image: ghcr.io/infinidysk/infinidysk-next:edge
+    image: ghcr.io/infinidysk/infinidysk-next:latest
     container_name: infinidysk
     restart: unless-stopped
     # pid: host # optional: name the processes that read the mount, see Logs and traces
@@ -32,7 +32,7 @@ services:
       - apparmor:unconfined
 ```
 
-`edge` follows the latest 2.x build. There is no `latest` tag until 2.0 ships.
+`latest` follows the newest 2.x release. To stay on one release, use its `v2.x.y` tag; see [Image](/v2/#image).
 
 ## First start
 
