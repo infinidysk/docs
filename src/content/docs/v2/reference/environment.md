@@ -191,6 +191,11 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `network.public_url` | empty | `http://` or `https://` address Arrs and media servers use. Required for STRM. See [Reverse proxy](/v2/operate/reverse-proxy/#public-url). |
 | `network.trusted_proxies` | every loopback, private and link-local range | JSON list of addresses or CIDR ranges whose `X-Forwarded-For` header is trusted. |
 | `network.download_limit_mb_per_s` | no limit | 1–12500. One cap in MB/s on downloads from all providers together. Serving files is not limited. |
+| `network.provider_proxy.enabled` | `false` | `true` or `false`. Sends every Usenet provider connection through a SOCKS5 proxy. Arr and webhook traffic never use it. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| `network.provider_proxy.host` | empty | Host name or IP address, without a scheme or port. Required when the proxy is on. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| `network.provider_proxy.port` | `1080` | 1–65535. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| `network.provider_proxy.username` | empty | Text, at most 255 bytes. Set with the password, or leave both empty. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| `network.provider_proxy.password` | empty | Text, at most 255 bytes. Sent only to the host and port it was saved for. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 
 ### Providers (`providers`)
 
