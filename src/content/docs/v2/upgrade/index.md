@@ -30,7 +30,7 @@ The upgrade imports 1.x installs on PostgreSQL too. 2.x reads the 1.x database a
 2. Optional dry run. This prints what will be carried over, what will not, and why, without importing anything:
 
    ```sh
-   docker run --rm -v ./config-2.0:/config ghcr.io/infinidysk/infinidysk-next:latest import-report
+   docker run --rm -v ./config-2.0:/config ghcr.io/infinidysk/infinidysk-next:edge import-report
    ```
 
 3. Note the time zone 1.x ran in. 2.x needs the same `TZ`: 1.x stored local times, so a different zone shifts every file date, and media servers may then re-read your whole library.
