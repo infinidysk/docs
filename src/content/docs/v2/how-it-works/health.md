@@ -41,7 +41,7 @@ A broken file no Arr imported (unowned) is deleted by default. Installs upgraded
 
 ## Order of work
 
-Health work runs in this order: playback rechecks, due repairs and hidden-file follow-ups, unchecked files, rechecks you start, then routine checks. A large backlog of new files does not delay repairs. The schedule on the Health page shows work due now in the same order, then later work by due time.
+Health work runs in this order: playback rechecks, due repairs, due confirming checks of suspect files and hidden-file follow-ups, unchecked files, rechecks you start, then routine checks. A large backlog of new files does not delay repairs, or the second check that confirms damage. The schedule on the Health page shows work due now in the same order, then later work by due time.
 
 ## PAR2 repair
 
