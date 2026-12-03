@@ -51,6 +51,10 @@ With rootless Docker, container root and `SYS_ADMIN` do not grant host-root perm
 
 `FUSE kernel limits` reports a one-time reading after the app's tuning attempts. It may precede a host service's update. infinidysk does not reread these limits or monitor that service, so confirm external tuning from the live kernel values and the service's own status. A startup warning does not prove external tuning failed. [Readahead volume](/v2/install/docker/#readahead-volume) explains the rootful bind mount.
 
+## Sign-in says to try again later
+
+**Too many failed sign-ins; try again in …** means this client entered a wrong password too often. Wait the time shown, then sign in with the right password. See [Wrong passwords](/v2/operate/reverse-proxy/#wrong-passwords).
+
 ## 2.x started empty after the upgrade
 
 2.x imports when it finds a 1.x database: `/config/db.sqlite`, or a PostgreSQL database named by `DATABASE_PROVIDER` and `DATABASE_CONNECTION_STRING` (or by `/config/db-contract.json`). Without either, usually because of a wrong config bind, it starts as a new install. Run [`import-report`](/v2/upgrade/#steps) against the same directory: it says `no C# database` in that case. Stop 2.x, fix the bind, and start again on a fresh copy of the 1.x config. For 1.x on PostgreSQL, see [Upgrade from 1.x on PostgreSQL](/v2/upgrade/postgresql/).
