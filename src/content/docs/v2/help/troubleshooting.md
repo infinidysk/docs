@@ -43,13 +43,31 @@ The Arr says the path does not exist, the folder is not writable, or access is d
 
 ## Warning: FUSE readahead stays at the kernel default
 
-This section also covers `FUSE readahead could not be set from this process` and `FUSE background limits could not all be set from this process`. These warnings describe infinidysk's own tuning attempts, not a failed mount. Without tuning, smaller kernel limits can reduce read throughput.
+This section also covers `FUSE readahead could not be set from this process`. The warning describes infinidysk's own tuning attempt, not a failed mount. At the kernel's default of 128 KB, read throughput can be lower.
 
-With rootful Docker, add `/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw` for readahead, as in the [compose file](/v2/install/docker/#compose-file). Background tuning needs accessible, writable fusectl connection files; the container uses `SYS_ADMIN` to attempt a fusectl mount when necessary.
+With rootful Docker, add `/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw` for readahead, as in the [compose file](/v2/install/docker/#compose-file).
 
-With rootless Docker, container root and `SYS_ADMIN` do not grant host-root permissions. A `:rw` bind does not make host-root-owned sysfs files writable by the container. Do not add it solely to silence this warning. The fusectl connection files may also be unavailable in the container. A host administrator can manage these limits from a context that can access and write the live kernel objects: BDI `read_ahead_kb` and the matching fusectl connection's `max_background` and `congestion_threshold`. Recheck the connection and values after each remount.
+With rootless Docker, container root and `SYS_ADMIN` do not grant host-root permissions. A `:rw` bind does not make host-root-owned sysfs files writable by the container. Do not add it solely to silence this warning. A host administrator can set the mount's BDI `read_ahead_kb` from the host. Recheck the value after each remount.
 
-`FUSE kernel limits` reports a one-time reading after the app's tuning attempts. It may precede a host service's update. infinidysk does not reread these limits or monitor that service, so confirm external tuning from the live kernel values and the service's own status. A startup warning does not prove external tuning failed. [Readahead volume](/v2/install/docker/#readahead-volume) explains the rootful bind mount.
+`FUSE kernel limits` reports a one-time reading after the app's tuning attempt. It may precede a host service's update. infinidysk does not reread these limits or monitor that service, so confirm external tuning from the live kernel values and the service's own status. A startup warning does not prove external tuning failed. [Readahead volume](/v2/install/docker/#readahead-volume) explains the rootful bind mount.
+
+## Warning: FUSE background limits are below the configured ones
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+infinidysk gives the kernel its background limits when it mounts: `performance.fuse_max_background` from the performance preset, and a congestion threshold of three quarters of it. They hold from the first read and need no writable fusectl, so they also apply in rootless Docker or Podman and in unprivileged LXC. Older versions wrote them through fusectl after the mount and logged `FUSE background limits could not all be set from this process` when they could not.
+
+This warning means the kernel kept lower limits, which can slow playback. It shows the requested and the actual values.
+
+Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and `max_user_congthresh` parameters of the `fuse` kernel module. When these caps cause the gap, the warning names them. They are module parameters under `/sys/module/fuse/parameters`, not sysctls. Their defaults grow with the host's memory. To fix it, do one of these:
+
+- With rootful Docker, keep `cap_add: [SYS_ADMIN]`, as in the [compose file](/v2/install/docker/#compose-file). The caps then do not apply.
+- On the host, raise both parameters above the requested values, then restart infinidysk so it mounts again:
+
+  ```sh
+  echo 1024 | sudo tee /sys/module/fuse/parameters/max_user_bgreq
+  echo 768 | sudo tee /sys/module/fuse/parameters/max_user_congthresh
+  ```
 
 ## Sign-in says to try again later
 

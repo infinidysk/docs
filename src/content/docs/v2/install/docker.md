@@ -74,7 +74,7 @@ The value comes from the preset under Settings > Platform > Performance, or from
 
 If infinidysk cannot write the readahead setting, it logs `FUSE readahead could not be set from this process` (older versions say `FUSE readahead stays at the kernel default`). The mount still works, but this warning does not establish whether an external service tunes it later.
 
-The bind-mount advice above assumes rootful Docker. Rootless Docker may lack access to host-owned tuning files and fusectl even with `SYS_ADMIN`. See [FUSE tuning warnings](/v2/help/troubleshooting/#warning-fuse-readahead-stays-at-the-kernel-default) for rootless limitations and external tuning.
+The bind-mount advice above assumes rootful Docker. Rootless Docker may lack access to host-owned tuning files even with `SYS_ADMIN`. The background limits do not need this volume: infinidysk sets them when it mounts. See [FUSE tuning warnings](/v2/help/troubleshooting/#warning-fuse-readahead-stays-at-the-kernel-default) for rootless limitations and external tuning.
 
 ## Health check
 

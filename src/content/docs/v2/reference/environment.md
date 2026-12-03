@@ -176,7 +176,7 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `performance.disk_cache_gb` | `25` | 1–100000. |
 | `performance.disk_cache_max_age_hours` | `168` | 1–8760. |
 | `performance.fuse_max_readahead_kb` | from preset | 128–65536. |
-| `performance.fuse_max_background` | from preset | 1–1024. |
+| `performance.fuse_max_background` | from preset | 1–1024. Given to the kernel when the mount starts, with a congestion threshold of three quarters of it. See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-below-the-configured-ones). |
 
 | Preset | Read-ahead MB | Read-ahead memory MB | Memory cache MB | FUSE readahead KB | FUSE background |
 |--------|---------------|----------------------|-----------------|-------------------|-----------------|
