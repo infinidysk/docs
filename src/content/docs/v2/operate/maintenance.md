@@ -24,7 +24,33 @@ It needs your [library folders](/v2/operate/library-folders/). The job refuses t
 - a library conversion is running or unfinished;
 - an Arr does not answer, or one of its root folders is outside every library folder.
 
-When more than 90% of the files checked would go, it deletes nothing and waits for you to review the list. Files open in a player are skipped.
+Files open in a player are skipped.
+
+### The 20-hour wait
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+A file goes only when two runs at least 20 hours apart both found it unlinked. A library folder that is out of view for one run, for example during a remount, costs nothing.
+
+- The first run that finds a file unlinked only records it. A run 20 or more hours later deletes it if it is still unlinked.
+- A file that is linked again, or back in the download history, is forgotten.
+- A record older than 30 days starts over.
+- Before it deletes, the run walks the library folders again. A file whose link is back stays.
+- Dry runs, held runs and stopped runs record nothing.
+
+The first **Run now** after you upgrade to 2.1.0 deletes nothing. It records what it finds, and a run 20 or more hours later removes those files. The report and the run history show how many files are still waiting.
+
+### Review holds
+
+The job deletes nothing and waits for you to review the list when it finds newly unlinked files and one of these is true:
+
+- more than 90% of the files checked are newly unlinked;
+- a library folder from the last run was removed from settings <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>;
+- more than 20 files are newly unlinked, and they are more than 10% of the files the last run found linked <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>.
+
+A newly unlinked file is one no earlier run recorded. The held report names the check that held it.
+
+You can confirm a held report or a dry run. Files a run found unlinked at least 20 hours ago go when you confirm. For the other files, confirming starts the 20-hour wait. The button says which: **Remove N files now**, **Schedule removal of N files**, or both. The next run does not hold again for the same files. After a library folder is removed from settings, every file's wait starts over.
 
 ## Remove dead links
 
