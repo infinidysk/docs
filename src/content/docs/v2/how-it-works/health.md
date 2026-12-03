@@ -37,6 +37,22 @@ When a file is confirmed broken and its Arr is known, 2.x blocklists the release
 
 The rejected release is remembered for 14 days, so the Arr cannot import the same copy again. At most three searches per episode or movie run in 30 minutes.
 
+### Replacement limit <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+Automatic replacement stops after 3 replacements of the same episode, movie, album or book through one Arr in any 14 days. The count covers every file of that media, so a run of different bad releases cannot go on forever.
+
+- A replacement that passes its health check still counts. A sampled check can pass while playback finds damage later.
+- A replacement the Arr had already queued on its own does not count.
+- A file that holds several episodes needs room under the limit for each of them.
+
+At the limit the file is kept and listed under **Needs attention** on the Health page. Its message says when the next automatic replacement is allowed. **Try another replacement** allows one more now. The file's own three attempts still apply.
+
+### Replacement outcome <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+When the Arr imports a single file for the replaced episode or movie, its first conclusive check is added to the replaced file's health history. The entry says the replacement passed its sampled health check, or failed it.
+
+The outcome stays unknown, and the history says so, when the new file covers only part of a replaced season pack, when the Arr imports several files, and for albums and books.
+
 A broken file no Arr imported (unowned) is deleted by default. Installs upgraded from 1.x mark it "action needed" instead.
 
 ## Order of work
