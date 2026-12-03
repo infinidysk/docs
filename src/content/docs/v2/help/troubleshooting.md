@@ -8,8 +8,34 @@ Still stuck? Ask in `#infinidysk-development` on [Discord](https://discord.gg/DA
 ## The mount is empty or missing
 
 - Check the log for a warning about `/dev/fuse`. Without it 2.x serves WebDAV only. Add the device, `SYS_ADMIN` and `apparmor:unconfined` as in the [compose file](/v2/install/docker/#compose-file). If you only use WebDAV, [turn the built-in mount off](/v2/operate/webdav/#without-fuse) instead.
-- The mount shows on the host and in other containers only when the parent directory is bound with `:rshared` here and `:rslave` in the readers. See [Share the mount](/v2/install/media-servers/#share-the-mount).
+- The mount shows on the host and in other containers only when the parent directory is bound with `:rshared` here and `:rslave` in the readers. See [Share the mount](/v2/install/media-servers/#share-the-mount). On Kubernetes, see [Warning: FUSE mount is visible only inside this container](#warning-fuse-mount-is-visible-only-inside-this-container).
 - After a crash, readers see "Transport endpoint is not connected" until infinidysk starts again.
+
+## Warning: FUSE mount is visible only inside this container
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+At startup, infinidysk checks whether the mount's parent mount is private. A private parent keeps the mount inside the infinidysk container, so the host, your media server and your Arrs see an empty folder. The check runs in Docker and Podman, on Kubernetes, and in LXC or systemd-nspawn containers. Older versions checked only in Docker and Podman. The warning names the fix for the container it found:
+
+- **Docker or Podman:** bind the parent directory with `:rshared`, for example `/mnt:/mnt:rshared`, as in the [compose file](/v2/install/docker/#compose-file).
+- **Kubernetes:** set `mountPropagation: Bidirectional` on the volume mount that holds the mount, and run the container privileged. Kubernetes allows `Bidirectional` only in a privileged container.
+
+```yaml
+containers:
+  - name: infinidysk
+    securityContext:
+      privileged: true
+    volumeMounts:
+      - name: mnt
+        mountPath: /mnt
+        mountPropagation: Bidirectional
+volumes:
+  - name: mnt
+    hostPath:
+      path: /mnt
+```
+
+Pods that read the mount, such as your media server, mount the same host path with `mountPropagation: HostToContainer`.
 
 ## The Arr cannot import a completed download
 
