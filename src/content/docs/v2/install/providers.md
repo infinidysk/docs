@@ -1,6 +1,6 @@
 ---
 title: Providers
-description: Add Usenet providers in infinidysk 2.x from the catalog, and set priority levels and download caps.
+description: Add Usenet providers in infinidysk 2.x from the catalog, set priority levels and download caps, and send provider connections through a SOCKS5 proxy.
 ---
 
 ## Add a provider
@@ -36,6 +36,37 @@ Drag providers between levels in the priority editor. A common setup:
 ## Download caps
 
 When a provider uses up its cap, requests go to other providers until it resets. Health checks skip a provider at its cap first, so playback keeps its data.
+
+## Provider proxy
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+infinidysk can send every Usenet provider connection through one SOCKS5 proxy. It is off by default, and providers are reached directly. Set it up with **Edit proxy** in the **Provider proxy** panel under Settings > Platform > Providers.
+
+| Field | Notes |
+|-------|-------|
+| Use the proxy | Off keeps the other fields for later. |
+| Host | The proxy's host name or IP address, without a scheme or port. |
+| Port | 1080 by default. |
+| Username, Password | Optional. Enter both or neither. |
+
+What goes through the proxy:
+
+- Every provider connection, at every priority level, uses the proxy. Arr, webhook and other HTTP traffic do not.
+- The proxy looks up provider names. infinidysk sends it the provider's hostname, not an address.
+- With TLS on, the provider's certificate and name are still checked through the tunnel.
+
+If the proxy fails, nothing connects directly. Providers wait for the proxy. A proxy failure does not mark articles missing and does not count against a provider. The log shows one warning, and each affected provider shows the proxy's reason in its status. Only an answer from the proxy that the provider itself is unreachable, refused the connection or timed out counts against that provider.
+
+**Test proxy** in the dialog tries the settings you entered, before you save them. It opens a tunnel to one of your enabled providers and reads its greeting. It does not send your provider login. The provider check on a provider uses the saved proxy.
+
+A saved change applies without a restart. Reads already running finish on their connection. New connections use the new route. Speed tests and Auto-Tune Pipeline show when they run through the proxy, and results say *via SOCKS5* or *direct*. Saving a new route stops a test that is running.
+
+:::caution
+SOCKS5 sends the proxy username and password unencrypted. A provider with TLS off also sends its login and articles through the proxy in plain text; the dialog warns about this.
+:::
+
+A saved proxy password is only sent to the host and port it was saved with. When you change the host or port, enter the password again or clear it. Support packs mask the proxy host, username and password.
 
 ## The catalog
 

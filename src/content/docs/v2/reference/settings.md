@@ -22,6 +22,7 @@ Forced values show in the UI but are not written back to the database. [Environm
 | Notify rclone of directory changes<br/>`rclone_rc.enabled` | Settings > Platform > WebDAV > Remote rclone mount. Off by default. Tells an rclone mount of the WebDAV root which folders changed; see [Tell rclone about changes](/v2/operate/webdav/#tell-rclone-about-changes). Read at startup. |
 | Performance preset<br/>`performance.preset` | Settings > Platform > Performance. Read-ahead, memory cache and optional disk cache. |
 | Download speed limit<br/>`network.download_limit_mb_per_s` | Settings > Platform > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. |
+| Provider proxy<br/>`network.provider_proxy` | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. Off by default. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | Import strategy<br/>`imports.strategy` | Settings > Automation > Library. `symlinks` or `strm`; see [Choose an import strategy](/v2/install/import-strategy/). |
 | Library folders<br/>`imports.library_dirs` | Settings > Automation > Library. See [Library folders](/v2/operate/library-folders/). |
 | Imports at once<br/>`queue.concurrency` | Settings > Automation > Imports. 1–10, default 2. |
