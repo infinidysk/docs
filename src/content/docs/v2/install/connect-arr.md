@@ -35,6 +35,14 @@ With an Arr connected, 2.x:
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
 
+### Very long Arr queues
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+Queue clearing reads the first 10,000 entries of each Arr's queue. Sonarr lists one entry per episode, so a few large season packs can fill that quickly.
+
+When a queue is longer, the Queue page shows **The &lt;Arr&gt; queue is too long to read in full**, and the Overview page lists it at the top. Stuck downloads past the first 10,000 entries are not cleared. A download whose entries run past the end of the read also waits. Both are handled once the queue is shorter. Clear the Arr's queue backlog to bring it under the limit.
+
 If your Arrs reach infinidysk through a reverse proxy, set the public URL; see [Reverse proxy](/v2/operate/reverse-proxy/).
 
 ## Lidarr
