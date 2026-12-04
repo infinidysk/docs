@@ -2,6 +2,7 @@
 // Benchmark results, shown on the homepage and on What's new in 2.x.
 // Each row: best pass, worst pass (as a share of the slowest pass of any application for that metric), label.
 // Gains are conservative: slowest 2.x pass against fastest 1.x pass.
+// Rows are drawn best first (shortest solid bar, then shortest hatched bar), so the order here does not matter.
 const metrics = [
 	{
 		label: 'Startup',
@@ -37,6 +38,10 @@ const metrics = [
 		],
 	},
 ];
+const share = (percent) => Number.parseFloat(percent);
+for (const { rows } of metrics) {
+	rows.sort((a, b) => share(a[1]) - share(b[1]) || share(a[2]) - share(b[2]));
+}
 ---
 
 <p>1.x and 2.x are infinidysk: 1.x is C# on .NET, 2.x is Rust. AIOStreams, altmount and decypharr are other applications that stream from Usenet. Lower is better. Each bar is solid up to the best pass and hatched up to the worst.</p>
