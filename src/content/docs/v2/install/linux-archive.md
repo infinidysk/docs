@@ -81,6 +81,8 @@ The button needs three things:
 - The user that runs infinidysk can write to that folder.
 - The binary has no file capabilities (`setcap`).
 
+infinidysk checks them when it starts. Restart it after you change one.
+
 The previous version stays in `.previous/` inside the folder until the next update.
 
 ### By hand

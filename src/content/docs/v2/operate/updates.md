@@ -35,7 +35,7 @@ The button shows when all of this is true:
 - The running version is a stable release. Pre-release, `edge` and `nightly` builds update by hand.
 - The new release has the same major version. For a new major version, read its release notes and update by hand.
 
-When one is not true, the notice says which one, and there is no button.
+When one is not true, the notice says which one, and there is no button. infinidysk checks the folder and the binary when it starts. After you fix one of them, restart infinidysk.
 
 To update:
 
