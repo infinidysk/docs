@@ -25,6 +25,7 @@ Add `_FILE` to a name to read the value from a file; see [`_FILE` variables](#_f
 | `INFINIDYSK_METRICS_PATH` | `metrics.sqlite` in `INFINIDYSK_CONFIG_DIR` when set, else beside the SQLite database, else `/config/metrics.sqlite` | The metrics store. Always its own SQLite file, also with PostgreSQL. |
 | `INFINIDYSK_FFPROBE` | `ffprobe` | ffprobe binary for media analysis. The image includes it. Without it, analysis is off. |
 | `INFINIDYSK_TRACE_MINUTES` | `0` | Traces every file opened in the first this many minutes after start. For bug reports. |
+| `INFINIDYSK_API_DOCS` <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> | `false` | `true` serves the [API browser](/v2/reference/api/#api-browser) at `/api/v1/docs`. Replaces 1.x's `ENABLE_API_DOCS`. |
 | `INFINIDYSK_EXPERIMENTS` | empty | Comma list of [experiments](#experiments) to switch on, on top of the `experiments` setting. |
 | `SQLITE_TMPDIR` / `TMPDIR` | `/var/tmp` | Where SQLite writes its temporary copy when the database is compacted. Needs free space the size of the database. |
 | `DATABASE_PROVIDER` / `DATABASE_CONNECTION_STRING` | unset | Only for the [upgrade from 1.x on PostgreSQL](/v2/upgrade/postgresql/): set them as 1.x had them. The import reads the 1.x database with them; remove them once it is done. Also honors the `PG…` variables 1.x's driver read, such as `PGPASSWORD` and `PGPASSFILE`. |
