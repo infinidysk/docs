@@ -61,6 +61,8 @@ The dialog tells you before the restart: **&lt;version&gt; changes the database*
 
 You can install without a backup. Then there is no way back if the new version does not start.
 
+Such an update can take minutes on a large database. infinidysk does not answer until the change is done, and it sets no time limit for it. The page shows **Waiting for infinidysk to restart** for 15 minutes, then it says that infinidysk has not come back. When the [log](/v2/operate/logs-traces/) shows no error, let infinidysk finish and reload the page later.
+
 ## If the new version does not start
 
 **The database did not change.** infinidysk goes back to the previous version by itself when:
@@ -71,7 +73,7 @@ You can install without a backup. Then there is no way back if the new version d
 
 The System page then shows **&lt;version&gt; was not installed** with the reason, and the log has one warning.
 
-**The database changed.** Nothing goes back by itself. The new version logs one warning with the steps below and exits. A supervisor such as systemd starts it again and again, and each start logs the same warning. The System page waits, and after 5 minutes it says that infinidysk has not come back.
+**The database changed.** Nothing goes back by itself. The new version logs one warning with the steps below and exits. A supervisor such as systemd starts it again and again, and each start logs the same warning. The System page waits, and after 15 minutes it says that infinidysk has not come back.
 
 **The new version crashes hard and nothing restarts it.** No process is left to go back. Use the steps below.
 
