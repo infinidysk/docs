@@ -43,8 +43,19 @@ Some 1.x features are not in 2.x yet. [What's new in 2.x](/v2/whats-new/) lists 
 
 | Tag | What it is |
 |-----|------------|
+| `latest` | The newest stable 2.x release. The docs use this tag. |
+| `v2` | The newest stable 2.x release, like `latest`. |
+| `v2.<minor>` | The newest release of one minor version, such as `v2.0`. It does not move to the next minor version. |
 | `v2.x.y` | One release. |
-| `edge` | The newest 2.x release. The docs use this tag. |
-| `sha-<commit>` | One exact build, for reproducing a bug. |
+| `edge` | A test build of the next release, or the newest release when no newer test build exists. Never older than `latest`. |
+| `edge-<date>` | One test build, such as `edge-20261203.1530`, to stay on it or go back to it. |
+| `nightly` | Built from the newest code every day. Unreleased and unannounced. |
+| `sha-<commit>` | One exact release build, for reproducing a bug. |
+
+### Test builds
+
+`edge` lets you try changes before they are released. Each new test build is posted with its changes in the dev-announcements channel on [Discord](https://discord.gg/DAya7W6QMa). A test build can have bugs a release would not, so back up `/config` before you switch, and report what you find with the build name.
+
+The sidebar and the System page show the build name and an **Edge** or **Nightly** badge. Test builds and `nightly` show no update notice. To go back, switch to `latest`. If the test build changed the database, the older release refuses to start on it; restore your `/config` backup, or stay on `edge` until the next release.
 
 2.x keeps the `infinidysk-next` image name. `ghcr.io/infinidysk/infinidysk` is 1.x, and its `latest` tag stays on 1.x, so no 1.x install moves to 2.x by accident. To move, follow [Upgrade from 1.x](/v2/upgrade/).

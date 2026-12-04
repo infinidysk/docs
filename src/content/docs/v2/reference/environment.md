@@ -304,7 +304,7 @@ Secrets use `${VAR:?message}`, so Compose refuses to start when one is missing. 
 ```yaml
 services:
   infinidysk:
-    image: ghcr.io/infinidysk/infinidysk-next:edge
+    image: ghcr.io/infinidysk/infinidysk-next:latest
     container_name: infinidysk
     restart: unless-stopped
     environment:

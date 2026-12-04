@@ -93,7 +93,7 @@ The whole provider list, as JSON. It holds the provider passwords, so it is a se
 ```yaml
 services:
   infinidysk:
-    image: ghcr.io/infinidysk/infinidysk-next:edge
+    image: ghcr.io/infinidysk/infinidysk-next:latest
     container_name: infinidysk
     restart: unless-stopped
     environment:
