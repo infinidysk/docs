@@ -48,12 +48,17 @@ On Debian and Ubuntu: `apt install ca-certificates ffmpeg fuse3`.
 
    The folder `infinidysk-<tag>-linux-<arch>/` holds `infinidysk`, `LICENSE`, `version.txt` and `commit.txt` (the full commit the binary was built from).
 
-   Keep the four files together. The [Update button](/v2/operate/updates/#the-update-button) needs them next to the binary. An update keeps the folder and its name, so you can extract into a folder without a version in its name:
+   Keep the four files together. The [Update button](/v2/operate/updates/#the-update-button) needs them next to the binary.
+
+   An update keeps the folder and its name, so you can extract into a folder without a version in its name instead. Give that folder to the user that runs infinidysk (`<user>`). Without that, infinidysk cannot write to it and the Update button does not show:
 
    ```bash
-   mkdir -p /opt/infinidysk
-   tar -xzf infinidysk-<tag>-linux-<arch>.tar.gz --strip-components=1 -C /opt/infinidysk
+   sudo mkdir -p /opt/infinidysk
+   sudo tar -xzf infinidysk-<tag>-linux-<arch>.tar.gz --strip-components=1 -C /opt/infinidysk
+   sudo chown -R <user> /opt/infinidysk
    ```
+
+   As root, leave out `sudo`. When infinidysk runs as root, leave out the `chown` too.
 
 ## Run
 
@@ -63,7 +68,13 @@ Keep the program and its data apart. `INFINIDYSK_CONFIG_DIR` is the data folder;
 INFINIDYSK_CONFIG_DIR=/var/lib/infinidysk ./infinidysk-<tag>-linux-<arch>/infinidysk
 ```
 
-infinidysk creates the folder if it is missing. Then continue with [First start](/v2/install/docker/#first-start). The port, the mount folder and all other variables work as in Docker; see [Environment variables](/v2/reference/environment/).
+If you extracted into `/opt/infinidysk`, start that copy:
+
+```bash
+INFINIDYSK_CONFIG_DIR=/var/lib/infinidysk /opt/infinidysk/infinidysk
+```
+
+infinidysk creates the data folder if it is missing. Then continue with [First start](/v2/install/docker/#first-start). The port, the mount folder and all other variables work as in Docker; see [Environment variables](/v2/reference/environment/).
 
 When infinidysk runs as a user other than root, `fusermount3` allows the mount for other users (your media server) only with `user_allow_other` in `/etc/fuse.conf`.
 
@@ -73,15 +84,17 @@ When infinidysk runs as a user other than root, `fusermount3` allows the mount f
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
-When a new release is out, the System page offers it. Press **Update**, then **Install and restart**. infinidysk downloads the archive, checks its signature, replaces its files and starts the new version. [Update infinidysk](/v2/operate/updates/) has the details.
+When a new stable release with the same major version is out, the System page offers it. Press **Update**, then **Install and restart**. infinidysk downloads the archive, checks its signature, replaces its files and starts the new version. [Update infinidysk](/v2/operate/updates/) has the details.
 
-The button needs three things:
+The button needs three things from the install:
 
 - infinidysk runs from the extracted folder, with `LICENSE`, `version.txt` and `commit.txt` next to the binary.
 - The user that runs infinidysk can write to that folder.
 - The binary has no file capabilities (`setcap`).
 
 infinidysk checks them when it starts. Restart it after you change one.
+
+A pre-release build has no button, and the button does not install a new major version. Both update [by hand](#by-hand). [The Update button](/v2/operate/updates/#the-update-button) has all the rules.
 
 The previous version stays in `.previous/` inside the folder until the next update.
 
@@ -98,5 +111,7 @@ ReadWritePaths=/opt/infinidysk
 
 1. Stop infinidysk.
 2. Back up the folder in `INFINIDYSK_CONFIG_DIR`.
-3. Extract the new archive into a new folder.
+3. Download the new archive, check it and extract it into a new folder, as in [Download and check](#download-and-check).
 4. Start the new `infinidysk` with the same `INFINIDYSK_CONFIG_DIR`.
+
+When the Update button could not check the signature of this release, the signature check in [Download and check](#download-and-check) is not optional. Do not install an archive that fails it.

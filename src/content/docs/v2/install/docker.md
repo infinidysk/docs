@@ -47,7 +47,9 @@ Create the admin account before you expose port 3000 to an untrusted network. Un
 
 ## Update
 
-Pull the new image and recreate the container:
+When the `image:` line names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` or `edge` there is nothing to change.
+
+Then pull the new image and recreate the container:
 
 ```bash
 docker compose pull

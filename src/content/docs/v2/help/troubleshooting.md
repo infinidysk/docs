@@ -109,8 +109,8 @@ The System page shows the reason. Nothing changed, and the download was removed.
 |---------------|------------|
 | The download server could not be reached | Check that the host reaches `github.com`, then press **Try again**. |
 | This release has no download for this system yet | The release is still being published. Try again later. |
-| The download does not match its signature | Press **Try again**. If it repeats, update by hand and [report it](/v2/help/reporting/). |
-| This release is signed with a key this version does not know | The signing key changed since your version. [Update by hand](/v2/install/linux-archive/#by-hand) once. |
+| The download does not match its signature | Press **Try again**. If it repeats, [report it](/v2/help/reporting/). Do not install this release by hand unless its [signature check](/v2/install/linux-archive/#download-and-check) passes on your own download. |
+| This release is signed with a key this version does not know | The signing key changed since your version. [Update by hand](/v2/install/linux-archive/#by-hand) once, and do the signature check yourself. |
 | The new version does not run on this system | Check the [requirements](/v2/install/linux-archive/#requirements) of the new release, and that the install folder is not on a `noexec` filesystem. |
 | infinidysk cannot write to its install folder | Give the folder to the user that runs infinidysk. When a systemd unit makes the folder read-only, add it to [`ReadWritePaths=`](/v2/install/linux-archive/#the-folder-is-read-only-for-the-service). Then restart infinidysk. |
 | There is not enough free disk space for the download | Free some space, then press **Try again**. |
@@ -119,7 +119,7 @@ The System page shows the reason. Nothing changed, and the download was removed.
 
 The new version did not start, and infinidysk went back to the previous one. The System page shows the reason, and the [log](/v2/operate/logs-traces/) has the error of the failed start. Fix the cause and press **Try again**, or [report it](/v2/help/reporting/) with a support pack.
 
-When infinidysk does not start at all after an update, see [Go back by hand](/v2/operate/updates/#go-back-by-hand).
+infinidysk goes back by itself only when the release did not change the database. When the release changed the database, the new version exits at each start and the previous version does not run. There is no System page to press **Try again** on. Follow [Go back by hand](/v2/operate/updates/#go-back-by-hand). Do the same when infinidysk does not start at all after an update.
 
 ## Finding who reads a file
 

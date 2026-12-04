@@ -16,7 +16,9 @@ infinidysk looks for a new release once an hour. When one is out, the System pag
 
 ## In a container
 
-A container never updates itself. The notice on the System page shows the reason and a link to the release. Pull the new image and recreate the container:
+A container never updates itself. The notice on the System page shows the reason and a link to the release.
+
+When the `image:` line of your Compose file names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` there is nothing to change. Then pull the new image and recreate the container:
 
 ```bash
 docker compose pull
@@ -56,8 +58,8 @@ infinidysk makes no copy of the database for an update. The database can be larg
 
 The dialog tells you before the restart: **&lt;version&gt; changes the database**. It also shows how old your newest backup is.
 
-- **SQLite:** make a [backup](/v2/operate/backups/) first. Press **Run now** on the **Back up database** job, then come back and install.
-- **PostgreSQL:** take a dump with `pg_dump` first.
+- **SQLite:** make a [backup](/v2/operate/backups/#before-an-update) first. Press **Run now** on the **Back up database** job and wait until the new backup is in the backup list. Then come back. The dialog must show that your newest backup is the one you just made.
+- **PostgreSQL:** take a dump with `pg_dump` first, and check that it ended without an error.
 
 You can install without a backup. Then there is no way back if the new version does not start.
 
