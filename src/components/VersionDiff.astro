@@ -19,7 +19,10 @@ const groups: { title: string; rows: Row[] }[] = [
 			'Single sign-on (OIDC)',
 		]
 			.map(both)
-			.concat([{ feature: 'PAR2 repair', href: '/v2/how-it-works/health/#par2-repair', v1: 'Yes', v2: 'Experiment' }]),
+			.concat([
+				{ feature: 'PAR2 repair', href: '/v2/how-it-works/health/#par2-repair', v1: 'Yes', v2: 'Experiment' },
+				{ feature: 'Admin API browser', href: '/v2/reference/api/#api-browser', v1: 'Opt-in', v2: 'Opt-in' },
+			]),
 	},
 	{
 		title: 'New or changed in 2.x',
