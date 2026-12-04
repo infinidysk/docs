@@ -30,13 +30,30 @@ On Debian and Ubuntu: `apt install ca-certificates ffmpeg fuse3`.
    sha256sum infinidysk-<tag>-linux-<arch>.tar.gz
    ```
 
-3. Extract it:
+3. Optional: check the signature. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+   Each archive is signed with [minisign](https://jedisct1.github.io/minisign/). Download `infinidysk-<tag>-linux-<arch>.tar.gz.minisig` from the same release, and `ci.pub` from the [`release-keys` folder](https://github.com/infinidysk/infinidysk/tree/main/release-keys) of the repository. Then run:
+
+   ```bash
+   minisign -Vm infinidysk-<tag>-linux-<arch>.tar.gz -p ci.pub
+   ```
+
+   It must print `Signature and comment signature verified`, and the trusted comment must name this tag and this file. A release is signed with one key of that folder. If `ci.pub` does not verify, try the other key.
+
+4. Extract it:
 
    ```bash
    tar -xzf infinidysk-<tag>-linux-<arch>.tar.gz
    ```
 
    The folder `infinidysk-<tag>-linux-<arch>/` holds `infinidysk`, `LICENSE`, `version.txt` and `commit.txt` (the full commit the binary was built from).
+
+   Keep the four files together. The [Update button](/v2/operate/updates/#the-update-button) needs them next to the binary. An update keeps the folder and its name, so you can extract into a folder without a version in its name:
+
+   ```bash
+   mkdir -p /opt/infinidysk
+   tar -xzf infinidysk-<tag>-linux-<arch>.tar.gz --strip-components=1 -C /opt/infinidysk
+   ```
 
 ## Run
 
@@ -51,6 +68,22 @@ infinidysk creates the folder if it is missing. Then continue with [First start]
 When infinidysk runs as a user other than root, `fusermount3` allows the mount for other users (your media server) only with `user_allow_other` in `/etc/fuse.conf`.
 
 ## Update
+
+### With the Update button
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+When a new release is out, the System page offers it. Press **Update**, then **Install and restart**. infinidysk downloads the archive, checks its signature, replaces its files and starts the new version. [Update infinidysk](/v2/operate/updates/) has the details.
+
+The button needs three things:
+
+- infinidysk runs from the extracted folder, with `LICENSE`, `version.txt` and `commit.txt` next to the binary.
+- The user that runs infinidysk can write to that folder.
+- The binary has no file capabilities (`setcap`).
+
+The previous version stays in `.previous/` inside the folder until the next update.
+
+### By hand
 
 1. Stop infinidysk.
 2. Back up the folder in `INFINIDYSK_CONFIG_DIR`.

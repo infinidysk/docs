@@ -40,6 +40,8 @@ With the [STRM strategy](/v2/install/import-strategy/), media servers read `.str
 
 The mount directory, file dates, read-ahead memory and FUSE tuning are read only at startup. When you change one, Settings offers a restart. It is a graceful stop and start inside the same container, so it works with any Docker restart policy. Running imports continue from the queue afterwards.
 
+An [update from the System page](/v2/operate/updates/) restarts the same way. The process keeps its ID and starts as the new version.
+
 ## Logs
 
 The log file keeps the lead-up to a crash, and the System page shows the previous run after a restart. See [Logs and traces](/v2/operate/logs-traces/).

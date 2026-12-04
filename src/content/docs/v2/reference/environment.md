@@ -282,6 +282,12 @@ See [Maintenance](/v2/operate/maintenance/).
 |---------|---------|--------|
 | `metrics.prometheus` | `false` | `true` serves `/metrics` behind the admin API key. |
 
+### Updates (`update`)
+
+| Setting | Default | Values |
+|---------|---------|--------|
+| `update.check` | `true` | `true` looks for a new release once an hour. `false` makes no request and offers no update. See [Update infinidysk](/v2/operate/updates/#turn-the-check-off). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+
 ### Experiments
 
 | Setting | Default | Values |
