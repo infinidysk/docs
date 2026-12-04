@@ -30,7 +30,7 @@ docker compose up -d
 The button shows when all of this is true:
 
 - infinidysk runs from the folder of the release archive. `LICENSE`, `version.txt` and `commit.txt` are next to the `infinidysk` binary.
-- The user that runs infinidysk can write to that folder.
+- The user that runs infinidysk can write to that folder. A systemd unit must not make the folder read-only: see [The folder is read-only for the service](/v2/install/linux-archive/#the-folder-is-read-only-for-the-service).
 - The binary has no file capabilities (`setcap`). A new binary would lose them.
 - The running version is a stable release. Pre-release, `edge` and `nightly` builds update by hand.
 - The new release has the same major version. For a new major version, read its release notes and update by hand.
@@ -71,7 +71,7 @@ You can install without a backup. Then there is no way back if the new version d
 
 The System page then shows **&lt;version&gt; was not installed** with the reason, and the log has one warning.
 
-**The database changed.** Nothing goes back by itself. The new version logs one warning with the steps below and exits.
+**The database changed.** Nothing goes back by itself. The new version logs one warning with the steps below and exits. A supervisor such as systemd starts it again and again, and each start logs the same warning. The System page waits, and after 5 minutes it says that infinidysk has not come back.
 
 **The new version crashes hard and nothing restarts it.** No process is left to go back. Use the steps below.
 
@@ -84,7 +84,7 @@ The System page then shows **&lt;version&gt; was not installed** with the reason
    - **PostgreSQL:** load the dump you took before the update.
 4. Start infinidysk.
 
-Changes made after that backup are lost.
+Changes made after that backup are lost. The System page then shows **&lt;version&gt; was not installed** and says that the previous version was put back by hand.
 
 ## Turn the check off
 

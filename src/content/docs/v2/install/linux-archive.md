@@ -85,6 +85,15 @@ infinidysk checks them when it starts. Restart it after you change one.
 
 The previous version stays in `.previous/` inside the folder until the next update.
 
+#### The folder is read-only for the service
+
+A systemd unit can make the install folder read-only for infinidysk, also when the user owns it. `ProtectSystem=strict`, `ProtectHome=read-only` and `ReadOnlyPaths=` do this. The System page then says that infinidysk cannot write to the folder. Add the folder to the unit and restart the service:
+
+```ini
+[Service]
+ReadWritePaths=/opt/infinidysk
+```
+
 ### By hand
 
 1. Stop infinidysk.

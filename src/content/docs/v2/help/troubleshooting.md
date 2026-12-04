@@ -112,7 +112,7 @@ The System page shows the reason. Nothing changed, and the download was removed.
 | The download does not match its signature | Press **Try again**. If it repeats, update by hand and [report it](/v2/help/reporting/). |
 | This release is signed with a key this version does not know | The signing key changed since your version. [Update by hand](/v2/install/linux-archive/#by-hand) once. |
 | The new version does not run on this system | Check the [requirements](/v2/install/linux-archive/#requirements) of the new release, and that the install folder is not on a `noexec` filesystem. |
-| infinidysk cannot write to its install folder | Give the folder to the user that runs infinidysk. |
+| infinidysk cannot write to its install folder | Give the folder to the user that runs infinidysk. When a systemd unit makes the folder read-only, add it to [`ReadWritePaths=`](/v2/install/linux-archive/#the-folder-is-read-only-for-the-service). Then restart infinidysk. |
 | There is not enough free disk space for the download | Free some space, then press **Try again**. |
 
 ## The new version was not installed
