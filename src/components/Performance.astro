@@ -1,49 +1,66 @@
 ---
 // Benchmark results, shown on the homepage and on What's new in 2.x.
-// Bars: best pass, worst pass (as a share of the slowest pass for that metric), label.
+// Each row: best pass, worst pass (as a share of the slowest pass of any application for that metric), label.
 // Gains are conservative: slowest 2.x pass against fastest 1.x pass.
 const metrics = [
-	{ label: 'Startup', gain: '12× faster', v1: ['100%', '100%', '6.2 s'], v2: ['6.5%', '8.1%', '0.4–0.5 s'] },
-	{ label: 'CPU time per GB streamed', gain: '3× less', v1: ['99.2%', '100%', '13.2–13.3 s'], v2: ['27.8%', '30.8%', '3.7–4.1 s'] },
-	{ label: 'Memory at idle', gain: '2× less', v1: ['54.6%', '100%', '165–302 MB'], v2: ['22.5%', '23.2%', '68–70 MB'] },
-	{ label: 'Memory per stream', v1: ['83.7%', '100%', '1.28–1.53 GB'], v2: ['74.5%', '82.4%', '1.14–1.26 GB'] },
+	{
+		label: 'Startup',
+		gain: '15× faster than 1.x',
+		rows: [
+			['2.x', '6.0%', '6.5%', '0.14–0.15 s'],
+			['1.x', '98.7%', '100%', '2.29–2.32 s'],
+			['AIOStreams', '54.7%', '82.8%', '1.27–1.92 s'],
+			['altmount', '24.1%', '37.1%', '0.56–0.86 s'],
+			['decypharr', '6.9%', '7.3%', '0.16–0.17 s'],
+		],
+	},
+	{
+		label: 'CPU time per GB streamed',
+		gain: '2× less than 1.x',
+		rows: [
+			['2.x', '29.6%', '35.5%', '3.3–4.0 s'],
+			['1.x', '83.1%', '95.2%', '9.4–10.8 s'],
+			['AIOStreams', '80.6%', '100%', '9.1–11.3 s'],
+			['altmount', '35.5%', '39.4%', '4.0–4.5 s'],
+			['decypharr', '31.9%', '44.6%', '3.6–5.0 s'],
+		],
+	},
+	{
+		label: 'Memory at idle',
+		gain: '11× less than 1.x',
+		rows: [
+			['2.x', '5.3%', '5.3%', '30 MB'],
+			['1.x', '62.8%', '62.9%', '360 MB'],
+			['AIOStreams', '86.3%', '100%', '494–573 MB'],
+			['altmount', '8.9%', '9.0%', '51 MB'],
+			['decypharr', '9.9%', '10.7%', '57–61 MB'],
+		],
+	},
 ];
 ---
 
-<p>
-	1.x is C# on .NET; 2.x is Rust. Lower is better. Each bar is solid up to the best of three passes and hatched up to the
-	worst.
-</p>
+<p>1.x and 2.x are infinidysk: 1.x is C# on .NET, 2.x is Rust. AIOStreams, altmount and decypharr are other applications that stream from Usenet. Lower is better. Each bar is solid up to the best pass and hatched up to the worst.</p>
 
 <div class="not-content perf">
-	{
-		metrics.map(({ label, gain, v1, v2 }) => (
-			<div class="perf-metric">
-				<p class="perf-label">
-					{label}
-					{gain && <span class="perf-gain">2.x: {gain}</span>}
-				</p>
-				{[['1.x', v1], ['2.x', v2]].map(([version, [min, max, value]]) => (
-					<div class:list={['perf-row', { 'is-next': version === '2.x' }]}>
-						<span class="perf-version">{version}</span>
-						<span class="perf-track" aria-hidden="true">
-							<span class="perf-bar" style={{ '--min': min }} />
-							<span class="perf-range" style={{ '--min': min, '--max': max }} />
-						</span>
-						<span class="perf-value">{value}</span>
-					</div>
-				))}
-			</div>
-		))
-	}
+	{metrics.map(({ label, gain, rows }) => (
+		<div class="perf-metric">
+			<p class="perf-label">{label}<span class="perf-gain">2.x: {gain}</span></p>
+			{rows.map(([name, min, max, value]) => (
+				<div class:list={['perf-row', { 'is-next': name === '2.x' }]}>
+					<span class="perf-name">{name}</span>
+					<span class="perf-track" aria-hidden="true">
+						<span class="perf-bar" style={{ '--min': min }} />
+						<span class="perf-range" style={{ '--min': min, '--max': max }} />
+					</span>
+					<span class="perf-value">{value}</span>
+				</div>
+			))}
+		</div>
+	))}
 </div>
 
-<p>
-	Sequential throughput is on par within run-to-run variance: 103–111 MB/s on 1.x, 92–103 MB/s on 2.x. Neither version
-	rebuffered in five plays at a 3.1 MB/s playback rate.
-</p>
+<p>Startup is the time from container start until the application answers, with an existing config folder. Memory at idle is what <code>ps</code> reports for the application's processes after startup, before the first stream. CPU time covers the posts each application served: 2.x, 1.x and AIOStreams served all five, altmount four and decypharr three.</p>
 
-<p class="perf-method">
-	Measured on 27 October 2026 with 1.6.3 and 2.0.0-alpha.8 in Docker on one Apple M4 Pro host, one commercial provider
-	with 20 connections, five posts with a median size of 10.7 GB, three passes.
-</p>
+<p>Sequential throughput of 1.x and 2.x is on par within run-to-run variance: 70–114 MB/s on 1.x, 81–118 MB/s on 2.x. Neither version rebuffered in 15 plays at a 3.1 MB/s playback rate.</p>
+
+<p class="perf-method">Measured on 4 December 2026 with infinidysk 2.0.0 and 1.7.3, AIOStreams 2.38.1, altmount 0.4.0 and decypharr 2.7.2, each with its default settings in Docker on four performance cores of one Intel Core Ultra 7 258V host, one commercial provider with 20 connections, five posts with a median size of 10.8 GB, three passes and five restarts.</p>

@@ -137,7 +137,7 @@ No one-sided borders or stripes on rounded boxes. Use a full border, a tint or a
 - **Version cards (homepage):** the whole card is the link. The border turns `accent` on hover; focus is a 2px accent outline.
 - **Flow diagrams (`Flow`, `HowItWorks`):** a numbered `h3` per step and a chain of nodes. The infinidysk node is the one highlighted node (`accent-low` fill, `accent` border).
 - **Cell diagrams (the seek strip, `Pipelining`):** state is told by fill pattern as well as color: solid `accent` for read or arriving, hatched `accent` with an outline for fetched ahead or asked, and an empty `gray-3` outline for idle or waiting. Each diagram has a legend and a caption, and its marks are `aria-hidden`.
-- **Performance (`Performance`):** one row per version. The bar is solid to the best pass and hatched to the worst. The gain goes after the metric name ("2.x: 12× faster"), not in big-number tiles.
+- **Performance (`Performance`):** one row per application: infinidysk 2.x, then 1.x, then the other applications by name. Only the 2.x row uses the accent color; every other row is gray. The bar is solid to the best pass and hatched to the worst. The gain goes after the metric name ("2.x: 15× faster than 1.x"), not in big-number tiles.
 - **Folder roles (`PathRole`, `PathRoles`, `PathMap`):** a pill per role, in a data color: media source `chart-playback`, completed downloads `chart-imports`, your library `accent`, do not use `red`.
 - **Banner:** for a short announcement only. It sits on the shell color, uses muted text and an accent link, and removes the colored band.
 - **404:** a splash page with a short reason and links to the 2.x and 1.x docs.
