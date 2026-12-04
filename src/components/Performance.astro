@@ -1,15 +1,15 @@
 ---
 // Benchmark results, shown on the homepage and on What's new in 2.x.
 // Each row: best pass, worst pass (as a share of the slowest pass of any application for that metric), label.
-// Gains are conservative: slowest 2.x pass against fastest 1.x pass.
+// Gains are conservative: slowest v2 pass against fastest v1 pass.
 // Rows are drawn best first (shortest solid bar, then shortest hatched bar), so the order here does not matter.
 const metrics = [
 	{
 		label: 'Startup',
-		gain: '15× faster than 1.x',
+		gain: '15× faster than v1',
 		rows: [
-			['2.x', '6.0%', '6.5%', '0.14–0.15 s'],
-			['1.x', '98.7%', '100%', '2.29–2.32 s'],
+			['infinidysk v2', '6.0%', '6.5%', '0.14–0.15 s'],
+			['infinidysk v1', '98.7%', '100%', '2.29–2.32 s'],
 			['AIOStreams', '54.7%', '82.8%', '1.27–1.92 s'],
 			['altmount', '24.1%', '37.1%', '0.56–0.86 s'],
 			['decypharr', '6.9%', '7.3%', '0.16–0.17 s'],
@@ -17,10 +17,10 @@ const metrics = [
 	},
 	{
 		label: 'CPU time per GB streamed',
-		gain: '2× less than 1.x',
+		gain: '2× less than v1',
 		rows: [
-			['2.x', '29.6%', '35.5%', '3.3–4.0 s'],
-			['1.x', '83.1%', '95.2%', '9.4–10.8 s'],
+			['infinidysk v2', '29.6%', '35.5%', '3.3–4.0 s'],
+			['infinidysk v1', '83.1%', '95.2%', '9.4–10.8 s'],
 			['AIOStreams', '80.6%', '100%', '9.1–11.3 s'],
 			['altmount', '35.5%', '39.4%', '4.0–4.5 s'],
 			['decypharr', '31.9%', '44.6%', '3.6–5.0 s'],
@@ -28,10 +28,10 @@ const metrics = [
 	},
 	{
 		label: 'Memory at idle',
-		gain: '11× less than 1.x',
+		gain: '11× less than v1',
 		rows: [
-			['2.x', '5.3%', '5.3%', '30 MB'],
-			['1.x', '62.8%', '62.9%', '360 MB'],
+			['infinidysk v2', '5.3%', '5.3%', '30 MB'],
+			['infinidysk v1', '62.8%', '62.9%', '360 MB'],
 			['AIOStreams', '86.3%', '100%', '494–573 MB'],
 			['altmount', '8.9%', '9.0%', '51 MB'],
 			['decypharr', '9.9%', '10.7%', '57–61 MB'],
@@ -44,14 +44,14 @@ for (const { rows } of metrics) {
 }
 ---
 
-<p>1.x and 2.x are infinidysk: 1.x is C# on .NET, 2.x is Rust. AIOStreams, altmount and decypharr are other applications that stream from Usenet. Lower is better. Each bar is solid up to the best pass and hatched up to the worst.</p>
+<p>infinidysk v1 (1.x) is C# on .NET; infinidysk v2 (2.x) is Rust. AIOStreams, altmount and decypharr are other applications that stream from Usenet. Lower is better. Each bar is solid up to the best pass and hatched up to the worst.</p>
 
 <div class="not-content perf">
 	{metrics.map(({ label, gain, rows }) => (
 		<div class="perf-metric">
-			<p class="perf-label">{label}<span class="perf-gain">2.x: {gain}</span></p>
+			<p class="perf-label">{label}<span class="perf-gain">infinidysk v2: {gain}</span></p>
 			{rows.map(([name, min, max, value]) => (
-				<div class:list={['perf-row', { 'is-next': name === '2.x' }]}>
+				<div class:list={['perf-row', { 'is-next': name === 'infinidysk v2' }]}>
 					<span class="perf-name">{name}</span>
 					<span class="perf-track" aria-hidden="true">
 						<span class="perf-bar" style={{ '--min': min }} />
@@ -64,8 +64,8 @@ for (const { rows } of metrics) {
 	))}
 </div>
 
-<p>Startup is the time from container start until the application answers, with an existing config folder. Memory at idle is what <code>ps</code> reports for the application's processes after startup, before the first stream. CPU time covers the posts each application served: 2.x, 1.x and AIOStreams served all five, altmount four and decypharr three.</p>
+<p>Startup is the time from container start until the application answers, with an existing config folder. Memory at idle is what <code>ps</code> reports for the application's processes after startup, before the first stream. CPU time covers the posts each application served: both infinidysk versions and AIOStreams served all five, altmount four and decypharr three.</p>
 
-<p>Sequential throughput of 1.x and 2.x is on par within run-to-run variance: 70–114 MB/s on 1.x, 81–118 MB/s on 2.x. Neither version rebuffered in 15 plays at a 3.1 MB/s playback rate.</p>
+<p>Sequential throughput of infinidysk v1 and v2 is on par within run-to-run variance: 70–114 MB/s on v1, 81–118 MB/s on v2. Neither version rebuffered in 15 plays at a 3.1 MB/s playback rate.</p>
 
 <p class="perf-method">Measured on 4 December 2026 with infinidysk 2.0.0 and 1.7.3, AIOStreams 2.38.1, altmount 0.4.0 and decypharr 2.7.2, each with its default settings in Docker on four performance cores of one Intel Core Ultra 7 258V host, one commercial provider with 20 connections, five posts with a median size of 10.8 GB, three passes and five restarts.</p>
