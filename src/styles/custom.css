@@ -1,4 +1,4 @@
-/* Tokens follow DESIGN.md in infinidysk/infinidysk. */
+/* Token values and their roles are in DESIGN.md (this repo), which maps them to DESIGN.md in infinidysk/infinidysk. */
 
 :root {
 	--sl-font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -40,11 +40,15 @@
 	--sl-color-red-low: oklch(0.28 0.07 27);
 	--sl-color-red: oklch(0.66 0.2 27);
 	--sl-color-red-high: oklch(0.86 0.07 27);
+
+	/* Data colours for diagrams and categories; never for status. */
+	--chart-playback: oklch(0.72 0.12 190);
+	--chart-imports: oklch(0.68 0.16 300);
 }
 
 :root[data-theme='light'] {
 	--sl-color-accent-low: oklch(0.93 0.035 248);
-	--sl-color-accent: oklch(0.52 0.19 248);
+	--sl-color-accent: oklch(0.5 0.19 248);
 	--sl-color-accent-high: oklch(0.38 0.14 248);
 	--sl-color-white: oklch(0.2 0.02 260);
 	--sl-color-gray-1: oklch(0.27 0.02 260);
@@ -55,7 +59,7 @@
 	--sl-color-gray-6: oklch(0.96 0.004 260);
 	--sl-color-gray-7: oklch(0.975 0.003 260);
 	--sl-color-black: oklch(0.99 0.002 260);
-	--sl-color-bg-nav: oklch(0.99 0.002 260);
+	--sl-color-bg-nav: oklch(0.975 0.003 260);
 	--sl-color-bg-sidebar: oklch(0.975 0.003 260);
 	--sl-color-hairline: oklch(0.91 0.006 260);
 	--sl-color-hairline-light: oklch(0.91 0.006 260);
@@ -70,6 +74,33 @@
 	--sl-color-red-low: oklch(0.95 0.03 27);
 	--sl-color-red: oklch(0.58 0.22 27);
 	--sl-color-red-high: oklch(0.45 0.17 27);
+
+	--chart-playback: oklch(0.62 0.12 190);
+	--chart-imports: oklch(0.6 0.17 300);
+}
+
+/* Announcements sit on the shell colour, not on a coloured band. */
+.sl-banner {
+	--sl-color-banner-bg: var(--sl-color-bg-nav);
+	--sl-color-banner-text: var(--sl-color-gray-2);
+	border-bottom: 1px solid var(--sl-color-hairline);
+	box-shadow: none;
+	font-size: var(--sl-text-sm);
+}
+
+.sl-banner a {
+	color: var(--sl-color-text-accent);
+	font-weight: 500;
+	text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4),
+.hero h1 {
+	text-wrap: balance;
+}
+
+.sl-markdown-content :is(p, li, figcaption) {
+	text-wrap: pretty;
 }
 
 .starlight-aside {
@@ -96,17 +127,17 @@
 	border-radius: var(--radius-md);
 }
 
-/* L 0.52 keeps white text above 4.5:1. */
+/* As in the app: a white label on light, a near-black label on dark; both pass 4.5:1 down to the /90 hover. */
 .sl-link-button.primary,
 .sl-link-button.primary:hover {
-	background: oklch(0.52 0.19 248);
-	border-color: oklch(0.52 0.19 248);
-	color: oklch(0.99 0 0);
+	background: var(--sl-color-accent);
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-black);
 }
 
 .sl-link-button.primary:hover {
-	background: oklch(0.47 0.18 248);
-	border-color: oklch(0.47 0.18 248);
+	background: color-mix(in oklch, var(--sl-color-accent) 90%, transparent);
+	border-color: transparent;
 }
 
 .sl-link-button.secondary {
@@ -207,7 +238,7 @@
 }
 
 .home > :is(p, ul):not(.not-content) {
-	max-width: 68ch;
+	max-width: 40rem;
 }
 
 .home h2 {
@@ -236,7 +267,7 @@
 
 .version-from a {
 	color: var(--sl-color-text-accent);
-	font-weight: 600;
+	font-weight: 500;
 	text-underline-offset: 0.2em;
 }
 
@@ -297,7 +328,7 @@
 	gap: 0.375rem;
 	padding-top: 0.25rem;
 	color: var(--sl-color-text-accent);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .version-cta svg {
@@ -348,7 +379,7 @@
 	border: 1px solid var(--sl-color-accent);
 	border-radius: 999px;
 	background: var(--sl-color-accent-low);
-	color: var(--sl-color-text-accent);
+	color: var(--sl-color-accent-high);
 	font-size: var(--sl-text-sm);
 	font-variant-numeric: tabular-nums;
 }
@@ -387,7 +418,11 @@
 
 .how-node strong {
 	color: var(--sl-color-white);
-	font-weight: 600;
+	font-weight: 500;
+}
+
+.how-node.is-core .wordmark-accent {
+	color: var(--sl-color-accent-high);
 }
 
 .how-node > span {
@@ -424,15 +459,15 @@
 	padding-top: 1.375rem;
 }
 
+/* Solid, hatched and outlined, so the states differ without colour. Every outline reaches 3:1 against the page. */
 .how-cell {
 	display: block;
 	height: 1.75rem;
-	border-radius: 2px;
+	border-radius: var(--radius-sm);
 }
 
 .how-cell.is-idle {
-	background: var(--sl-color-gray-6);
-	box-shadow: inset 0 0 0 1px var(--sl-color-gray-5);
+	box-shadow: inset 0 0 0 1px var(--sl-color-gray-3);
 }
 
 .how-cell.is-read {
@@ -440,7 +475,8 @@
 }
 
 .how-cell.is-ahead {
-	background: color-mix(in oklch, var(--sl-color-accent) 40%, transparent);
+	background: repeating-linear-gradient(135deg, var(--sl-color-accent) 0 2px, transparent 2px 5px);
+	box-shadow: inset 0 0 0 1px var(--sl-color-accent);
 }
 
 .how-playhead {
@@ -451,7 +487,7 @@
 	border-left: 2px solid var(--sl-color-white);
 	color: var(--sl-color-white);
 	font-size: var(--sl-text-xs);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1;
 }
 
@@ -477,8 +513,13 @@
 	height: 0.875rem;
 }
 
+/* Small text stops at about 80 characters. */
+.how-strip figcaption,
+.home p.perf-method {
+	max-width: 32rem;
+}
+
 .how-strip figcaption {
-	max-width: 68ch;
 	margin-top: 0.75rem;
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
@@ -511,7 +552,7 @@
 
 .pipe-label strong {
 	color: var(--sl-color-white);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .pipe-label span {
@@ -530,7 +571,7 @@
 	place-items: center;
 	color: var(--sl-color-black);
 	font-size: var(--sl-text-xs);
-	font-weight: 600;
+	font-weight: 500;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -560,31 +601,6 @@
 	overflow-wrap: anywhere;
 }
 
-.perf-stats {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-	gap: 1rem;
-	margin-block: 1.25rem;
-	padding: 0;
-	list-style: none;
-}
-
-.perf-stats li {
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	color: var(--sl-color-gray-2);
-	font-size: var(--sl-text-sm);
-}
-
-.perf-stats strong {
-	display: block;
-	color: var(--sl-color-accent-high);
-	font-size: var(--sl-text-3xl);
-	font-variant-numeric: tabular-nums;
-	line-height: 1.1;
-}
-
 .perf {
 	display: grid;
 	gap: 1.5rem;
@@ -599,9 +615,20 @@
 }
 
 .perf-label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
 	margin-bottom: 0.5rem;
 	color: var(--sl-color-white);
-	font-weight: 600;
+	font-weight: 500;
+}
+
+.perf-gain {
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
 }
 
 .perf-row {
@@ -620,26 +647,37 @@
 }
 
 .perf-track {
+	position: relative;
 	height: 0.625rem;
 	border-radius: 999px;
 	background: var(--sl-color-gray-6);
 	overflow: hidden;
 }
 
-.perf-bar {
-	--bar: var(--sl-color-gray-4);
-	display: block;
-	height: 100%;
-	/* Solid up to the best pass, faded across the range to the worst pass. */
-	background: linear-gradient(
-		to right,
-		var(--bar) var(--min),
-		color-mix(in oklch, var(--bar) 40%, transparent) var(--min) var(--max),
-		transparent var(--max)
-	);
+/* Solid up to the best pass, hatched across the range to the worst pass (the same marks as the diagrams). */
+.perf-bar,
+.perf-range {
+	position: absolute;
+	inset-block: 0;
 }
 
-.is-next .perf-bar {
+.perf-bar {
+	left: 0;
+	width: var(--min);
+	background: var(--bar);
+}
+
+.perf-range {
+	left: var(--min);
+	width: calc(var(--max) - var(--min));
+	background: repeating-linear-gradient(135deg, var(--bar) 0 2px, transparent 2px 4px);
+}
+
+.perf-row {
+	--bar: var(--sl-color-gray-3);
+}
+
+.perf-row.is-next {
 	--bar: var(--sl-color-accent);
 }
 
@@ -647,7 +685,7 @@
 	text-align: end;
 }
 
-.home .perf-method {
+.home p.perf-method {
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
 }
@@ -669,25 +707,21 @@
 	margin-top: 2rem;
 }
 
-/* Which path goes where: one colour per folder role. */
+/* Which path goes where: one data colour per folder role. Red is the one status colour, because "Do not use" is a warning. */
 .is-source {
-	--role: var(--sl-color-accent);
-	--role-low: var(--sl-color-accent-low);
+	--role: var(--chart-playback);
 }
 
 .is-handoff {
-	--role: var(--sl-color-orange);
-	--role-low: var(--sl-color-orange-low);
+	--role: var(--chart-imports);
 }
 
 .is-library {
-	--role: var(--sl-color-purple);
-	--role-low: var(--sl-color-purple-low);
+	--role: var(--sl-color-accent);
 }
 
 .is-never {
 	--role: var(--sl-color-red);
-	--role-low: var(--sl-color-red-low);
 }
 
 .path-role {
@@ -695,10 +729,10 @@
 	padding: 0.0625rem 0.5rem;
 	border: 1px solid var(--role);
 	border-radius: 999px;
-	background: var(--role-low);
+	background: color-mix(in oklch, var(--role) 15%, transparent);
 	color: var(--sl-color-white);
 	font-size: var(--sl-text-xs);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.5;
 	white-space: nowrap;
 }
@@ -724,7 +758,6 @@
 	gap: 0.5rem;
 	padding: 1rem;
 	border: 1px solid var(--sl-color-gray-5);
-	border-top: 3px solid var(--role);
 	border-radius: var(--radius-lg);
 	background: var(--sl-color-gray-6);
 }
@@ -769,8 +802,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.25rem 0.625rem;
-	padding: 0.25rem 0 0.25rem calc(var(--depth) * 1.25rem + 0.625rem);
-	border-left: 3px solid var(--role, transparent);
+	padding: 0.25rem 0 0.25rem calc(var(--depth) * 1.25rem);
 }
 
 .path-map-row code {
@@ -778,7 +810,7 @@
 	background: none;
 	color: var(--sl-color-white);
 	font-size: var(--sl-text-sm);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .path-map-note {

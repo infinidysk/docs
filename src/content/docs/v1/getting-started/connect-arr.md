@@ -14,7 +14,7 @@ In Radarr or Sonarr → **Settings** → **Download Clients** → **Add** → **
 
 | Setting | Value |
 |---------|-------|
-| Name | `InfiniDysk` |
+| Name | `infinidysk` |
 | Host | `nzbdav` (or reachable hostname) |
 | Port | `3000` |
 | API Key | infinidysk **Settings → SABnzbd → API Key** |
