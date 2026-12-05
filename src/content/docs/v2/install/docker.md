@@ -45,6 +45,19 @@ services:
 Create the admin account before you expose port 3000 to an untrusted network. Until an admin exists, anyone who reaches the page can create one. To create it from the Compose file instead, see [Unattended deployment](/v2/install/unattended/).
 :::
 
+## Update
+
+When the `image:` line names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` or `edge` there is nothing to change.
+
+Then pull the new image and recreate the container:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+A container never updates itself. The System page shows **Container image** on its **Updates** line and tells you when a new release is out. See [Update infinidysk](/v2/operate/updates/).
+
 ## Where things are
 
 - **Port 3000** serves the UI, the SABnzbd API and WebDAV.

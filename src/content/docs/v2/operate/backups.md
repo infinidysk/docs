@@ -27,6 +27,14 @@ The panel shows how big each backup is, how much room **Copies to keep** needs a
 
 When **Run daily** is on, Overview warns when the last backup did not finish or when there has been no backup for 3 days.
 
+## Before an update
+
+Some releases change the layout of the database. The previous version cannot open the database after such an update, and infinidysk makes no copy of the database when it updates. A backup made before the update is the only way back.
+
+Press **Run now** on the **Back up database** job before you install such a release. Wait until the job is done, and check that the new backup is in [the backup list](#the-backup-list). The job writes no backup when the backup folder has no room for it, and the update does not stop for that.
+
+The [Update button](/v2/operate/updates/#when-the-new-version-changes-the-database) tells you when a release changes the database, and how old your newest backup is.
+
 ## Settings
 
 | Setting | Default | What it does |

@@ -30,6 +30,7 @@ Forced values show in the UI but are not written back to the database. [Environm
 | Keep unused NZBs<br/>`queue.nzb_retention_days` | Settings > Automation > Imports. Days an unused NZB is kept, default 30. |
 | Public URL<br/>`network.public_url` | Settings > System > Network. The address Arrs and media servers use; see [Reverse proxy](/v2/operate/reverse-proxy/#public-url). |
 | Trusted proxies<br/>`network.trusted_proxies` | Settings > System > Network. Proxies whose `X-Forwarded-For` header is trusted. |
+| Check for new versions<br/>`update.check` | Settings > System > Network. On by default. Looks for a new release once an hour; see [Update infinidysk](/v2/operate/updates/#turn-the-check-off). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | Single sign-on<br/>`auth.oidc` | Settings > System > Access > Single sign-on. Sign in to the UI through an OIDC provider; see [Single sign-on](/v2/operate/sso/). |
 | Password sign-in<br/>`auth.local_login` | Settings > System > Access > Single sign-on. Turn off to allow only SSO. |
 | Prometheus metrics<br/>`metrics.prometheus` | Settings > System > Access. Serves `/metrics` behind the admin API key. |
