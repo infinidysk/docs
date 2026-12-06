@@ -113,6 +113,7 @@ Each table lists the setting path, its default and what it takes.
 | `sab.api_key` | generated | Text. The key Arrs use as the download client. |
 | `sab.categories` | `["audio","software","tv","movies"]` | JSON list of category names. |
 | `sab.manual_category` | `uncategorized` | Category for NZBs sent without one, or with `*`. |
+| `sab.unread_api_key` | empty | Text, different from `sab.api_key`. A second key for streaming clients. [Remove unread downloads](/v2/operate/maintenance/#category-folders-an-arr-uses) may remove what it adds, even in category folders an Arr uses. Not generated. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 
 ### Sign-in (`auth`)
 
@@ -275,7 +276,9 @@ See [Maintenance](/v2/operate/maintenance/).
 |---------|---------|--------|
 | `maintenance.window.start` | `03:00` | `HH:MM` in `TZ`. |
 | `maintenance.window.end` | `06:00` | `HH:MM` in `TZ`. An end at or before the start ends the next day. |
-| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links` and `remove-unlinked`. Database compaction always runs. |
+| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `remove-unread-downloads` <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> and `backup-database`. Database compaction always runs. |
+| `maintenance.unread_days` | `30` | 7 or more. Days without a play before [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads) removes a download. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| `maintenance.unread_categories` | `[]` | JSON list of folder names under `/content`; case does not matter. Empty means every folder the job may use. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 
 ### Metrics (`metrics`)
 

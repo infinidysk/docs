@@ -1,6 +1,6 @@
 ---
 title: Maintenance
-description: The daily maintenance window in 2.x and the jobs that remove unlinked files, remove dead links, compact the database and back it up.
+description: The daily maintenance window in 2.x and the jobs that remove unlinked files, remove unread downloads, remove dead links, compact the database and back it up.
 ---
 
 Maintenance jobs are housekeeping tasks. Each one can run by hand, as a dry run, or once in every daily maintenance window. They live under Settings > System > Maintenance.
@@ -51,6 +51,51 @@ The job deletes nothing and waits for you to review the list when it finds newly
 A newly unlinked file is one no earlier run recorded. The held report names the check that held it.
 
 You can confirm a held report or a dry run. Files a run found unlinked at least 20 hours ago go when you confirm. For the other files, confirming starts the 20-hour wait. The button says which: **Remove N files now**, **Schedule removal of N files**, or both. The next run does not hold again for the same files. After a library folder is removed from settings, every file's wait starts over.
+
+## Remove unread downloads
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
+
+Deletes downloads nobody played for a while, with their history. It is for downloads no Arr imports, such as ones you add by hand or a streaming client adds, and play from the mount or WebDAV. Off by default.
+
+Under the job, set:
+
+- **Unread for (days)**: a download goes once none of its files was played for this many days. Default 30, at least 7.
+- **Target category folders**: the folders under `/content` the job may remove from, such as `manual`. Case does not matter. Empty means every folder the job may use.
+
+A play counts when one open of a file reads 10 MB or 1% of the file, whichever is smaller. Play times are saved at most once a day per file, so a download stays at least a day longer than the setting.
+
+### What keeps a download
+
+A download stays whole when any of its files:
+
+- is open in a player;
+- was imported by an Arr;
+- is linked from a symlink or STRM file in your [library folders](/v2/operate/library-folders/);
+- is in another download's history.
+
+Links count as of the last walk of your library folders, just before the run removes anything. The job does not need library folders, but without them no link keeps a download.
+
+### Category folders an Arr uses
+
+The job leaves alone every download in a category folder that an enabled Arr downloads into, even when you list that folder. The one exception is a download a streaming client added with the **unread cleanup key**.
+
+Use this when a streaming client and your Arrs share categories, such as `movies` and `tv`:
+
+1. Under Settings > Automation > Download client > Connection, generate an **Unread cleanup key**. It must differ from the API key. To set it with a variable, use `INFINIDYSK__SAB__UNREAD_API_KEY`.
+2. Enter it as the streaming client's SABnzbd API key. Keep your Arrs on the regular API key.
+
+The unread cleanup key can add NZBs by URL and read the queue and history, nothing else. The cleanup applies to downloads added with it after you set it. If the same NZB is also sent with the regular API key while it is queued, the download stays protected.
+
+The job needs to know which categories each Arr uses. When an enabled Arr was not checked since its settings changed, the run removes nothing. Run it again once the Arrs page shows every Arr checked.
+
+### Runs
+
+- Each run removes at most 100 downloads, oldest first. The next run goes on.
+- A dry run lists what would go. Confirm it to remove the listed downloads that still qualify.
+- A run stops when settings are saved, or an Arr's categories change, while it runs. Run it again.
+
+Play times are recorded from the first start of 2.1.0, and again from scratch after a restore. Until play times cover the whole unread period, the **Unread for (days)** you set, a run removes nothing and says when it can. Once the history is cleared, a download's finish time is when its folder was made.
 
 ## Remove dead links
 
