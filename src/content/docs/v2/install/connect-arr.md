@@ -13,7 +13,7 @@ In each Arr, add a **SABnzbd** download client:
 |-------|-------|
 | Host | `infinidysk` (the container name) |
 | Port | `3000` |
-| API key | The API key under Settings > Automation > Download client > Connection |
+| API key | The API key under Settings > Automation > Download client > Connection. Not the unread cleanup key, which is for streaming clients. |
 | Category | One of the categories under Settings > Automation > Download client > Categories, for example `tv` or `movies` |
 
 The download client has no path field. infinidysk tells the Arr where each completed download is: in the mount with symlinks, in the STRM folder with STRM. The Arr must see that folder. The same path as in infinidysk is simplest; otherwise add a Remote Path Mapping. See [Which path goes where](/v2/install/paths/#when-paths-cannot-match).
