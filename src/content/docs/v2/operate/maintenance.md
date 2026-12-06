@@ -95,7 +95,7 @@ The job needs to know which categories each Arr uses. When an enabled Arr was no
 - A dry run lists what would go. Confirm it to remove the listed downloads that still qualify.
 - A run stops when settings are saved, or an Arr's categories change, while it runs. Run it again.
 
-Play times are recorded from the first start of 2.1.0, and again from scratch after a restore. Until a whole window is recorded, a run removes nothing and says when it can. Once the history is cleared, a download's finish time is when its folder was made.
+Play times are recorded from the first start of 2.1.0, and again from scratch after a restore. Until play times cover the whole unread period, the **Unread for (days)** you set, a run removes nothing and says when it can. Once the history is cleared, a download's finish time is when its folder was made.
 
 ## Remove dead links
 
