@@ -163,6 +163,11 @@
 	border: 1px solid var(--sl-color-hairline);
 }
 
+:root[data-theme='light'] .screenshot-dark,
+:root:not([data-theme='light']) .screenshot-light {
+	display: none;
+}
+
 /* One accent for every card icon instead of Starlight's rotating colours. */
 .card {
 	--sl-card-border: var(--sl-color-accent);
@@ -273,7 +278,7 @@
 
 @media (min-width: 50rem) {
 	.version-from {
-		grid-area: 2 / 1;
+		grid-area: 2 / 2;
 		margin: 0;
 	}
 }
@@ -515,7 +520,7 @@
 
 /* Small text stops at about 80 characters. */
 .how-strip figcaption,
-.home p.perf-method {
+p.perf-method {
 	max-width: 32rem;
 }
 
@@ -604,14 +609,8 @@
 .perf {
 	display: grid;
 	gap: 1.5rem;
+	max-width: 42rem;
 	margin-top: 1.25rem;
-}
-
-@media (min-width: 50rem) {
-	.perf {
-		grid-template-columns: 1fr 1fr;
-		gap: 1.75rem 3rem;
-	}
 }
 
 .perf-label {
@@ -685,7 +684,7 @@
 	text-align: end;
 }
 
-.home p.perf-method {
+p.perf-method {
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
 }

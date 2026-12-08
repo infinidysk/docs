@@ -9,11 +9,22 @@ export const collections = {
 		loader: changelogsLoader([
 			{
 				provider: 'conventional-changelog',
-				base: 'v1/changelog',
+				base: 'v2/changelog',
 				changelog: 'https://raw.githubusercontent.com/infinidysk/infinidysk/main/CHANGELOG.md',
 				title: 'Changelog',
 				pageSize: 20,
 				// A custom process gets the raw heading, so return the bare version (the date is still parsed).
+				process: ({ title }) => {
+					const version = /^v?(\d+\.\d+\.\d+\S*)/.exec(title)?.[1];
+					return version?.startsWith('2.') ? version : undefined;
+				},
+			},
+			{
+				provider: 'conventional-changelog',
+				base: 'v1/changelog',
+				changelog: 'https://raw.githubusercontent.com/infinidysk/infinidysk/v1/CHANGELOG.md',
+				title: 'Changelog',
+				pageSize: 20,
 				// Pre-1.0 entries predate the project and reference other projects.
 				process: ({ title }) => {
 					const version = /^v?(\d+\.\d+\.\d+\S*)/.exec(title)?.[1];

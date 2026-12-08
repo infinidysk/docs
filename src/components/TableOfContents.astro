@@ -3,7 +3,8 @@ import DefaultTableOfContents from '@astrojs/starlight/components/TableOfContent
 import PageActions from '../../node_modules/starlight-page-actions/components/PageActions.astro';
 
 // Changelog pages are generated from a remote file, so they have no Markdown copy.
-const showActions = !Astro.locals.starlightRoute.id.startsWith('v1/changelog');
+const id = Astro.locals.starlightRoute.id;
+const showActions = !id.startsWith('v1/changelog') && !id.startsWith('v2/changelog');
 ---
 
 <DefaultTableOfContents />

@@ -27,6 +27,15 @@ import HowItWorks from '../../components/HowItWorks.astro';
 <div class="home">
 
 <nav class="not-content version-picker" aria-label="Documentation versions">
+	<a class="version" href="/v2/">
+		<span class="version-head">
+			<span class="version-number">2.x</span>
+			<Badge text="Latest" variant="success" />
+		</span>
+		<span class="version-body">Rewritten in Rust. Starts in under 0.2 seconds, uses less than half the CPU per GB streamed and mounts over FUSE itself. One-step upgrade from 1.x.</span>
+		<code class="version-image">ghcr.io/infinidysk/infinidysk-next</code>
+		<span class="version-cta">Read the 2.x docs <Icon name="right-arrow" /></span>
+	</a>
 	<a class="version" href="/v1/">
 		<span class="version-head">
 			<span class="version-number">1.x</span>
@@ -37,15 +46,6 @@ import HowItWorks from '../../components/HowItWorks.astro';
 		<span class="version-cta">Read the 1.x docs <Icon name="right-arrow" /></span>
 	</a>
 	<p class="version-from">Coming from nzbdav-dev/nzbdav 0.6.4? <a href="/v1/getting-started/migration/">Start here</a></p>
-	<a class="version" href="/v2/">
-		<span class="version-head">
-			<span class="version-number">2.x</span>
-			<Badge text="Latest" variant="success" />
-		</span>
-		<span class="version-body">Rewritten in Rust. Starts in half a second, uses less than half the CPU per GB streamed and mounts over FUSE itself. One-step upgrade from 1.x.</span>
-		<code class="version-image">ghcr.io/infinidysk/infinidysk-next</code>
-		<span class="version-cta">Read the 2.x docs <Icon name="right-arrow" /></span>
-	</a>
 </nav>
 
 <p class="version-hint">New install? Pick 2.x, unless you need a 1.x feature that <a href="/v2/whats-new/#feature-comparison">2.x does not have yet</a>. Already running infinidysk? Match the image name in your compose file. Still on <code>ghcr.io/nzbdav/nzbdav</code>? That is 1.x under its old name; <a href="/v1/community/renaming-to-infinidysk/">switch the image</a> and keep everything else.</p>
@@ -74,8 +74,9 @@ Chat on Discord and follow releases. After joining, use the channel and role sel
 
 <div class="not-content button-row">
 	<LinkButton href="https://discord.gg/DAya7W6QMa" icon="discord" iconPlacement="start">Join Discord</LinkButton>
-	<LinkButton href="https://github.com/infinidysk/infinidysk/releases?q=tag%3Av1" icon="github" iconPlacement="start" variant="secondary">1.x releases</LinkButton>
+	<LinkButton href="https://github.com/infinidysk/infinidysk/releases?q=tag%3Av2" icon="github" iconPlacement="start" variant="secondary">2.x releases</LinkButton>
 	<LinkButton href="https://github.com/orgs/infinidysk/packages/container/package/infinidysk-next" icon="github" iconPlacement="start" variant="secondary">2.x images</LinkButton>
+	<LinkButton href="https://github.com/infinidysk/infinidysk/releases?q=tag%3Av1" icon="github" iconPlacement="start" variant="secondary">1.x releases</LinkButton>
 </div>
 
 infinidysk is free and open source. If infinidysk is useful to you, you can support its development.
