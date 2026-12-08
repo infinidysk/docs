@@ -18,24 +18,37 @@ Each provider has:
 | Priority | Lower numbers are asked first. See below. |
 | Download cap | Optional, in GB. Monthly with a reset day, or a prepaid block that resets only by hand. |
 
+Use **Test connection** in the provider dialog to verify your credentials before saving. If a provider later rejects your login, infinidysk pauses it and marks it **Login rejected**; fix the account or credentials and press **Retry login**.
+
 ## Backbones
 
 Many providers resell the same article storage, called a backbone. Providers on the same backbone are missing the same articles, so asking a second one after a miss rarely helps. infinidysk treats providers that share a backbone as one group.
 
-The backbone comes from the catalog and cannot be typed in by hand.
+The priority editor links providers that share a backbone with a dashed gutter line and a **Same backbone as …** notice. The backbone comes from the catalog and cannot be typed in by hand.
 
 ## Priority levels
 
 Providers with the same priority number form one pool and share the load. The next level is asked only when every provider in the level before it missed an article. This is always on.
 
-Drag providers between levels in the priority editor. A common setup:
+Drag providers between levels in the priority editor. The UI labels levels **Primary** (`priority: 0`), **Fallback 1** (`priority: 1`), **Fallback 2** (`priority: 2`), and so on. A common setup:
 
-- **Level 1:** your unlimited providers, on different backbones.
-- **Level 2:** block accounts, used only for articles level 1 is missing.
+- **Primary (`priority: 0`):** your unlimited providers, on different backbones.
+- **Fallback 1 (`priority: 1`):** block accounts, used only for articles the primary level is missing.
 
 ## Download caps
 
-When a provider uses up its cap, requests go to other providers until it resets. Health checks skip a provider at its cap first, so playback keeps its data.
+When a provider uses up its cap, requests go to other providers until it resets. Health checks skip a provider at its cap first, so playback keeps its data. Monthly quotas reset at 00:00 UTC on the configured reset day.
+
+To adjust a provider's tracked usage — for example when adding a block that is already partly used — open its row menu and choose **Reset usage**. You can enter **Already used (GB)** and, for monthly plans, choose **Make today the monthly reset day**.
+
+## Speed test and Auto-Tune Pipeline
+
+Under Settings > Platform > Providers you can measure throughput and tune pipelining without leaving the UI:
+
+- **Speed test** (in a provider's row actions) downloads a public 1 GB test NZB (`sabnzbd.org`) on that provider and records its throughput in MB/s.
+- **Auto-tune pipeline** (in the page header) tests pipeline depths `1`, `4`, `8` and `16` on 4 connections for each enabled provider and saves the fastest depth that beats depth `1` by at least 10%.
+
+Both tests wait for active work to settle, stop immediately if playback starts, count transferred bytes against provider download caps, and label each result *direct* or *via SOCKS5*.
 
 ## Provider proxy
 

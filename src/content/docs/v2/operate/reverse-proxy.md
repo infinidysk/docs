@@ -5,13 +5,65 @@ description: Put infinidysk 2.x behind a reverse proxy, and set the public URL, 
 
 Containers on the same Docker network (Arrs, media servers) can keep using `http://infinidysk:3000` directly. A reverse proxy is for reaching infinidysk from elsewhere.
 
-Proxy everything to port 3000: the UI, the SABnzbd API, WebDAV and playback links all share it. Serve infinidysk at the root of its own host name; a sub-path such as `/infinidysk` is not supported. A minimal Caddy example:
+Proxy everything to port 3000: the UI, the SABnzbd API, WebDAV and playback links all share it. Serve infinidysk at the root of its own host name; a sub-path such as `/infinidysk` is not supported.
+
+### Caddy
 
 ```
 infinidysk.example.com {
-    reverse_proxy infinidysk:3000
+    reverse_proxy infinidysk:3000 {
+        flush_interval -1
+    }
 }
 ```
+
+Caddy sends `X-Forwarded-For` and `X-Forwarded-Proto` by default. `flush_interval -1` disables response buffering for media playback and live UI events.
+
+### Nginx
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name infinidysk.example.com;
+
+    # Allow large NZBs (up to 256 MB) and SQLite backup uploads.
+    client_max_body_size 0;
+
+    location / {
+        proxy_pass http://infinidysk:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Stream media and SSE live updates without buffering or short timeouts.
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+    }
+}
+```
+
+### Traefik
+
+```yaml
+services:
+  infinidysk:
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.infinidysk.rule=Host(`infinidysk.example.com`)
+      - traefik.http.routers.infinidysk.entrypoints=websecure
+      - traefik.http.routers.infinidysk.tls=true
+      - traefik.http.services.infinidysk.loadbalancer.server.port=3000
+      - traefik.http.services.infinidysk.loadbalancer.responseforwarding.flushinterval=-1
+```
+
+## Streaming, live updates and uploads
+
+- **Disable response buffering** so media playback and live UI events (`/api/v1/events`, which also sends `X-Accel-Buffering: no`) stream without stalling.
+- **Raise read and idle timeouts** if your proxy defaults to 60 seconds; long playback connections stay open while a player buffers or pauses.
+- **Raise the maximum upload size** if you upload large NZBs (up to 256 MB) or restore large SQLite backups through the UI.
 
 ## Public URL
 

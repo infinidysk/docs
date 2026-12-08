@@ -15,11 +15,11 @@ Every install serves an OpenAPI 3.1 spec of its admin API at `/api/v1/openapi.js
 curl -s http://localhost:3000/api/v1/openapi.json -o openapi.json
 ```
 
-Any OpenAPI tool can read it, such as a client generator or an API browser.
+Any OpenAPI tool can read it, such as a client generator or an API browser. To export the spec offline without starting the server, run `infinidysk openapi`.
 
 ## Sign in from a script
 
-Send the admin API key in an `X-Api-Key` header. The key is under Settings > System > Access > Admin API. To set it yourself, use `INFINIDYSK__AUTH__API_KEY`; see [Secrets](/v2/reference/environment/#secrets). The SABnzbd API key does not work here.
+Send the admin API key in an `X-Api-Key` header or as `Authorization: Bearer <admin API key>`. The key is under Settings > System > Access > Admin API. To set it yourself, use `INFINIDYSK__AUTH__API_KEY`; see [Secrets](/v2/reference/environment/#secrets). The SABnzbd API key does not work here.
 
 A browser that is signed in to the web UI uses its session cookie instead.
 
@@ -102,3 +102,19 @@ Then open it from the System page, or from Settings > System > Access > Admin AP
 The browser is [Scalar](https://github.com/scalar/scalar), built into infinidysk. It makes no requests to other hosts. Its features that use Scalar's online services are off.
 
 For the SABnzbd API, open **SABnzbd API** at the top of the sidebar and paste the SABnzbd API key under **Authentication**.
+
+## Live events (SSE)
+
+`GET /api/v1/events` streams Server-Sent Events (`text/event-stream`, with `X-Accel-Buffering: no`) using admin authentication. It emits `queue`, `history`, `health` and `resync` invalidation events plus a `live` snapshot every 2 seconds with active reads, throughput and connection counts.
+
+## SABnzbd API
+
+The SABnzbd-compatible API at `/api` is for Sonarr, Radarr and other SAB clients. For custom scripts, the admin API under `/api/v1` is easier to use.
+
+- **Version reported:** `4.5.1`.
+- **Auth:** `apikey` parameter (query or form) or `X-Api-Key` header, using the key under Settings > Automation > Download client > Connection. `mode=version` needs no key.
+- **Supported modes:** `version`, `get_config`, `get_cats`, `status`, `fullstatus`, `addfile`, `addurl`, `queue` (`name=delete|pause|resume`), `history` (`name=delete`), `retry`, `pause`, `resume`, and `config` (`name=speedlimit`, accepted as a no-op). Any other mode answers `400`.
+- **Unread cleanup key:** `sab.unread_api_key` works only for `addurl` and for `queue` / `history` listings, and opts added downloads into [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads).
+- **Format and units:** accepts `GET` and `POST` (query, form, multipart up to 256 MB, or JSON `nzo_ids`), always responds in JSON regardless of `output`, and keeps SABnzbd's field units (`mb` is MiB).
+
+To queue or remove NZBs over WebDAV instead of HTTP API calls, upload to or delete from `/nzbs/<category>/`; see [WebDAV](/v2/operate/webdav/).

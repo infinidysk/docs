@@ -40,6 +40,8 @@ services:
 2. Open `http://<host>:3000` and create the admin account.
 3. Add your providers. See [Providers](/v2/install/providers/).
 4. Plan your folders. See [Which path goes where](/v2/install/paths/).
+5. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/).
+6. Share the mount or public URL with your media server. See [Connect your media server](/v2/install/media-servers/).
 
 :::caution
 Create the admin account before you expose port 3000 to an untrusted network. Until an admin exists, anyone who reaches the page can create one. To create it from the Compose file instead, see [Unattended deployment](/v2/install/unattended/).

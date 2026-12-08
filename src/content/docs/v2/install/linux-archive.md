@@ -78,6 +78,39 @@ infinidysk creates the data folder if it is missing. Then continue with [First s
 
 When infinidysk runs as a user other than root, `fusermount3` allows the mount for other users (your media server) only with `user_allow_other` in `/etc/fuse.conf`.
 
+### Run with systemd
+
+Example unit at `/etc/systemd/system/infinidysk.service` for an install extracted into `/opt/infinidysk`:
+
+```ini
+[Unit]
+Description=infinidysk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infinidysk
+Group=media
+Environment=INFINIDYSK_CONFIG_DIR=/var/lib/infinidysk
+Environment=TZ=Etc/UTC
+# Set UMask=0007 if Arrs run as another user in the shared group and import STRM files.
+ExecStart=/opt/infinidysk/infinidysk
+Restart=on-failure
+RestartSec=5
+ReadWritePaths=/opt/infinidysk /var/lib/infinidysk
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Replace `User`, `Group` and `TZ` with your own values, and add your library folders and STRM folder to `ReadWritePaths=` if you also harden the unit with `ProtectSystem=strict`. Then enable and start it:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now infinidysk
+```
+
 ## Update
 
 ### With the Update button
