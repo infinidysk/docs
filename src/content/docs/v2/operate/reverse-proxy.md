@@ -26,6 +26,10 @@ server {
     listen 443 ssl http2;
     server_name infinidysk.example.com;
 
+    # Required unless inherited from an enclosing http block.
+    ssl_certificate /etc/letsencrypt/live/infinidysk.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/infinidysk.example.com/privkey.pem;
+
     # Allow large NZBs (up to 256 MB) and SQLite backup uploads.
     client_max_body_size 0;
 

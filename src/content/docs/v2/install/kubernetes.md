@@ -19,13 +19,17 @@ By default, the pod runs non-root and serves WebDAV, the SABnzbd API and the UI 
 
 Pick a version from the [2.x releases](https://github.com/infinidysk/infinidysk/releases?q=tag%3Av2). The chart version is the release tag without the leading `v` (for example `2.1.0`). There is no `latest` chart tag.
 
+Install with the chart defaults (non-root WebDAV mode):
+
 ```sh
 CHART_VERSION=2.1.0
 helm upgrade --install infinidysk oci://ghcr.io/infinidysk/charts/infinidysk \
   --version "${CHART_VERSION}" \
   --namespace infinidysk --create-namespace \
-  --values values.yaml --timeout 15m --wait
+  --timeout 15m --wait
 ```
+
+To customize settings, secrets, FUSE or Ingress from the sections below, save them to `values.yaml` and pass `--values values.yaml` to the command above.
 
 Open the UI through a private port-forward to complete first-run setup before exposing an Ingress or HTTPRoute:
 

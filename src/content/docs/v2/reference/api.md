@@ -114,7 +114,8 @@ The SABnzbd-compatible API at `/api` is for Sonarr, Radarr and other SAB clients
 - **Version reported:** `4.5.1`.
 - **Auth:** `apikey` parameter (query or form) or `X-Api-Key` header, using the key under Settings > Automation > Download client > Connection. `mode=version` needs no key.
 - **Supported modes:** `version`, `get_config`, `get_cats`, `status`, `fullstatus`, `addfile`, `addurl`, `queue` (`name=delete|pause|resume`), `history` (`name=delete`), `retry`, `pause`, `resume`, and `config` (`name=speedlimit`, accepted as a no-op). Any other mode answers `400`.
+- **Job IDs and pause/resume:** `mode=pause` and `mode=resume` pause or resume the whole queue. Per-job `mode=queue&name=pause` and `mode=queue&name=resume` take comma-separated IDs in the `value` parameter (they do not read JSON `nzo_ids`). A JSON body with `{"nzo_ids": [...]}` is accepted alongside `value` for `mode=queue&name=delete`, `mode=history&name=delete` and `mode=retry`.
 - **Unread cleanup key:** `sab.unread_api_key` works only for `addurl` and for `queue` / `history` listings, and opts added downloads into [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads).
-- **Format and units:** accepts `GET` and `POST` (query, form, multipart up to 256 MB, or JSON `nzo_ids`), always responds in JSON regardless of `output`, and keeps SABnzbd's field units (`mb` is MiB).
+- **Format and units:** accepts `GET` and `POST` (query, form, multipart up to 256 MB, or JSON `nzo_ids` on the actions above), always responds in JSON regardless of `output`, and keeps SABnzbd's field units (`mb` is MiB).
 
 To queue or remove NZBs over WebDAV instead of HTTP API calls, upload to or delete from `/nzbs/<category>/`; see [WebDAV](/v2/operate/webdav/).

@@ -278,7 +278,7 @@ See [Maintenance](/v2/operate/maintenance/).
 | `maintenance.window.start` | `03:00` | `HH:MM` in `TZ`. |
 | `maintenance.window.end` | `06:00` | `HH:MM` in `TZ`. An end before the start ends the next day. Start and end must differ. |
 | `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `remove-unread-downloads` <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> and `backup-database`. Database compaction always runs. |
-| `maintenance.backup.dir` | `backups` beside the database (`/config/backups`) | Absolute path outside the mount and outside the database's own folder. See [Backups and restore](/v2/operate/backups/). |
+| `maintenance.backup.dir` | `backups` beside the database (`/config/backups`) | Absolute path outside the mount. It must not be the database's own folder. See [Backups and restore](/v2/operate/backups/). |
 | `maintenance.backup.keep` | `3` | 1–100. Scheduled and manual backups kept; pinned, uploaded and added backups do not count. |
 | `maintenance.unread_days` | `30` | 7 or more. Days without a play before [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads) removes a download. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | `maintenance.unread_categories` | `[]` | JSON list of folder names under `/content`; case does not matter. Empty means every folder the job may use. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |

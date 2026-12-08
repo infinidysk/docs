@@ -73,7 +73,10 @@ Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and
 
 **Too many failed sign-ins; try again in …** means this client entered a wrong password too often. Wait the time shown, then sign in with the right password. See [Wrong passwords](/v2/operate/reverse-proxy/#wrong-passwords).
 
-If everyone behind a reverse proxy gets locked out together, the proxy is not in **Trusted proxies** under Settings > System > Network, so infinidysk sees every client as the proxy's address. Add the proxy's IP or CIDR range there and make sure the proxy sends `X-Forwarded-For`.
+If several clients behind a reverse proxy get locked out together, check two possible causes before changing settings:
+
+- **Shared IPv6 `/64`:** clients in the same IPv6 `/64` share one sign-in limit even when the proxy is trusted. Check the forwarded client addresses in your proxy logs to see whether the requests come from the same `/64`.
+- **Untrusted proxy:** if the proxy is not listed under **Trusted proxies** in Settings > System > Network (or does not send `X-Forwarded-For`), infinidysk sees every client as the proxy's own address. Add the proxy's IP or CIDR range there and forward `X-Forwarded-For`.
 
 ## Provider shows Login rejected or Paused
 

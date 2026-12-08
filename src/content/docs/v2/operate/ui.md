@@ -3,7 +3,7 @@ title: Web UI, Explorer and playback tester
 description: Use the infinidysk 2.x web UI to inspect files in Explorer, test playback with live diagnostics, manage the queue, read Stats, and change theme or language.
 ---
 
-The web UI runs on port 3000 and updates live over Server-Sent Events. Every page works on desktop and mobile screens.
+The web UI runs on port 3000 by default (change it with [`INFINIDYSK_LISTEN`](/v2/reference/environment/#startup-variables)) and updates live over Server-Sent Events. Every page works on desktop and mobile screens.
 
 ## Overview
 

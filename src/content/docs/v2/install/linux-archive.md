@@ -92,19 +92,23 @@ Wants=network-online.target
 Type=simple
 User=infinidysk
 Group=media
+StateDirectory=infinidysk
 Environment=INFINIDYSK_CONFIG_DIR=/var/lib/infinidysk
 Environment=TZ=Etc/UTC
 # Set UMask=0007 if Arrs run as another user in the shared group and import STRM files.
 ExecStart=/opt/infinidysk/infinidysk
 Restart=on-failure
 RestartSec=5
-ReadWritePaths=/opt/infinidysk /var/lib/infinidysk
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Replace `User`, `Group` and `TZ` with your own values, and add your library folders and STRM folder to `ReadWritePaths=` if you also harden the unit with `ProtectSystem=strict`. Then enable and start it:
+`StateDirectory=infinidysk` creates `/var/lib/infinidysk` owned by `User`:`Group` automatically on first start. If you point `INFINIDYSK_CONFIG_DIR` elsewhere, create that directory owned by `User` before starting the unit.
+
+Do not add mount-namespace hardening directives (`ProtectSystem=`, `ReadWritePaths=`, `PrivateTmp=`, and similar) to a unit that runs the built-in FUSE mount: systemd isolates the service's mount namespace and disables mount propagation to the host, so host Arr and media-server processes see an empty mount directory. If you run WebDAV-only with read-only hardening, add `/opt/infinidysk` to `ReadWritePaths=` so the Update button can replace the binary; see [The folder is read-only for the service](#the-folder-is-read-only-for-the-service).
+
+Replace `User`, `Group` and `TZ` with your own values, then enable and start the unit:
 
 ```bash
 sudo systemctl daemon-reload
