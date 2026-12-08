@@ -22,6 +22,8 @@ Port 3000 serves everything: the UI, the SABnzbd API, WebDAV, `.strm` playback l
 | `/config/infinidysk.sqlite.before-restore` | The database a [restore](/v2/operate/backups/#undo-a-restore) replaced, kept for undo. |
 | `/config/logs/` | Log files. See [Logs and traces](/v2/operate/logs-traces/). |
 | `/config/cache/` | The disk cache, when turned on, unless you set another folder under Settings > Platform > Performance. |
+| `/config/repairs/` | Saved [PAR2 repair](/v2/how-it-works/health/#par2-repair) articles (up to 4 GB). |
+| `/config/infinidysk.lock` | File lock held while infinidysk is running, so a replacement process waits until the previous one stops and unmounts. |
 | `/mnt/infinidysk` | The mount, by default. Set under Settings > Platform > Mount. |
 
 ## Mount layout

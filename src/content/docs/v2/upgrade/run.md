@@ -9,7 +9,7 @@ Do the steps in [Before you upgrade](/v2/upgrade/) first, and [Move off rclone](
 
 1. Start 2.x with `./config-2.0:/config` and `TZ` set to the zone 1.x ran in (see the [compose file](/v2/install/docker/#compose-file)). The import runs on first start; the UI shows progress and the full report. Until it is done the container shows `starting`; see [Health check](/v2/install/docker/#health-check).
 2. Sign in with your 1.x admin login.
-3. If the container name or port changed, update the SABnzbd download client in each Arr. 1.x served on port 8080; 2.x uses 3000. The API key stays the same.
+3. Check the SABnzbd download client in each Arr. 2.x serves everything on port `3000`. If 1.x Arrs already talked to port `3000`, keep it; if they pointed directly at 1.x's internal backend port `8080`, change the port to `3000`. Update the host too if the container name changed. The API key stays the same.
 4. If 1.x used rclone, run the [checks after the first start](/v2/upgrade/rclone/#check-after-the-first-start).
 
 ## Do not run both
@@ -25,3 +25,14 @@ Stop 2.x and start 1.x on the original `./config`. Anything imported or added wh
 Settings for features 2.x does not have yet are listed in the import report; see [What's new in 2.x](/v2/whats-new/#feature-comparison). The rclone settings (RC notifications, cache flags) are dropped; the built-in mount does not need them.
 
 Environment variables do not carry over. `ENABLE_API_DOCS=true` becomes `INFINIDYSK_API_DOCS=true`, and the API browser moves from `/scalar/` to `/api/v1/docs`; see [Admin API](/v2/reference/api/#api-browser).
+
+## After the upgrade
+
+### 1.x files left on disk
+
+2.x leaves your 1.x files (`db.sqlite*` and `blobs/`) untouched. After the upgrade, the Overview and System pages show an **infinidysk 1.x data** notice that measures how much disk space those files still use and warns if 2.x is still reading any staged 1.x repair data. Once you are happy with 2.x and no longer plan to roll back, you can delete those leftover files yourself.
+
+### Existing STRM files and saved repairs
+
+- **1.x STRM playback links** keep working while infinidysk rewrites your library to the 2.x format and for a 7-day quiet period afterwards. You can end acceptance early under Settings > Automation > Library (**Stop accepting now**).
+- **1.x saved PAR2 repairs** are preserved as candidates and become normal 2.x saved repairs after full PAR2 verification. Unusable candidates are reported and left untouched.

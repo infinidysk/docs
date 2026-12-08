@@ -28,7 +28,7 @@ New releases are checked often; a check is due again after about as long as the 
 | Suspect | One confirmed miss; a second check follows in 15 minutes. |
 | Repairing | Damage confirmed; a replacement is being requested. |
 | Hidden | The Arr accepted a replacement request; the file is hidden until the new one imports, or for up to 24 hours. |
-| Action needed | infinidysk cannot or may not fix it; it is listed on the Health page. |
+| Needs action | infinidysk cannot or may not fix it; it is listed under **Needs action** on the Health page. |
 | Ignored | You chose to stop monitoring it. |
 
 ## Repair
@@ -45,7 +45,7 @@ Automatic replacement stops after 3 replacements of the same episode, movie, alb
 - A replacement the Arr had already queued on its own does not count.
 - A file that holds several episodes needs room under the limit for each of them.
 
-At the limit the file is kept and listed under **Needs attention** on the Health page. Its message says when the next automatic replacement is allowed. **Try another replacement** allows one more now. The file's own three attempts still apply.
+At the limit the file is kept and listed under **Needs action** on the Health page. Its message says when the next automatic replacement is allowed. **Try another replacement** allows one more now. The file's own three attempts still apply.
 
 ### Replacement outcome <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
@@ -53,7 +53,14 @@ When the Arr imports a single file for the replaced episode or movie, its first 
 
 The outcome stays unknown, and the history says so, when the new file covers only part of a replaced season pack, when the Arr imports several files, and for albums and books.
 
-A broken file no Arr imported (unowned) is deleted by default. Installs upgraded from 1.x mark it "action needed" instead.
+A broken file no Arr imported (unowned) is deleted by default. Installs upgraded from 1.x keep it in **Needs action** instead.
+
+## Using the Health page
+
+- **Needs action:** Select files on the current page or across all pages to run bulk **Re-check**, **Try another replacement**, or **Remove** actions.
+- **Library cleanup on hold:** Appears when [daily Arr library reconciliation](/v2/install/connect-arr/#daily-library-reconciliation) finds more than 5% of an Arr's files missing, letting you **Keep all** or **Delete files**.
+- **Rejected releases:** Lists releases currently blocklisted for 14 days after replacement requests.
+- **History:** Searchable 30-day log of health check results, filterable by outcome.
 
 ## Order of work
 
@@ -61,7 +68,7 @@ Health work runs in this order: playback rechecks, due repairs, due confirming c
 
 ## PAR2 repair
 
-This is an experiment and is off by default. Turn on **Repair original articles with PAR2** under Settings > Experiments (`par2-repair`), save and restart. Back up `/config` first.
+This is an experiment and is off by default. Turn on **Repair original articles with PAR2** under Settings > System > Experiments (`par2-repair`), save and restart. Back up `/config` first.
 
 Arr replacement comes first. PAR2 repair rebuilds missing articles from the release's PAR2 recovery data:
 
@@ -95,8 +102,8 @@ Under Settings > Automation > Health monitoring:
 | **Routine checks** | Run routine checks. Playback failures are still recorded when off. On by default. |
 | **Health sample size** | `health.check_percent`: articles checked by scheduled checks, re-checks and playback reports, 5–100%. 5% by default. |
 | **Analyze media automatically** | Read each good media file once with ffprobe and show its codecs in the Explorer. Never changes health. On by default. |
-| **Replace broken files automatically** | Ask the Arr for a replacement. Off marks the file "action needed" instead. On by default. |
-| **Broken files not imported by an Arr** | Delete them (the default), or mark them "action needed". |
+| **Replace broken files automatically** | Ask the Arr for a replacement. Off keeps broken files in **Needs action** instead. On by default. |
+| **Broken files not imported by an Arr** | Delete them (the default), or keep them in **Needs action**. |
 | **Keep files with small gaps** | Allow playback over small gaps. Off treats any confirmed miss as missing. On by default. |
 
 The separate **Import sample size** control is under Settings > Automation > Imports; see [Settings](/v2/reference/settings/).

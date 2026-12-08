@@ -22,6 +22,7 @@ infinidysk can sign you in to the UI through one OpenID Connect (OIDC) provider,
 
    | Field | What to enter |
    |-------|---------------|
+   | Display name | Shown on the sign-in button as **Sign in with &lt;name&gt;**. Leave empty to show `SSO`. Up to 40 plain-text characters. |
    | Issuer URL | The issuer exactly as the provider publishes it, trailing slash included. Leave empty to turn SSO off. |
    | Client ID | From the provider. |
    | Client secret | From the provider. It is masked in the UI, the API and support bundles. |

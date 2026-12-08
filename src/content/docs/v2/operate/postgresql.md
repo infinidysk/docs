@@ -17,6 +17,7 @@ The library, queue, history and settings move to PostgreSQL. These stay in `/con
 
 - the metrics store, `/config/metrics.sqlite`;
 - the logs, `/config/logs/`;
+- saved [PAR2 repair](/v2/how-it-works/health/#par2-repair) bytes, `/config/repairs/`;
 - the old SQLite file, kept as `/config/infinidysk.sqlite.pre-postgres`;
 - the PostgreSQL URL, in `/config/database.toml`.
 
@@ -87,3 +88,7 @@ To move again later, use a new, empty database, or empty the old one first.
 `INFINIDYSK_DATABASE_URL` always wins over `database.toml`. When it is set, Settings > System > Database shows **Set by `INFINIDYSK_DATABASE_URL`** and offers no move; you manage the database yourself. Remove the variable to manage it from the page.
 
 A `postgres://…` URL in the variable starts infinidysk on that database. It does not copy your SQLite data; an empty database starts as a new install.
+
+## Backups on PostgreSQL
+
+Built-in backups under Settings > System > Backups cover SQLite only. Back up PostgreSQL with `pg_dump`. If you use [PAR2 repair](/v2/how-it-works/health/#par2-repair), stop infinidysk first and take `pg_dump` together with a copy of `/config/repairs/` as a matched pair, then restore both before restarting. Back up `/config/database.toml` with the rest of `/config`.
