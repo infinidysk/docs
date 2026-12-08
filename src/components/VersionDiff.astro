@@ -1,40 +1,47 @@
 ---
 // 1.x/2.x feature comparison, shown on the homepage and on What's new in 2.x.
 type Row = { feature: string; href?: string; v1: string; v2: string };
-const both = (feature: string): Row => ({ feature, v1: 'Yes', v2: 'Yes' });
 const groups: { title: string; rows: Row[] }[] = [
 	{
 		title: 'In both',
 		rows: [
-			'SABnzbd API for Arrs',
-			'WebDAV',
-			'Symlink and STRM imports',
-			'Health checks and Arr replacement',
-			'Multiple providers with priority levels',
-			'Download speed limit',
-			'Disk segment cache',
-			'SQLite and PostgreSQL',
-			'Prometheus metrics',
-			'Backup and restore',
-			'Single sign-on (OIDC)',
-		]
-			.map(both)
-			.concat([
-				{ feature: 'PAR2 repair', href: '/v2/how-it-works/health/#par2-repair', v1: 'Yes', v2: 'Experiment' },
-				{ feature: 'Admin API browser', href: '/v2/reference/api/#api-browser', v1: 'Opt-in', v2: 'Opt-in' },
-			]),
+			{ feature: 'SABnzbd API for Arrs', href: '/v2/install/connect-arr/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'WebDAV', href: '/v2/operate/webdav/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Symlink and STRM imports', href: '/v2/install/import-strategy/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Health checks and Arr replacement', href: '/v2/how-it-works/health/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Multiple providers with priority levels', href: '/v2/install/providers/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Download speed limit', href: '/v2/operate/performance/#download-speed-limit', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Disk segment cache', href: '/v2/operate/performance/#disk-cache', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'SQLite and PostgreSQL', href: '/v2/operate/postgresql/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Prometheus metrics', href: '/v2/operate/prometheus/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Backup and restore', href: '/v2/operate/backups/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'Single sign-on (OIDC)', href: '/v2/operate/sso/', v1: 'Yes', v2: 'Yes' },
+			{ feature: 'PAR2 repair', href: '/v2/how-it-works/health/#par2-repair', v1: 'Yes', v2: 'Experiment' },
+			{ feature: 'Admin API browser', href: '/v2/reference/api/#api-browser', v1: 'Opt-in', v2: 'Opt-in' },
+		],
 	},
 	{
 		title: 'New or changed in 2.x',
 		rows: [
-			{ feature: 'Mount', v1: 'rclone sidecar', v2: 'Built-in FUSE' },
-			{ feature: 'Provider catalog with backbones', v1: 'No', v2: 'Yes' },
+			{ feature: 'Mount', href: '/v2/install/docker/#fuse-in-docker', v1: 'rclone sidecar', v2: 'Built-in FUSE' },
+			{ feature: 'Ports', href: '/v2/reference/paths/#port', v1: '3000 + internal 8080', v2: 'Single port 3000' },
+			{ feature: 'Provider catalog with backbones', href: '/v2/install/providers/#backbones', v1: 'No', v2: 'Yes' },
+			{ feature: 'SOCKS5 proxy for providers', href: '/v2/install/providers/#provider-proxy', v1: 'No', v2: 'Yes' },
+			{ feature: 'Remove unread downloads', href: '/v2/operate/maintenance/#remove-unread-downloads', v1: 'No', v2: 'Yes' },
+			{ feature: 'Move SQLite to PostgreSQL', href: '/v2/operate/postgresql/', v1: 'Manual', v2: 'Built-in UI move' },
+			{ feature: 'Kubernetes Helm chart', href: '/v2/install/kubernetes/', v1: 'No', v2: 'Official OCI chart' },
+			{ feature: 'Book, adult and sports Arrs', href: '/v2/install/connect-arr/', v1: 'Readarr', v2: 'Chaptarr, Whisparr, Sportarr' },
 			{ feature: 'Update from the UI', href: '/v2/operate/updates/', v1: 'No', v2: 'Linux archive' },
 		],
 	},
 	{
 		title: 'Only in 1.x',
 		rows: [
+			{ feature: 'Global connection cap', href: '/v1/configuration/streaming/', v1: 'Yes', v2: 'Not yet' },
+			{ feature: 'Sub-path base URL (URL_BASE)', href: '/v1/configuration/url-base/', v1: 'Yes', v2: 'No (own host)' },
+			{ feature: 'OIDC read-only role', href: '/v1/configuration/oidc/', v1: 'Yes', v2: 'No (admin only)' },
+			{ feature: 'AltMount migration wizard', href: '/v1/guides/altmount-migration/', v1: 'Yes', v2: 'Not yet' },
+			{ feature: 'DUMB packaging', href: '/v2/upgrade/', v1: 'Yes', v2: 'Not yet' },
 			{ feature: 'Addon routes', href: '/v1/features/indexer-search/#profiles-and-adapters', v1: 'Yes', v2: 'Not yet' },
 			{ feature: 'Search, indexers and Prowlarr', href: '/v1/features/indexer-search/', v1: 'Yes', v2: 'Not yet' },
 			{ feature: 'Watchtower, Preflight and Warden', href: '/v1/features/warden-watchdog-preflight/', v1: 'Yes', v2: 'Not yet' },

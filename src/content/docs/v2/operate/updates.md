@@ -9,7 +9,7 @@ How you update depends on how infinidysk is installed. The System page tells you
 |---------|---------|---------------|
 | In-app | The [Linux archive](/v2/install/linux-archive/), run from its extracted folder | The **Update** button on the System page. |
 | Container image | Docker, Podman, Kubernetes | Pull the new image and recreate the container. |
-| Package manager | A binary under `/usr`, `/bin` or `/sbin` | Update it with the package manager. |
+| Package manager | A binary under `/usr` (except `/usr/local`), `/bin` or `/sbin` | Update it with the package manager. |
 | By hand | Everything else | [Replace the files by hand](/v2/install/linux-archive/#by-hand). |
 
 infinidysk looks for a new release once an hour. When one is out, the System page shows **infinidysk &lt;version&gt; is available**, and the version in the sidebar gets an update mark.

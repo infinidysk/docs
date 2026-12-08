@@ -117,7 +117,7 @@ services:
       # Delivery
       INFINIDYSK__MOUNT__DIR: /mnt/infinidysk
       INFINIDYSK__IMPORTS__STRATEGY: symlinks
-      INFINIDYSK__IMPORTS__LIBRARY_DIRS: '[{"path":"/mnt/media"}]'
+      INFINIDYSK__IMPORTS__LIBRARY_DIRS: '[{"path":"/data/media"}]'
       INFINIDYSK__WEBDAV__USER: webdav
       INFINIDYSK__WEBDAV__PASSWORD_FILE: /run/secrets/webdav_password
       INFINIDYSK__SAB__CATEGORIES: '["tv","movies"]'
@@ -133,6 +133,7 @@ services:
     volumes:
       - ./config:/config
       - /mnt:/mnt:rshared
+      - /data/media:/data/media
       - /sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw
     devices:
       - /dev/fuse:/dev/fuse

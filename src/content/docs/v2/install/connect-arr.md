@@ -31,9 +31,18 @@ With an Arr connected, 2.x:
 - tells the Arr to check its queue as soon as a job completes or fails;
 - registers a webhook in the Arr, so it knows which library file came from which download;
 - clears stuck queue entries the Arr cannot import (already imported, not an upgrade, sample, needs extraction) and, where it helps, blocklists the release and searches again;
+- runs daily library reconciliation against the Arr to remove items whose library file was deleted;
 - asks the Arr for a replacement when [health checks](/v2/how-it-works/health/) find a broken file.
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
+
+Whisparr and Sportarr work like Sonarr and Radarr and support both symlinks and STRM imports.
+
+### Daily library reconciliation
+
+Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down.
+
+If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
 ### Very long Arr queues
 

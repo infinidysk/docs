@@ -73,6 +73,21 @@ Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and
 
 **Too many failed sign-ins; try again in …** means this client entered a wrong password too often. Wait the time shown, then sign in with the right password. See [Wrong passwords](/v2/operate/reverse-proxy/#wrong-passwords).
 
+If several clients behind a reverse proxy get locked out together, check two possible causes before changing settings:
+
+- **Shared IPv6 `/64`:** clients in the same IPv6 `/64` share one sign-in limit even when the proxy is trusted. Check the forwarded client addresses in your proxy logs to see whether the requests come from the same `/64`.
+- **Untrusted proxy or missing header:** check whether the proxy's address is covered by the effective **Trusted proxies** ranges under Settings > System > Network (local and private ranges are trusted by default). If it is not covered, add the proxy's IP or CIDR range there. Also verify that the proxy forwards `X-Forwarded-For`; without it, infinidysk sees every client as the proxy's own address.
+
+## Provider shows Login rejected or Paused
+
+- **Login rejected:** the provider refused your username or password (or your subscription expired). infinidysk stops retrying automatically so it does not lock your account. Fix the credentials under Settings > Platform > Providers and press **Retry login**.
+- **Paused:** the provider's circuit breaker opened after repeated connection failures or timeouts. infinidysk tries again automatically once the cooldown ends. If you use a [SOCKS5 proxy](/v2/install/providers/#provider-proxy), check the proxy status first; proxy failures wait for the proxy without blaming the provider.
+
+## Import failed: compressed or encrypted archive
+
+- **Compressed archive:** only stored (uncompressed) RAR4, RAR5 and 7z archive members can be streamed. infinidysk fails compressed releases cleanly so your Arr can blocklist them and grab another copy.
+- **Missing or wrong archive password:** pass the password in the NZB (`<meta type="password">`) or in the filename as `name{{password}}.nzb`. Older non-AES archive encryption is not supported. See [Import pipeline](/v2/how-it-works/import-pipeline/#encrypted-archives).
+
 ## 2.x started empty after the upgrade
 
 2.x imports when it finds a 1.x database: `/config/db.sqlite`, or a PostgreSQL database named by `DATABASE_PROVIDER` and `DATABASE_CONNECTION_STRING` (or by `/config/db-contract.json`). Without either, usually because of a wrong config bind, it starts as a new install. Run [`import-report`](/v2/upgrade/#steps) against the same directory: it says `no C# database` in that case. Stop 2.x, fix the bind, and start again on a fresh copy of the 1.x config. For 1.x on PostgreSQL, see [Upgrade from 1.x on PostgreSQL](/v2/upgrade/postgresql/).

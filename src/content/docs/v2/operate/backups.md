@@ -3,9 +3,9 @@ title: Backups and restore
 description: Back up the 2.x SQLite database every night, download or upload a backup, and restore it with undo.
 ---
 
-infinidysk backs up its SQLite database: settings, logins, providers, Arr instances, the queue, history and the library. Backups live under Settings > System > Maintenance, in the **Backups** panel below the jobs.
+infinidysk backs up its SQLite database: settings, logins, providers, Arr instances, the queue, history, the library, verified PAR2 repair bytes and pending 1.x repair candidates. Backups live under Settings > System > Backups.
 
-Backups cover SQLite only. On [PostgreSQL](/v2/operate/postgresql/) the panel is off; back up with `pg_dump` instead.
+Backups cover SQLite only. On [PostgreSQL](/v2/operate/postgresql/) the page is off; back up with `pg_dump` instead. If you use [PAR2 repair](/v2/how-it-works/health/#par2-repair) on PostgreSQL, stop infinidysk and back up `pg_dump` and `/config/repairs/` together as a matched pair, then restore both before restarting. A dump alone cannot recover saved repair bytes; missing repairs trigger health rechecks. Outside Docker, `/config` is the folder set by `INFINIDYSK_CONFIG_DIR`; see [Ports, paths and mount layout](/v2/reference/paths/).
 
 :::caution[Backups hold secrets]
 A backup holds provider passwords, Arr API keys and the infinidysk API key. Keep downloaded backups as safe as the server itself.

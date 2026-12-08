@@ -7,19 +7,26 @@ description: Where infinidysk 2.x writes its logs, how to trace a read, what a s
 
 Every log event is written to `/config/logs/infinidysk.log`, so a crash keeps its lead-up. The file rotates at 10 MB and three old files are kept. Set `INFINIDYSK_LOG_DIR` to write them elsewhere.
 
-The System page shows the newest 2,000 events, including the previous run after a restart.
+The System page shows the newest 2,000 events, including the previous run after a restart. Filter the list by maintenance task, search text or log level (Errors, Warnings, Info, Debug).
 
-`RUST_LOG` sets the log filter, `info` by default. `RUST_LOG=info,infinidysk_fuse=debug` logs every mount request with the operation, path, calling process, error and duration.
+`RUST_LOG` sets the log filter, `info` by default. `RUST_LOG=info,infinidysk_mount::ops=debug` logs every mount request with the operation, path, calling process, error and duration.
 
 ## Read traces
 
-A read trace records every read of a file, for playback problems. On the System page, start a trace for 15, 30 or 60 minutes, then play the file through the mount or WebDAV. **Export for a bug report** downloads the trace.
+A read trace records every read of a file, for playback problems. On the System page, start a trace for 15, 30 or 60 minutes (or start one for one file from the [in-browser playback tester](/v2/operate/ui/#playback-tester)), then play the file through the mount or WebDAV.
 
-The export keeps only the extension of each path, blanks item ids and replaces provider names. It keeps who read the file (the process or the WebDAV client).
+Select a trace in the table to open its detail page (`/system/traces/<id>`). It shows:
+
+- **Summary metrics:** client, bytes read, stream first byte, stalls, longest stall, cache hits, attempts, hedges and seeks. Mount traces also show FUSE kernel timings (open reply, ordering wait, handle lock wait and time outside infinidysk).
+- **What the reader waited on:** stall time broken down across 10 causes (budget, permit, connection, pipeline, latency, transfer, decode, disk, shared fetch and other).
+- **Read-ahead:** a 1-second timeline of ready and in-flight segments against your window and connection limits.
+- **Segments waterfall:** per-segment provider attempts, waits, stalls and serve times.
+
+Download the raw trace as **JSON lines** (`.jsonl`) for your own inspection, or use **Export for a bug report** (`.ndjson`). The bug-report export keeps only the extension of each path, blanks item ids and replaces provider names. It keeps who read the file (the process or the WebDAV client).
 
 ## Support pack
 
-**Download support pack** on the System page builds a file for a bug report. It holds recent log events, warnings and errors from the log files, your settings with secrets masked, system status, and optionally read traces.
+**Download support pack** on the System page builds a ZIP file for a bug report. You can add a short note (saved as `NOTE.txt`, up to 10,000 characters) and choose whether to include read traces. The pack holds recent log events, warnings and errors from the log files, your settings with secrets masked, system status, and optionally read traces.
 
 Passwords, API keys, provider usernames, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
 

@@ -37,7 +37,7 @@ Then [run the upgrade](/v2/upgrade/run/).
 From the host and from an Arr container:
 
 ```sh
-ls /mnt/remote/infinidysk   # expect .ids, completed-symlinks, content, nzbs
+ls -a /mnt/remote/infinidysk   # expect .ids, completed-symlinks, content, nzbs
 ```
 
 Then open one existing library symlink and confirm it plays.

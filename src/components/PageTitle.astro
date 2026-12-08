@@ -6,7 +6,7 @@ import PageActions from '../../node_modules/starlight-page-actions/components/Pa
 const { id, entry } = Astro.locals.starlightRoute;
 const version = { v1: '1.x', v2: '2.x' }[id.split('/')[0]];
 // Changelog pages are generated from a remote file, so they have no Markdown copy.
-const showActions = !id.startsWith('v1/changelog');
+const showActions = !id.startsWith('v1/changelog') && !id.startsWith('v2/changelog');
 // Pre-selects this page's version in search once per page load; the reader can clear it.
 const preselect = `(() => {
 	const version = document.currentScript.dataset.version;

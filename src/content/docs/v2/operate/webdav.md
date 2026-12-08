@@ -7,7 +7,7 @@ WebDAV serves the same tree as the mount, at the root of port 3000: `http://infi
 
 ## Login
 
-WebDAV uses basic authentication with the **Username** and **Password** under Settings > Platform > WebDAV > Connection. The username is `admin` by default and the password is empty. Set a password before anything outside your network can reach port 3000.
+WebDAV uses basic authentication with the **Username** and **Password** under Settings > Platform > WebDAV > Connection. The username is `admin` by default, and infinidysk generates a random password on first start. Copy or change it there, or set `INFINIDYSK__WEBDAV__PASSWORD` (or `_FILE`) in your environment.
 
 Media is read-only. You can add an NZB to the queue by uploading it to `/nzbs/<category>/`, and remove a queued NZB by deleting it there. Completed downloads show as `.rclonelink` files, so rclone can present them as symlinks.
 
@@ -20,6 +20,34 @@ Playback links in `.strm` files use `/view/…` with a signed token or the **Dow
 If the container cannot get `/dev/fuse`, 2.x logs a warning and serves WebDAV only. Mount it with rclone pointed at `http://infinidysk:3000/`. Unless you turn on [rclone notifications](#tell-rclone-about-changes), keep `--dir-cache-time` short.
 
 If you do not use the built-in mount, turn off **Built-in FUSE mount** under Settings > Platform > Mount, or set `INFINIDYSK__MOUNT__FUSE: "false"`, and restart. 2.x then skips the mount and its warnings, and leaves anything mounted at the mount directory alone, such as an rclone mount. Keep **Directory** set to where that mount is, as the Arrs see it, so symlinks still point at it.
+
+Example `rclone.conf` for a WebDAV remote (obscure the password first with `rclone obscure "<password>"`). Use an address rclone can reach — for example `http://127.0.0.1:3000/` when rclone runs on the Docker host against the published port, or `http://infinidysk:3000/` when rclone runs in a container on the same Docker network:
+
+```ini
+[infinidysk]
+type = webdav
+url = http://127.0.0.1:3000/
+vendor = other
+user = admin
+pass = <obscured-password>
+```
+
+Example mount command when infinidysk and rclone share the same host (and loopback interface):
+
+```bash
+rclone mount infinidysk: /mnt/infinidysk \
+  --links \
+  --allow-other \
+  --dir-cache-time 1h \
+  --rc \
+  --rc-addr 127.0.0.1:5572 \
+  --rc-user rc-user \
+  --rc-pass "<rc-password>"
+```
+
+- When running `rclone mount --allow-other` as a non-root user, enable `user_allow_other` in `/etc/fuse.conf`; see [Run from a Linux archive](/v2/install/linux-archive/#run).
+- `--rc-addr 127.0.0.1:5572` works only when infinidysk and rclone share a loopback interface (for example both run directly on the host, or share a network namespace). If infinidysk runs in Docker and rclone runs on the host or in another container, serve the RC server over HTTPS (or end a tunnel on infinidysk's loopback); see [Tell rclone about changes](#tell-rclone-about-changes).
+- Without rclone notifications, leave out the `--rc*` flags and shorten `--dir-cache-time` (for example `10s`) so new downloads appear quickly. Keep rclone's VFS file cache off; infinidysk already caches segments below WebDAV.
 
 ### Tell rclone about changes
 

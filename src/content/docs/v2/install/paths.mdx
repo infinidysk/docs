@@ -194,16 +194,17 @@ Every entry in the mount shows as owned by `PUID`:`PGID`. Any user can read it. 
 </TabItem>
 <TabItem label="STRM">
 
-When infinidysk runs as root, as in Docker, it gives STRM files and their folders to `PUID`:`PGID`. Otherwise they belong to the user infinidysk runs as. Only that owner may write to them:
+When infinidysk runs as root, as in Docker, it gives STRM files and their folders to `PUID`:`PGID`. Otherwise they belong to the user infinidysk runs as. With the default umask (`0022`), only that owner may write to them:
 
 ```
 -rw-r--r--  infinidysk  media  …  <file>.strm
 ```
 
-A shared group is not enough. To import, the Arr moves each file out of its job folder and then deletes the folder. That needs write access, which only infinidysk's user has.
+To import, the Arr moves each file out of its job folder and then deletes the folder. That needs write access on both the files and the job folders.
 
-- **Run the Arrs that import STRM files as the same user as infinidysk.** In Docker, give them the same `PUID` and `PGID`. In an LXC container or with systemd, run them under the same user.
-- The media server only reads the STRM files. If the files show `-rw-r-----`, a `umask` of `027` removed read access for others. Add the media server's user to the files' group.
+- **Simplest: run the Arrs that import STRM files as the same user as infinidysk.** In Docker, give them the same `PUID` and `PGID`. In an LXC container or with systemd, run them under the same user.
+- **Different users with a shared group:** set infinidysk's umask to `0002` or `0007` and set the setgid bit on the shared parent directory so new files and folders grant group write. See [Shared group permissions](/v2/install/import-strategy/#shared-group-permissions).
+- The media server only reads the STRM files. If the files show `-rw-r-----`, a `umask` of `0027` or `0007` removed read access for others. Add the media server's user to the files' group.
 
 </TabItem>
 </Tabs>

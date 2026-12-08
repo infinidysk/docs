@@ -1,6 +1,6 @@
 ---
 title: Connect your media server
-description: Share the infinidysk 2.x mount with Plex, Jellyfin and the Arrs, and set up Plex so restarts do not cost watch state.
+description: Share the infinidysk 2.x mount with Plex, Jellyfin, Emby and the Arrs, and set up Plex so restarts do not cost watch state.
 ---
 
 :::caution
@@ -9,7 +9,7 @@ Add your Arr root folders as libraries, for example `/data/media/tv`. Never add 
 
 ## Share the mount
 
-infinidysk mounts the library inside its own container. With `/mnt:/mnt:rshared` in its [compose file](/v2/install/docker/#compose-file), the mount also shows on the host. Every container that reads it (Sonarr, Radarr, Plex, Jellyfin) binds the same parent directory with `:rslave`:
+infinidysk mounts the library inside its own container. With `/mnt:/mnt:rshared` in its [compose file](/v2/install/docker/#compose-file), the mount also shows on the host. Every container that reads it (Sonarr, Radarr, Plex, Jellyfin, Emby) binds the same parent directory with `:rslave`:
 
 ```yaml
 services:
@@ -28,7 +28,7 @@ Use the same path in every container. Library symlinks point to absolute paths u
 Check from the media server container:
 
 ```sh
-docker compose exec plex ls /mnt/infinidysk   # expect .ids, completed-symlinks, content, nzbs
+docker compose exec plex ls -a /mnt/infinidysk   # expect .ids, completed-symlinks, content, nzbs
 ```
 
 ## Plex
@@ -42,4 +42,8 @@ See [Restarts and crashes](/v2/how-it-works/restarts/#plex-library-scans).
 
 ## STRM libraries
 
-With the [STRM import strategy](/v2/install/import-strategy/), the media server plays each file over HTTP from the URL in its `.strm` file and does not need the mount. It needs to reach the public URL instead; see [Reverse proxy](/v2/operate/reverse-proxy/#public-url).
+With the [STRM import strategy](/v2/install/import-strategy/), Jellyfin, Emby and Kodi play each file over HTTP from the URL in its `.strm` file and do not need the mount. They need to reach the public URL instead; see [Reverse proxy](/v2/operate/reverse-proxy/#public-url).
+
+:::note[Plex does not support STRM files]
+Use the default **Symlinks** strategy for Plex. Plex ignores `.strm` files.
+:::

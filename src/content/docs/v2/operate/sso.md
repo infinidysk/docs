@@ -22,6 +22,7 @@ infinidysk can sign you in to the UI through one OpenID Connect (OIDC) provider,
 
    | Field | What to enter |
    |-------|---------------|
+   | Display name | Shown on the sign-in button as **Sign in with &lt;name&gt;**. Leave empty to show `SSO`. Up to 40 plain-text characters. |
    | Issuer URL | The issuer exactly as the provider publishes it, trailing slash included. Leave empty to turn SSO off. |
    | Client ID | From the provider. |
    | Client secret | From the provider. It is masked in the UI, the API and support bundles. |
@@ -29,7 +30,7 @@ infinidysk can sign you in to the UI through one OpenID Connect (OIDC) provider,
    | Scopes | Default `openid profile email`. `openid` is always sent. |
    | Username claim | The ID-token claim shown as your username. Default `preferred_username`. If it is missing, infinidysk tries `preferred_username`, `email`, then `sub`. |
 
-4. Save, sign out, and use **Sign in with SSO** on the sign-in page.
+4. Save, sign out, and use the SSO button on the sign-in page (**Sign in with &lt;Display name&gt;**, or **Sign in with SSO** when Display name is empty).
 
 Issuer, token and key addresses must use `https://`. `http://` is accepted only for an identity provider on the same machine (`localhost` or a loopback address). infinidysk does not follow redirects from the identity provider.
 
@@ -41,7 +42,7 @@ The redirect URI must match the one registered at the provider exactly: scheme, 
 
 ## Password sign-in
 
-With an admin account, the password form stays on the sign-in page under **Sign in with SSO**. To allow only SSO, turn **Password sign-in** off in the same panel.
+With an admin account, the password form stays on the sign-in page under the SSO button (**Sign in with &lt;Display name&gt;** / **Sign in with SSO**). To allow only SSO, turn **Password sign-in** off in the same panel.
 
 - The switch shows only when an admin account exists.
 - It stays on while SSO is off, and when you set SSO up for the first time.
@@ -51,7 +52,7 @@ Without an admin account, for example after an upgrade from 1.x that used SSO on
 
 ## Sessions
 
-A sign-in lasts 30 days. Signing out ends the infinidysk session only, not the session at your identity provider, so **Sign in with SSO** may sign you straight back in.
+A sign-in lasts 30 days. Signing out ends the infinidysk session only, not the session at your identity provider, so the SSO sign-in button may sign you straight back in.
 
 Changing the issuer or client ID signs out every SSO session. Changing other SSO settings keeps sessions, but **Password sign-in** cannot be turned off until an SSO sign-in works again with the new settings.
 
