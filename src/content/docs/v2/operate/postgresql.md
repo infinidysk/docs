@@ -91,4 +91,4 @@ A `postgres://…` URL in the variable starts infinidysk on that database. It do
 
 ## Backups on PostgreSQL
 
-Built-in backups under Settings > System > Backups cover SQLite only. Back up PostgreSQL with `pg_dump`. If you use [PAR2 repair](/v2/how-it-works/health/#par2-repair), stop infinidysk first and take `pg_dump` together with a copy of `/config/repairs/` as a matched pair, then restore both before restarting. Back up `/config/database.toml` with the rest of `/config`.
+Built-in backups under Settings > System > Backups cover SQLite only. Back up PostgreSQL with `pg_dump`. If you use [PAR2 repair](/v2/how-it-works/health/#par2-repair), stop infinidysk first and take `pg_dump` together with a copy of `/config/repairs/` as a matched pair, then restore both before restarting. Back up `/config/database.toml` with the rest of `/config`. Outside Docker, `/config` is the folder set by `INFINIDYSK_CONFIG_DIR`; see [Ports, paths and mount layout](/v2/reference/paths/).

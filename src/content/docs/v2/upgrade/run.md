@@ -9,10 +9,9 @@ Do the steps in [Before you upgrade](/v2/upgrade/) first, and [Move off rclone](
 
 1. Start 2.x with `./config-2.0:/config` and `TZ` set to the zone 1.x ran in (see the [compose file](/v2/install/docker/#compose-file)). The import runs on first start; the UI shows progress and the full report. Until it is done the container shows `starting`; see [Health check](/v2/install/docker/#health-check).
 2. Sign in with your 1.x admin login.
-3. Check the SABnzbd download client in each Arr. Inside the container, 2.x serves everything on port `3000`. Compare each Arr's configured host and port against your 2.x Compose setup:
-   - If your Arrs connect over the Docker network to port `3000` (and the container name did not change), keep it.
-   - If 1.x published a custom host port (for example `3001:3000`), either keep that mapping in your 2.x Compose file or update the Arr's port to match the new host port.
-   - If an Arr talked directly to 1.x's internal backend port `8080`, change it to `3000` (or your published host port).
+3. Check the SABnzbd download client in each Arr. Inside the container, 2.x serves everything on port `3000`.
+   - **Arrs on the same Docker network:** update the host if the container name changed, and always use container port `3000` (including Arrs that talked directly to 1.x's internal backend port `8080`). Do not use a custom host port here.
+   - **Arrs connecting through the Docker host address:** compare the Arr's port with the host port published by your 2.x Compose file. If 1.x published a custom host port (for example `3001:3000`), either keep that mapping in 2.x or update the Arr to the new host port.
    The API key stays the same.
 4. If 1.x used rclone, run the [checks after the first start](/v2/upgrade/rclone/#check-after-the-first-start).
 

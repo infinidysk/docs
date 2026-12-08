@@ -76,7 +76,7 @@ Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and
 If several clients behind a reverse proxy get locked out together, check two possible causes before changing settings:
 
 - **Shared IPv6 `/64`:** clients in the same IPv6 `/64` share one sign-in limit even when the proxy is trusted. Check the forwarded client addresses in your proxy logs to see whether the requests come from the same `/64`.
-- **Untrusted proxy:** if the proxy is not listed under **Trusted proxies** in Settings > System > Network (or does not send `X-Forwarded-For`), infinidysk sees every client as the proxy's own address. Add the proxy's IP or CIDR range there and forward `X-Forwarded-For`.
+- **Untrusted proxy or missing header:** check whether the proxy's address is covered by the effective **Trusted proxies** ranges under Settings > System > Network (local and private ranges are trusted by default). If it is not covered, add the proxy's IP or CIDR range there. Also verify that the proxy forwards `X-Forwarded-For`; without it, infinidysk sees every client as the proxy's own address.
 
 ## Provider shows Login rejected or Paused
 

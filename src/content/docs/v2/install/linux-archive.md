@@ -106,6 +106,14 @@ WantedBy=multi-user.target
 
 `StateDirectory=infinidysk` creates `/var/lib/infinidysk` owned by `User`:`Group` automatically on first start. If you point `INFINIDYSK_CONFIG_DIR` elsewhere, create that directory owned by `User` before starting the unit.
 
+For the built-in FUSE mount, create the default mount directory owned by the service user before enabling the unit (WebDAV-only installs do not need it):
+
+```bash
+sudo install -d -o infinidysk -g media /mnt/infinidysk
+```
+
+When infinidysk runs as root, omit `-o infinidysk -g media`. Alternatively, set `mount.dir` to a path inside a folder the service user can write to.
+
 Do not add mount-namespace hardening directives (`ProtectSystem=`, `ReadWritePaths=`, `PrivateTmp=`, and similar) to a unit that runs the built-in FUSE mount: systemd isolates the service's mount namespace and disables mount propagation to the host, so host Arr and media-server processes see an empty mount directory. If you run WebDAV-only with read-only hardening, add `/opt/infinidysk` to `ReadWritePaths=` so the Update button can replace the binary; see [The folder is read-only for the service](#the-folder-is-read-only-for-the-service).
 
 Replace `User`, `Group` and `TZ` with your own values, then enable and start the unit:
