@@ -26,6 +26,7 @@ const v2Sidebar = [
 		label: 'New install',
 		items: [
 			{ label: 'Run with Docker', slug: 'v2/install/docker' },
+			{ label: 'Run on Kubernetes with Helm', slug: 'v2/install/kubernetes' },
 			{ label: 'Unattended deployment', slug: 'v2/install/unattended' },
 			{ label: 'Run from a Linux archive', slug: 'v2/install/linux-archive' },
 			{ label: 'Providers', slug: 'v2/install/providers' },
@@ -47,6 +48,7 @@ const v2Sidebar = [
 	{
 		label: 'How it works',
 		items: [
+			{ label: 'Streaming, caching and failover', slug: 'v2/how-it-works/streaming' },
 			{ label: 'Import pipeline', slug: 'v2/how-it-works/import-pipeline' },
 			{ label: 'Health checks and repair', slug: 'v2/how-it-works/health' },
 			{ label: 'Restarts and crashes', slug: 'v2/how-it-works/restarts' },
@@ -55,11 +57,14 @@ const v2Sidebar = [
 	{
 		label: 'Operate',
 		items: [
+			{ label: 'Web UI, Explorer and playback', slug: 'v2/operate/ui' },
 			{ label: 'Library folders', slug: 'v2/operate/library-folders' },
+			{ label: 'Performance and caching', slug: 'v2/operate/performance' },
 			{ label: 'Maintenance', slug: 'v2/operate/maintenance' },
 			{ label: 'Backups and restore', slug: 'v2/operate/backups' },
 			{ label: 'Update infinidysk', slug: 'v2/operate/updates' },
 			{ label: 'Move to PostgreSQL', slug: 'v2/operate/postgresql' },
+			{ label: 'Prometheus metrics', slug: 'v2/operate/prometheus' },
 			{ label: 'Logs and traces', slug: 'v2/operate/logs-traces' },
 			{ label: 'Reverse proxy', slug: 'v2/operate/reverse-proxy' },
 			{ label: 'Single sign-on (SSO)', slug: 'v2/operate/sso' },

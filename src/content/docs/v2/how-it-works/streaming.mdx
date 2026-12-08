@@ -1,0 +1,46 @@
+---
+title: Streaming, caching and failover
+description: How infinidysk 2.x streams byte ranges from Usenet, fetches ahead, shares one segment cache across FUSE and WebDAV, and fails over across providers.
+---
+
+import HowItWorks from '../../../../components/HowItWorks.astro';
+
+infinidysk never downloads a full release to disk. When a player opens a file over FUSE, WebDAV or a `.strm` playback URL, infinidysk maps the requested byte range to the exact Usenet articles that hold those bytes and streams them on demand.
+
+<HowItWorks />
+
+## Byte ranges and seeking
+
+Every imported file stores a compact map of its Usenet segments (including archive offsets and encryption metadata for stored RAR4, RAR5 and 7z members).
+
+- Opening a file reads only the metadata needed to present its size and structure.
+- Seeking jumps straight to the articles covering the new offset, cancels obsolete reads, and starts fetching ahead from the new position.
+- AES-encrypted archive members are decrypted on the fly as bytes are served; nothing is decrypted to disk.
+
+## Read-ahead and pipelining
+
+Playback performance has priority over memory usage:
+
+- **Read-ahead:** while a player reads sequentially, infinidysk fetches segments ahead of the read position up to `performance.read_ahead_mb` per open file, bounded across all open files by `performance.read_ahead_memory_mb`.
+- **In-flight deduplication:** if two readers or overlapping reads ask for the same segment at the same time, infinidysk fetches it once and serves both.
+- **NNTP pipelining:** each provider connection can keep up to 16 article requests in flight at once (`pipeline_depth`, 4 by default). Use **Auto-tune pipeline** under Settings > Platform > Providers to pick the fastest depth for each provider.
+- **Workload priority:** active playback always takes priority over imports, health checks, provider tests and PAR2 repair.
+
+## One shared segment cache
+
+infinidysk keeps a single global segment cache below the virtual filesystem. FUSE, WebDAV and STRM playback all read from and populate the same cache — there is no separate cache per delivery method.
+
+1. **Memory cache (on by default):** holds recently decoded segments in RAM (`performance.memory_cache_mb`) for fast seeks, repeated header probes and simultaneous streams.
+2. **Disk cache (off by default):** optionally persists decoded segments under `/config/cache` (`performance.disk_cache_enabled`, `performance.disk_cache_gb`, `performance.disk_cache_max_age_hours`). It automatically trims itself to leave at least 1 GB free on the volume.
+
+See [Performance and caching](/v2/operate/performance/) for presets and tuning.
+
+## Cascade failover and backbones
+
+Provider routing is always-on cascade routing across priority levels:
+
+1. Providers at the same priority level form one pool and share requests across their connections.
+2. Providers that share a **backbone** (from the provider catalog) are grouped together, because a missing article on one server on that backbone is almost always missing on its siblings too.
+3. Only when a priority level misses an article or fails does infinidysk move to the next priority level (for example from unlimited primary providers to a block account).
+
+Every provider pool also has a **circuit breaker**. Repeated connection failures or timeouts pause that provider briefly and route traffic to healthy providers, then probe automatically when the cooldown ends. If a provider rejects your login (**Login rejected**), infinidysk stops retrying until you update credentials and press **Retry login**.

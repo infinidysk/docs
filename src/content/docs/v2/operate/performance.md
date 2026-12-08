@@ -1,0 +1,58 @@
+---
+title: Performance and caching
+description: Choose a performance preset, size read-ahead, memory cache and disk cache, limit download speed, and tune infinidysk 2.x for low-memory hosts.
+---
+
+Performance settings live under Settings > Platform > Performance. The top of the page shows your **Since start** cache hit rate and how many bytes were served from memory, disk, shared fetches and known-missing skips without hitting Usenet.
+
+## Presets
+
+Pick a preset first, then override individual controls only if you need to. Every override can be reset back to the preset with **Reset to &lt;Preset&gt;**.
+
+| Preset | Read-ahead per file | Read-ahead memory (all files) | Memory cache | FUSE readahead | FUSE background | Best for |
+|--------|---------------------|-------------------------------|--------------|----------------|-----------------|----------|
+| **Balanced** (default) | 60 MB | 600 MB | 600 MB | 5,000 KB | 64 | Most Docker and Linux hosts with 2 GB+ free RAM. |
+| **Max playback** | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. |
+| **Low resources** | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 | Memory-constrained containers, small VPSes or single-stream setups. |
+
+Changes to **Read-ahead memory, all files**, **Mount read-ahead** and **Mount background requests** apply after a restart. Everything else applies immediately.
+
+## Read-ahead and memory cache
+
+- **Read-ahead per file (`performance.read_ahead_mb`, 1–1,250 MB):** how far ahead of the player each open file fetches. The slider shows the equivalent seconds of high-bitrate video.
+- **Read-ahead memory, all files (`performance.read_ahead_memory_mb`, 64–65,536 MB):** total decoded bytes all active streams may hold in flight at once. On the Overview page, **Article memory** warns when usage reaches 90% of this cap.
+- **Memory cache (`performance.memory_cache_enabled`, `performance.memory_cache_mb`, 16–65,536 MB):** RAM cache shared across FUSE, WebDAV and STRM. Helps seeks, media-server probes and overlapping streams without extra provider requests.
+
+## Disk cache
+
+Off by default. Turn on **Disk cache** (`performance.disk_cache_enabled`) if you want decoded segments to survive restarts or reduce repeat provider traffic across a larger window than fits in RAM.
+
+| Setting | Default | Notes |
+|---------|---------|-------|
+| **Directory** (`performance.disk_cache_dir`) | `/config/cache` | Must be an absolute path outside the mount. Put it on a fast local SSD, not on slow network storage. |
+| **Size limit** (`performance.disk_cache_gb`) | 25 GB | 1–100,000 GB. infinidysk shrinks usage automatically to keep at least 1 GB free on the volume. |
+| **Keep for** (`performance.disk_cache_max_age_hours`) | 168 hours (7 days) | 1–8,760 hours. |
+
+The System page shows live disk cache usage, segment count, volume free space, hits and evictions.
+
+## Download speed limit
+
+Turn on **Limit download speed** (`network.download_limit_mb_per_s`) under Settings > Platform > Performance to cap the combined download rate from all Usenet providers (in decimal MB/s, where 125 MB/s is 1 Gbit/s).
+
+- The UI slider offers common stops (`31`, `63`, `94`, `125`, `250` MB/s); the API and environment variable accept any value from `1` to `12,500` MB/s.
+- Serving already-cached bytes to players is not throttled.
+
+## Memory-constrained hosts
+
+If infinidysk runs in a container with a tight memory limit:
+
+1. Switch the preset to **Low resources**.
+2. Keep **Disk cache** off unless you need it (or place it on local disk instead of a tmpfs).
+3. Optionally enable **Release unused memory when idle** (`idle-memory-trim`) under Settings > System > Experiments and restart. On Linux, it returns unused heap pages to the OS after 2 minutes without playback or other work while keeping the segment cache intact. The next stream may start slightly slower.
+
+## Kernel FUSE tuning
+
+Under **Advanced settings** (restart required):
+
+- **Mount read-ahead (`performance.fuse_max_readahead_kb`, 128–65,536 KB):** raises the kernel's `read_ahead_kb` for the FUSE mount so sequential reads arrive in larger chunks. In rootful Docker, this requires `/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw`; see [Readahead volume](/v2/install/docker/#readahead-volume).
+- **Mount background requests (`performance.fuse_max_background`, 1–1,024):** sets the maximum concurrent asynchronous FUSE requests in flight (with a congestion threshold of three-quarters of that value). See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-below-the-configured-ones).

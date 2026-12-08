@@ -140,6 +140,7 @@ No one-sided borders or stripes on rounded boxes. Use a full border, a tint or a
 - **Performance (`Performance`):** one row per application, sorted best first within each metric (by the best pass, then by the worst). The infinidysk rows carry the product name ("infinidysk v2", "infinidysk v1") because other products are in the chart. Only the infinidysk v2 row uses the accent color; every other row is gray. The bar is solid to the best pass and hatched to the worst. The gain goes after the metric name ("infinidysk v2: 15× faster than v1"), not in big-number tiles.
 - **Folder roles (`PathRole`, `PathRoles`, `PathMap`):** a pill per role, in a data color: media source `chart-playback`, completed downloads `chart-imports`, your library `accent`, do not use `red`.
 - **Banner:** for a short announcement only. It sits on the shell color, uses muted text and an accent link, and removes the colored band.
+- **Screenshots:** `img.screenshot` gets a 1px hairline border and `lg` radius. Theme-matched pairs use `screenshot-dark` and `screenshot-light` so they follow Starlight's `data-theme` switcher.
 - **404:** a splash page with a short reason and links to the 2.x and 1.x docs.
 
 ## Do's and Don'ts
