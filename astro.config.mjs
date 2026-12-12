@@ -37,12 +37,13 @@ const v2Sidebar = [
 		],
 	},
 	{
-		label: 'Upgrade from 1.x',
+		label: 'Upgrade and migrate',
 		items: [
 			{ label: 'Before you upgrade', slug: 'v2/upgrade' },
 			{ label: 'Move off rclone', slug: 'v2/upgrade/rclone' },
 			{ label: '1.x on PostgreSQL', slug: 'v2/upgrade/postgresql' },
 			{ label: 'Run the upgrade', slug: 'v2/upgrade/run' },
+			{ label: 'Migrate from altmount', slug: 'v2/upgrade/altmount' },
 		],
 	},
 	{
