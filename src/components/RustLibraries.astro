@@ -1,0 +1,92 @@
+---
+import { Code, Icon } from '@astrojs/starlight/components';
+
+const libraries = [
+	{
+		name: 'simd-yenc',
+		icon: 'random',
+		description: 'Fast yEnc encoding, decoding and CRC-32 checksums with SIMD on x86-64 and ARM64.',
+		command: 'cargo add simd-yenc',
+	},
+	{
+		name: 'infinidysk-fuse',
+		icon: 'server',
+		description: 'Build an async FUSE filesystem for streaming reads without linking to libfuse.',
+		command: 'cargo add infinidysk-fuse -F tokio-runtime',
+	},
+] as const;
+---
+
+<ul class="not-content libraries">
+	{libraries.map(({ name, icon, description, command }) => (
+		<li>
+			<div class="name">
+				<Icon name={icon} size="1.25rem" />
+				<code>{name}</code>
+			</div>
+			<p>{description}</p>
+			<Code code={command} lang="sh" frame="none" wrap />
+			<div class="links">
+				<a href={`https://github.com/infinidysk/${name}`} aria-label={`${name} on GitHub`}>
+					<Icon name="github" /> GitHub
+				</a>
+				<a href={`https://crates.io/crates/${name}`} aria-label={`${name} on crates.io`}>
+					crates.io <Icon name="external" />
+				</a>
+			</div>
+		</li>
+	))}
+</ul>
+
+<style>
+	.libraries {
+		display: grid;
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+	}
+	li {
+		min-width: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+		padding: 1.125rem;
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--sl-color-gray-6);
+	}
+	.name, .links, a {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.name {
+		color: var(--sl-color-accent);
+	}
+	code {
+		font-size: var(--sl-text-lg);
+		font-weight: 500;
+		color: var(--sl-color-white);
+	}
+	p {
+		line-height: 1.5;
+	}
+	.libraries :global(.copy button:not(:hover, :focus-visible)) {
+		opacity: 0.8;
+	}
+	.libraries :global(pre) {
+		padding-inline-end: 2.5rem;
+	}
+	.links {
+		gap: 1.25rem;
+	}
+	a {
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

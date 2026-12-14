@@ -3,8 +3,6 @@ title: infinidysk (formerly NzbDAV) — stream Usenet media over WebDAV and FUSE
 description: infinidysk, formerly NzbDAV, mounts NZB files as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr. 2.x is rewritten in Rust.
 template: splash
 editUrl: false
-banner:
-  content: infinidysk 2.0, rewritten in Rust, is out. <a href="/v2/">Read the 2.x docs</a>
 head:
   - tag: script
     attrs:
@@ -15,58 +13,125 @@ head:
       {"@type":"SoftwareApplication","name":"infinidysk","alternateName":["NzbDAV","The NzbDAV SuperFork"],"description":"Mounts NZB files as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux","url":"https://www.infinidysk.com/","sameAs":["https://github.com/infinidysk/infinidysk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
       ]}
 hero:
-  title: Your media library, streamed from Usenet
-  tagline: More in your library. Less on your disks. infini<span class="wordmark-accent">dysk</span>, formerly NzbDAV, works with Sonarr, Radarr and your media server, streaming content on demand instead of storing full downloads.
+  title: Stream straight <br />from <span class="wordmark-accent">Usenet.</span>
+  tagline: infinidysk makes your NZBs look like local files. Stream in Plex or Jellyfin without storing full downloads on disk.
+  actions:
+    - text: Install with Docker
+      link: /v2/install/docker/
+      icon: right-arrow
+    - text: Upgrade from 1.x
+      link: /v2/upgrade/
+      variant: secondary
 ---
 
 import { LinkButton, Icon, Badge } from '@astrojs/starlight/components';
-import VersionDiff from '../../components/VersionDiff.astro';
+import { Image } from 'astro:assets';
+import overviewDark from '../../assets/v2-overview-dark.png';
+import overviewLight from '../../assets/v2-overview-light.png';
 import Performance from '../../components/Performance.astro';
-import HowItWorks from '../../components/HowItWorks.astro';
+import RustLibraries from '../../components/RustLibraries.astro';
 
 <div class="home">
 
 <nav class="not-content version-picker" aria-label="Documentation versions">
 	<a class="version" href="/v2/">
 		<span class="version-head">
-			<span class="version-number">2.x</span>
+			<span class="version-number">2.x docs</span>
 			<Badge text="Latest" variant="success" />
+			<Icon name="right-arrow" />
 		</span>
-		<span class="version-body">Rewritten in Rust. Starts in under 0.2 seconds, uses less than half the CPU per GB streamed and mounts over FUSE itself. One-step upgrade from 1.x.</span>
+		<span>Start here for new installs. The Rust version mounts files over FUSE and serves them over WebDAV.</span>
 		<code class="version-image">ghcr.io/infinidysk/infinidysk-next</code>
-		<span class="version-cta">Read the 2.x docs <Icon name="right-arrow" /></span>
 	</a>
 	<a class="version" href="/v1/">
 		<span class="version-head">
-			<span class="version-number">1.x</span>
+			<span class="version-number">1.x docs</span>
 			<Badge text="Bug fixes only" variant="note" />
+			<Icon name="right-arrow" />
 		</span>
-		<span class="version-body">Written in C#. Mounts through an rclone sidecar and has every feature, including Stremio and search.</span>
+		<span>Running the C# version with rclone? Find setup guides for 1.x, including Stremio and search.</span>
 		<code class="version-image">ghcr.io/infinidysk/infinidysk</code>
-		<span class="version-cta">Read the 1.x docs <Icon name="right-arrow" /></span>
 	</a>
-	<p class="version-from">Coming from nzbdav-dev/nzbdav 0.6.4? <a href="/v1/getting-started/migration/">Start here</a></p>
 </nav>
 
-<p class="version-hint">New install? Pick 2.x, unless you need a 1.x feature that <a href="/v2/whats-new/#feature-comparison">2.x does not have yet</a>. Already running infinidysk? Match the image name in your compose file. Still on <code>ghcr.io/nzbdav/nzbdav</code>? That is 1.x under its old name; <a href="/v1/community/renaming-to-infinidysk/">switch the image</a> and keep everything else.</p>
+<details class="version-help">
+<summary>Which version do I have? What about NzbDAV?</summary>
+
+Match the image in your Compose file to the names above. Both images have a `latest` tag. [Compare features](/v2/whats-new/#feature-comparison) before you switch.
+
+- `ghcr.io/nzbdav/nzbdav` is 1.x under its old name. [Switch the image](/v1/community/renaming-to-infinidysk/) and keep your settings.
+- Still on `nzbdav-dev/nzbdav` 0.6.4? [Migrate to 1.x first](/v1/getting-started/migration/).
+
+</details>
 
 ## How it works
 
-Your Arr instances add infinidysk as a SABnzbd download client, but it never downloads the release. Work happens at two moments:
+<div class="walkthrough">
+	<ol class="not-content">
+		<li>
+			<h3>Send an NZB</h3>
+			<p>Sonarr or Radarr sends an NZB to infinidysk through the SABnzbd API. infinidysk reads a few headers to identify the files.</p>
+			<a href="/v2/install/connect-arr/">Connect your Arrs <Icon name="right-arrow" /></a>
+		</li>
+		<li>
+			<h3>Browse your library</h3>
+			<p>The files appear on the mount. Sonarr or Radarr adds a symlink or STRM file to your library.</p>
+			<a href="/v2/install/media-servers/">Set up your media server <Icon name="right-arrow" /></a>
+		</li>
+		<li>
+			<h3>Press play or skip ahead</h3>
+			<p>infinidysk fetches the articles your player needs, plus a few ahead. Skip a chapter and it jumps straight there.</p>
+			<a href="/v2/how-it-works/streaming/">Explore streaming and caching <Icon name="right-arrow" /></a>
+		</li>
+	</ol>
+	<figure>
+		<div class="screenshot-dark">
+			<Image src={overviewDark} alt="infinidysk 2.x dashboard with the navigation sidebar, active reads and 24 hours of download activity" class="screenshot" />
+		</div>
+		<div class="screenshot-light">
+			<Image src={overviewLight} alt="infinidysk 2.x dashboard with the navigation sidebar, active reads and 24 hours of download activity" class="screenshot" />
+		</div>
+		<figcaption>Track reads, stalls and cache usage in the <a href="/v2/operate/ui/#overview">2.x dashboard</a>.</figcaption>
+	</figure>
+</div>
 
-<HowItWorks />
+<div class="rewrite">
 
 ## Rewritten in Rust
 
-2.x is the same product rebuilt from scratch in Rust: one native binary with the web UI built in, no .NET runtime and no garbage collector. [Why Rust](/v2/whats-new/#why-rust) explains what that changes.
+<div class="rewrite-intro">
 
-Both versions speak the same SABnzbd API and serve the same WebDAV paths, so Arrs and media servers see no difference.
+2.x runs the server, web UI and FUSE mount in one native binary. It keeps the same SABnzbd API and WebDAV paths as 1.x.
 
-<VersionDiff />
+<div class="not-content button-row">
+	<LinkButton href="/v2/whats-new/#why-rust" variant="secondary">Why Rust</LinkButton>
+	<LinkButton href="/v2/whats-new/#feature-comparison" variant="secondary">Compare features</LinkButton>
+</div>
+</div>
+
+<div class="rewrite-columns">
+<div>
+
+### Rust libraries
+
+We maintain two open-source crates you can use in your own Rust projects.
+
+<RustLibraries />
+
+</div>
+<div>
 
 ### Performance
 
-<Performance />
+In our Docker tests, 2.x started in under 0.2 seconds and used less than half the CPU time per GB streamed.
+
+<Performance summary />
+
+[See all results and test conditions](/v2/whats-new/#performance)
+
+</div>
+</div>
+</div>
 
 ## Community and support
 
@@ -79,7 +144,7 @@ Chat on Discord and follow releases. After joining, use the channel and role sel
 	<LinkButton href="https://github.com/infinidysk/infinidysk/releases?q=tag%3Av1" icon="github" iconPlacement="start" variant="secondary">1.x releases</LinkButton>
 </div>
 
-infinidysk is free and open source. If infinidysk is useful to you, you can support its development.
+infinidysk is free and open source. Help fund development if you find it useful.
 
 <div class="not-content button-row">
 	<LinkButton href="https://github.com/sponsors/hoivikaj" icon="heart" iconPlacement="start" variant="secondary">GitHub Sponsors</LinkButton>
