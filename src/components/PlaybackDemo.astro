@@ -1,0 +1,191 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+// One example file. The player read the start, then skipped to the middle.
+const segments = 144;
+const position = 82;
+const ahead = 9;
+const cells = Array.from({ length: segments }, (_, i) =>
+	i < 32 || (i >= 64 && i < position) ? 'read' : i >= position && i < position + ahead ? 'ahead' : 'idle',
+);
+---
+
+<figure class="playback-demo" data-pagefind-ignore>
+	<div class="heading">
+		<Icon name="server" size="1.25rem" />
+		Playback demo
+		<span class="count">{cells.filter(state => state !== 'idle').length} / {segments} fetched</span>
+	</div>
+	<div class="map" aria-hidden="true">
+		{cells.map(state => <span class={`how-cell is-${state}`} />)}
+	</div>
+	<ul class="how-legend">
+		<li><span class="how-cell is-read"></span>Read</li>
+		<li><span class="how-cell is-ahead"></span>Fetched ahead</li>
+		<li><span class="how-cell is-idle"></span>Untouched</li>
+	</ul>
+	<div class="controls" hidden>
+		<button type="button" class="play">Play</button>
+		<input type="range" aria-label="Seek to segment" min="1" max={segments} value={position} data-ahead={ahead} />
+		<button type="button" class="reset">Reset</button>
+	</div>
+	<figcaption>Each block is a segment of one file. A seek leaves a gap in what the player reads.</figcaption>
+</figure>
+
+<script>
+	const demo = document.querySelector<HTMLElement>('.playback-demo');
+	if (demo) {
+		const controls = demo.querySelector<HTMLElement>('.controls')!;
+		const play = controls.querySelector<HTMLButtonElement>('.play')!;
+		const slider = controls.querySelector('input')!;
+		const count = demo.querySelector('.count')!;
+		const map = demo.querySelector<HTMLElement>('.map')!;
+		const cells = Array.from(map.children);
+		const initial = cells.map(cell =>
+			cell.classList.contains('is-read') ? 'read' : cell.classList.contains('is-ahead') ? 'ahead' : 'idle',
+		);
+		let history: string[] = [];
+		const ahead = Number(slider.dataset.ahead);
+		let timer: number | undefined;
+
+		function render(commit = true) {
+			const current = slider.valueAsNumber - 1;
+			const states = history.slice();
+			states[current] = 'read';
+			for (let i = current + 1; i <= current + ahead && i < states.length; i++) {
+				if (states[i] === 'idle') states[i] = 'ahead';
+			}
+			if (commit) history = states;
+			const fetched = states.filter(state => state !== 'idle').length;
+			cells.forEach((cell, i) => {
+				const classes = `how-cell is-${states[i]}` + (i === current ? ' current' : '');
+				if (cell.className !== classes) cell.className = classes;
+			});
+			count.textContent = `${fetched} / ${cells.length} fetched`;
+			slider.setAttribute('aria-valuetext', `Segment ${current + 1} of ${cells.length}, ${fetched} fetched`);
+			if (current === cells.length - 1) pause();
+		}
+
+		function pause() {
+			window.clearInterval(timer);
+			timer = undefined;
+			play.textContent = slider.valueAsNumber === cells.length ? 'Replay' : 'Play';
+		}
+
+		function reset() {
+			slider.value = slider.defaultValue;
+			pause();
+			history = initial.slice();
+			render();
+		}
+
+		// Preview the destination while dragging. Only the final seek counts as a read.
+		slider.addEventListener('input', () => {
+			pause();
+			render(false);
+		});
+		slider.addEventListener('change', () => render());
+		controls.querySelector('.reset')!.addEventListener('click', reset);
+		play.addEventListener('click', () => {
+			if (timer !== undefined) return pause();
+			if (slider.valueAsNumber === cells.length) {
+				history.fill('idle');
+				slider.value = slider.min;
+				render();
+			}
+			play.textContent = 'Pause';
+			timer = window.setInterval(() => {
+				slider.stepUp();
+				render();
+			}, 250);
+		});
+		document.addEventListener('visibilitychange', () => {
+			if (document.hidden) pause();
+		});
+		reset();
+		controls.hidden = false;
+		demo.querySelector('figcaption')!.textContent = 'Drag to seek. Each block is a segment of one file.';
+	}
+</script>
+
+<style>
+	.playback-demo {
+		margin: 0;
+		padding: clamp(1rem, 2vw, 1.5rem);
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: var(--radius-xl);
+		background: var(--sl-color-gray-6);
+		font-size: var(--sl-text-sm);
+	}
+	.heading, .controls:not([hidden]) {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+	}
+	.heading {
+		font-weight: 500;
+		color: var(--sl-color-white);
+	}
+	.count {
+		margin-left: auto;
+		font: var(--sl-text-xs) var(--sl-font-mono);
+		color: var(--sl-color-gray-2);
+	}
+	.map {
+		display: grid;
+		grid-template-columns: repeat(24, minmax(0, 1fr));
+		gap: clamp(3px, 0.4vw, 5px);
+		margin-top: 1.375rem;
+	}
+	.map .how-cell {
+		height: auto;
+		aspect-ratio: 1;
+		border-radius: 18%;
+	}
+	.map .current {
+		outline: 2px solid var(--sl-color-white);
+		outline-offset: 1px;
+	}
+	.controls {
+		margin-top: 1rem;
+		padding-top: 0.875rem;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	button, input {
+		cursor: pointer;
+		min-height: 2.25rem;
+	}
+	button {
+		font: inherit;
+		font-weight: 500;
+		color: var(--sl-color-text-accent);
+		background: none;
+		border: 0;
+		padding: 0.25rem;
+		border-radius: var(--radius-md);
+	}
+	button:hover {
+		text-decoration: underline;
+	}
+	.play {
+		width: 4.75rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	input {
+		min-width: 0;
+		flex: 1;
+		accent-color: var(--sl-color-accent);
+	}
+	figcaption {
+		margin-top: 0.5rem;
+		color: var(--sl-color-gray-2);
+		text-wrap: pretty;
+	}
+	@media (max-width: 30rem) {
+		.heading :global(svg) { display: none; }
+		.how-legend { gap: 0.625rem; font-size: var(--sl-text-xs); }
+		.how-legend li { gap: 0.25rem; }
+		.map { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+	}
+</style>

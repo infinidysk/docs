@@ -1,0 +1,11 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import PlaybackDemo from './PlaybackDemo.astro';
+---
+
+{Astro.locals.starlightRoute.id === '' ? (
+	<div class="home-hero">
+		<DefaultHero />
+		<PlaybackDemo />
+	</div>
+) : <DefaultHero />}
