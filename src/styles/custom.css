@@ -462,6 +462,29 @@
 	margin-top: 0;
 }
 
+.rust-libraries dt {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.875rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+}
+
+.rust-libraries dt code {
+	margin-right: auto;
+	padding: 0;
+	background: none;
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-base);
+}
+
+.rust-libraries dd {
+	padding-inline-start: 0;
+	margin: 0.25rem 0 0;
+	line-height: 1.55;
+}
+
 @media (min-width: 55rem) {
 	.rewrite {
 		grid-template-columns: 2fr 3fr;
