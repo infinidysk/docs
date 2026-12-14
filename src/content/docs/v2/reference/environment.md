@@ -29,6 +29,9 @@ Add `_FILE` to a name to read the value from a file; see [`_FILE` variables](#_f
 | `INFINIDYSK_EXPERIMENTS` | empty | Comma list of [experiments](#experiments) to switch on, on top of the `experiments` setting. |
 | `SQLITE_TMPDIR` / `TMPDIR` | `/var/tmp` | Where SQLite writes its temporary copy when the database is compacted. Needs free space the size of the database. |
 | `DATABASE_PROVIDER` / `DATABASE_CONNECTION_STRING` | unset | Only for the [upgrade from 1.x on PostgreSQL](/v2/upgrade/postgresql/): set them as 1.x had them. The import reads the 1.x database with them; remove them once it is done. Also honors the `PG…` variables 1.x's driver read, such as `PGPASSWORD` and `PGPASSFILE`. |
+| `INFINIDYSK_IMPORT_FROM` | unset | Only for a one-time [migration from altmount](/v2/upgrade/altmount/): set to `altmount:<folder>` pointing at the read-only altmount config mount on a fresh `/config`. Remove once the import finishes. |
+| `INFINIDYSK_IMPORT_SEEN_AS` | `/config` | Container path altmount saw for its config folder when migrating with `INFINIDYSK_IMPORT_FROM`. |
+| `INFINIDYSK_IMPORT_QUEUE_DIR` | unset | Optional read-only mount of altmount's staged queue folder (normally `/tmp/.altmount-queue`) when migrating pending NZB queue items with `INFINIDYSK_IMPORT_FROM`. |
 
 ## Setting variables
 
