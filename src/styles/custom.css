@@ -451,44 +451,54 @@
 }
 
 .rewrite {
-	display: grid;
-	gap: 2rem;
 	margin-top: 3.5rem;
 	padding-block: 2.5rem;
 	border-block: 1px solid var(--sl-color-hairline);
 }
 
-.rewrite :is(h2, h3) {
-	margin-top: 0;
-}
-
-.rust-libraries dt {
+.rewrite-intro {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
+	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: 0.25rem 0.875rem;
+	gap: 1rem;
+}
+
+.rewrite-intro .button-row {
+	margin: 0;
+}
+
+.rewrite-intro p {
+	max-width: 40rem;
+}
+
+.rewrite-intro .sl-link-button {
 	font-size: var(--sl-text-sm);
-	font-weight: 500;
+	padding-inline: 0.875rem;
 }
 
-.rust-libraries dt code {
-	margin-right: auto;
-	padding: 0;
-	background: none;
-	color: var(--sl-color-white);
-	font-size: var(--sl-text-base);
+.rewrite-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+	margin-top: 2rem;
 }
 
-.rust-libraries dd {
-	padding-inline-start: 0;
-	margin: 0.25rem 0 0;
-	line-height: 1.55;
+.rewrite-columns > div {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+
+.rewrite-columns .perf {
+	flex: 1;
+	align-content: space-between;
 }
 
 @media (min-width: 55rem) {
-	.rewrite {
-		grid-template-columns: 2fr 3fr;
-		gap: 6%;
+	.rewrite-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 5%;
 	}
 }
 

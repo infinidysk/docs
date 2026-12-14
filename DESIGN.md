@@ -134,7 +134,7 @@ No one-sided borders or stripes on rounded boxes. Use a full border, a tint or a
 
 - **Asides:** Starlight asides with a 1px border. Note, tip, caution and danger take the accent, success, warning and destructive colors.
 - **Badges:** Starlight `Badge`. `since` badges link a setting to its release and use mono, `gray-6` on `gray-2`.
-- **Homepage:** the install and upgrade actions sit beside a playback demo. The three setup steps link to their guides. Show the full theme-matched dashboard below the steps, including its navigation sidebar. List the two reusable Rust crates beside the benchmarks, with links to GitHub and crates.io. Keep the full feature comparison in the 2.x guide.
+- **Homepage:** the install and upgrade actions sit beside a playback demo. The three setup steps link to their guides. Show the full theme-matched dashboard below the steps, including its navigation sidebar. Pair the Rust libraries with the benchmarks. Each crate has a panel with a copyable Cargo command and links to GitHub and crates.io. Keep the full feature comparison in the 2.x guide.
 - **Playback demo:** use the same cell patterns as the seek strip. Outline the current segment. Start paused, support keyboard seeking and show a static example without JavaScript.
 - **Version cards (homepage):** the whole card is the link. The border turns `accent` on hover; focus is a 2px accent outline.
 - **Flow diagrams (`Flow`, `HowItWorks`):** a numbered `h3` per step and a chain of nodes. The infinidysk node is the one highlighted node (`accent-low` fill, `accent` border).

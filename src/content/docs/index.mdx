@@ -29,6 +29,7 @@ import { Image } from 'astro:assets';
 import overviewDark from '../../assets/v2-overview-dark.png';
 import overviewLight from '../../assets/v2-overview-light.png';
 import Performance from '../../components/Performance.astro';
+import RustLibraries from '../../components/RustLibraries.astro';
 
 <div class="home">
 
@@ -95,44 +96,40 @@ Match the image in your Compose file to the names above. Both images have a `lat
 </div>
 
 <div class="rewrite">
-<div>
 
 ## Rewritten in Rust
 
+<div class="rewrite-intro">
+
 2.x runs the server, web UI and FUSE mount in one native binary. It keeps the same SABnzbd API and WebDAV paths as 1.x.
 
-In our Docker tests, 2.x started in under 0.2 seconds and used less than half the CPU time per GB streamed.
+<div class="not-content button-row">
+	<LinkButton href="/v2/whats-new/#why-rust" variant="secondary">Why Rust</LinkButton>
+	<LinkButton href="/v2/whats-new/#feature-comparison" variant="secondary">Compare features</LinkButton>
+</div>
+</div>
 
-[Why Rust](/v2/whats-new/#why-rust) · [Compare features](/v2/whats-new/#feature-comparison)
+<div class="rewrite-columns">
+<div>
 
 ### Rust libraries
 
-We maintain two open-source crates that you can use in your own Rust projects.
+We maintain two open-source crates you can use in your own Rust projects.
 
-<dl class="rust-libraries">
-	<dt>
-		<code>simd-yenc</code>
-		<a href="https://github.com/infinidysk/simd-yenc" aria-label="simd-yenc on GitHub">GitHub</a>
-		<a href="https://crates.io/crates/simd-yenc" aria-label="simd-yenc on crates.io">crates.io</a>
-	</dt>
-	<dd>Uses SIMD to encode and decode yEnc data and compute CRC-32 checksums on x86-64 and ARM64.</dd>
-	<dt>
-		<code>infinidysk-fuse</code>
-		<a href="https://github.com/infinidysk/infinidysk-fuse" aria-label="infinidysk-fuse on GitHub">GitHub</a>
-		<a href="https://crates.io/crates/infinidysk-fuse" aria-label="infinidysk-fuse on crates.io">crates.io</a>
-	</dt>
-	<dd>An async FUSE library optimized for streaming reads. It works without <code>libfuse</code>.</dd>
-</dl>
+<RustLibraries />
 
 </div>
 <div>
 
 ### Performance
 
+In our Docker tests, 2.x started in under 0.2 seconds and used less than half the CPU time per GB streamed.
+
 <Performance summary />
 
 [See all results and test conditions](/v2/whats-new/#performance)
 
+</div>
 </div>
 </div>
 
