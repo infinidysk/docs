@@ -30,10 +30,36 @@ Off by default. Turn on **Disk cache** (`performance.disk_cache_enabled`) if you
 | Setting | Default | Notes |
 |---------|---------|-------|
 | **Directory** (`performance.disk_cache_dir`) | `/config/cache` | Must be an absolute path outside the mount. Put it on a fast local SSD, not on slow network storage. |
-| **Size limit** (`performance.disk_cache_gb`) | 25 GB | 1–100,000 GB. infinidysk shrinks usage automatically to keep at least 1 GB free on the volume. |
-| **Keep for** (`performance.disk_cache_max_age_hours`) | 168 hours (7 days) | 1–8,760 hours. |
+| **Size limit** (`performance.disk_cache_gb`) | 25 GB | 1–100,000 GB. infinidysk evicts unpinned segments to keep 1 GB free on the volume. |
+| **Keep for** (`performance.disk_cache_max_age_hours`) | 168 hours (7 days) | 1–8,760 hours. Applies to unpinned segments. |
 
 The System page shows live disk cache usage, segment count, volume free space, hits and evictions.
+
+## Pin a file for local playback
+
+A pin keeps all the segments a file needs in the shared disk cache. Playback through the mount, WebDAV and STRM can use the same local data. You can keep a file indefinitely or pin it for a few days before you expect to play it.
+
+1. Enable **Disk cache** under Settings > Platform > Performance.
+2. Open the file in **Explorer** and find **Disk cache** in its details.
+3. Choose **Until unpinned**, a preset or a custom number of days. Select **Pin to disk cache**.
+4. Wait for **Pinned**. While the file is **Queued** or **Pinning**, playing it may still need a provider. You can keep watching while it fills.
+
+On **System**, select **Manage pins** to find a file again. If an app has pinned it temporarily, select **Keep pinned** in its details to add your own pin. An app that removes its pin leaves yours in place. Apps can [manage pins through the admin API](/v2/reference/api/#pin-a-file).
+
+### Space and expiration
+
+Pins share the disk cache size limit. The System page shows how much space is pinned, reserved for missing segments and available for more pins. Two files that share a segment use that space once. Ordinary cached segments can be evicted to make room. If pins use the entire allowance, other files can still stream but have no space for new disk cache entries.
+
+A timed pin starts when the server accepts it. Restarting or playing the file does not reset the timer. **Unpin** releases one source. When the last pin ends, the segments return to normal cache management with their existing read times. Old segments may leave at the next cleanup. Library deletion and cleanup still apply to pinned files.
+
+### If a pin cannot finish
+
+- **Cache limit reached.** Release another pin or raise the size limit. Release pins before moving or disabling the cache or lowering the limit below the space already committed.
+- **Insufficient disk space.** Free space on the cache volume. New pins must leave at least 1 GB free. If another app consumes that space, existing pins stay protected.
+- **Provider or disk temporarily unavailable.** The background worker retries. Check the reason in file details.
+- **Missing or damaged articles.** Check availability and repair the file, then select **Retry**. Files with known gaps or omitted articles cannot be pinned. If a provider reports missing data during a fill, the pin retains the parts already cached and releases space reserved for the missing parts.
+
+After a restart, infinidysk checks the local copies again and fetches missing data. A database backup preserves the requests. It does not include the cache contents.
 
 ## Download speed limit
 

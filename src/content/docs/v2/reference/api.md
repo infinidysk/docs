@@ -75,6 +75,46 @@ curl -s -X DELETE -H "X-Api-Key: $KEY" "$BASE/api/v1/files/$ITEM?forget_history=
 
 Removing files does not tell an Arr. If an Arr imported them, remove them in the Arr instead.
 
+## Pin a file
+
+[Enable the disk cache](/v2/operate/performance/#pin-a-file-for-local-playback) first. An app can pin upcoming files for seven days, then release each one after playback. The app chooses which files to pin.
+
+Use the `item_id` from `GET /api/v1/files` or resolve an exact file path. The resolver accepts a virtual path under `/content`, `/.ids` or `/completed-symlinks`, optionally prefixed with the configured mount directory. If the media server uses a different mount prefix, map it first. For a library symlink, use its target.
+
+The examples use `BASE` and `KEY` from above. Set `FILE` to the virtual file path and choose a stable source name unique to your app.
+
+```sh
+ID=$(curl -fsS -G -H "X-Api-Key: $KEY" --data-urlencode "path=$FILE" \
+  "$BASE/api/v1/files/resolve" | jq -er .item_id)
+PIN="$BASE/api/v1/files/$ID/pin"
+SOURCE=next-up
+
+curl -fsS -X PUT -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+  -d '{"ttl_seconds":604800}' "$PIN?source=$SOURCE"
+```
+
+PUT and DELETE require `source`. Use 1–64 lowercase ASCII letters, digits, dots, underscores or hyphens. A file can have up to 64 sources. The explorer uses `manual`. All sources use the same admin permissions. They identify separate requests, so apps should only modify their own source.
+
+Send `{}` for an indefinite pin. A positive `ttl_seconds` starts at acceptance. Another PUT with the same source renews from now and reuses existing progress. A failed pin can be retried with PUT.
+
+**Check readiness.** A response of `202` means the server accepted the work. A response of `200` to PUT means the file is already ready. Poll GET until `state` is `pinned` before relying on local playback.
+
+```sh
+curl -fsS -H "X-Api-Key: $KEY" "$PIN" \
+  | jq '{state, segments_ready, segments_total, expires_at, sources, reason}'
+curl -fsS -H "X-Api-Key: $KEY" "$BASE/api/v1/pins?source=$SOURCE&limit=50&offset=0"
+```
+
+The states are `unpinned`, `queued`, `pinning`, `pinned` and `failed`. The list accepts optional `state` and `source` filters. Each entry shows all sources. The file's `expires_at` is the latest deadline in Unix milliseconds, or `null` when a source has no deadline. Check `reason` on failure.
+
+**Release this app's pin.** DELETE returns `204` even if this source has already expired.
+
+```sh
+curl -fsS -X DELETE -H "X-Api-Key: $KEY" "$PIN?source=$SOURCE"
+```
+
+For a `409` response, inspect `code`. The values `cache_limit` and `disk_space` distinguish the configured limit from low volume space. Both include `required_bytes` and `available_bytes`. Other reasons include `disabled`, `needs_repair` and `placement`. For `503`, wait for the number of seconds in `Retry-After` before retrying.
+
 ## What you can rely on
 
 - The admin API under `/api/v1` is supported for scripts.
