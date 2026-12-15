@@ -25,7 +25,9 @@ Stop 2.x and start 1.x on the original `./config`. Anything imported or added wh
 
 ## What does not carry over
 
-Settings for features 2.x does not have yet are listed in the import report; see [What's new in 2.x](/v2/whats-new/#feature-comparison). The rclone settings (RC notifications, cache flags) are dropped; the built-in mount does not need them.
+The import report lists settings for [features only in 1.x](/v2/whats-new/#feature-comparison).
+
+The upgrade skips rclone RC settings and cache flags. The built-in FUSE mount needs neither. If you keep an external rclone mount, you can [configure RC notifications in 2.x](/v2/operate/webdav/#tell-rclone-about-changes).
 
 Environment variables do not carry over. `ENABLE_API_DOCS=true` becomes `INFINIDYSK_API_DOCS=true`, and the API browser moves from `/scalar/` to `/api/v1/docs`; see [Admin API](/v2/reference/api/#api-browser).
 

@@ -3,6 +3,10 @@ title: Before you upgrade
 description: Check that you can upgrade from 1.x to infinidysk 2.x, copy your config and run a dry run.
 ---
 
+:::note[Using DUMB?]
+DUMB defaults to 1.x. For 2.x, use [DUMB's installation and upgrade wizard](https://dumbarr.com/features/infinidysk-v2-migration/) and skip the manual steps below. The wizard requires DUMB API 2.24.0 or newer with support for infinidysk 2.x and migration protocol 1.
+:::
+
 The upgrade reads your 1.x config, including one from the old `ghcr.io/nzbdav/nzbdav` image, and imports it into a new database: providers, Arr instances (except Readarr, which 2.x does not support; see [Chaptarr](/v2/install/connect-arr/#chaptarr)), categories, the SAB API key, WebDAV and admin logins, single sign-on, the mount directory, the library and its item ids, history and the queue.
 
 Your 1.x files are opened read-only and never changed. Still, work on a copy.
@@ -12,7 +16,6 @@ The upgrade imports 1.x installs on PostgreSQL too. 2.x reads the 1.x database a
 :::
 
 :::caution[Who should not upgrade yet]
-- **DUMB users.** 2.x does not ship binaries packaged for DUMB yet. Stay on 1.x for now.
 - **1.x older than v1.3.0.** Update 1.x and start it once first.
 - **`nzbdav-dev/nzbdav` 0.6.4.** [Migrate to the latest 1.x](/v1/getting-started/migration/) and start it once first.
 - **You need a 1.x feature 2.x does not have yet.** See [What's new in 2.x](/v2/whats-new/#feature-comparison).
