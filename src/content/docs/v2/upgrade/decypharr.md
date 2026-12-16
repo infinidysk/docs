@@ -72,6 +72,14 @@ Give infinidysk write access to the library folders so it can replace links. Mak
 
 Run `docker compose up -d infinidysk`. If a provider is unavailable, correct its connection settings and restart with the same snapshot, destination and import variable. The import resumes without duplicating committed files. If the source changed, restore the original snapshot or start over with a fresh destination.
 
+### If your build supports signed STRM links
+
+Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url_base` in the stopped snapshot. Check the startup report for imported signed links. Decypharr must have saved stable file IDs.
+
+- Mount the original export **read-only at the exact path in `strm.path`** inside infinidysk. For example, if Decypharr used `/export`, add `/host/path/export:/export:ro` to the volumes. Keep it visible through the rewrite and any rollback. If infinidysk cannot verify this directory, it defers the STRM rewrite.
+- Copy the files into a separate writable library folder. A second bind mount of the export or one of its subfolders still points to the original files. Add only the copy to the library folders.
+- Set the public URL in infinidysk. Keep the old signed URLs reachable until the copy is rewritten. If you use a reverse proxy, preserve the path and query string. Test playback and seeking from the copy. Symlinks and signed STRM links retire independently.
+
 ## 4. Verify playback and finish the switch
 
 1. Create the admin account and review the import report on **System**. Check providers, categories, WebDAV credentials and any URL prefix. Update the [SABnzbd connection](/v2/install/connect-arr/) in each Arr with the new address and API key.
@@ -86,6 +94,8 @@ Compatibility retires after a complete clean scan and seven days without use of 
 ## Roll back to Decypharr
 
 Pause automation and trash removal again. Stop infinidysk before restarting Decypharr. If no links have changed, restart Decypharr with its original settings. Otherwise, while compatibility is still active, use the same infinidysk configuration, database and library mounts to preview the changes.
+
+If you also need to restore signed STRM links, mount both the stopped snapshot at `/source` and the original export at `strm.path` read-only. Add `--decypharr-dir /source --decypharr-url https://old.example` to **both** rollback commands. Use the original HTTP or HTTPS origin without a path. The command reads the path and signing secret from the snapshot.
 
 ```sh
 docker compose stop infinidysk
