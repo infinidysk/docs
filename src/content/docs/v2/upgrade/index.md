@@ -3,6 +3,8 @@ title: Before you upgrade
 description: Check that you can upgrade from 1.x to infinidysk 2.x, copy your config and run a dry run.
 ---
 
+Coming from [Decypharr](/v2/upgrade/decypharr/) or [altmount](/v2/upgrade/altmount/)? Follow the migration guide for your source instead of the 1.x upgrade steps.
+
 :::note[Using DUMB?]
 DUMB defaults to 1.x. For 2.x, use [DUMB's installation and upgrade wizard](https://dumbarr.com/features/infinidysk-v2-migration/) and skip the manual steps below. The wizard requires DUMB API 2.24.0 or newer with support for infinidysk 2.x and migration protocol 1.
 :::
