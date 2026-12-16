@@ -76,7 +76,7 @@ Run `docker compose up -d infinidysk`. If a provider is unavailable, correct its
 
 Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url_base` in the stopped snapshot. Check the startup report for imported signed links. Decypharr must have saved stable file IDs.
 
-- Mount the original export **read-only at the exact path in `strm.path`** inside infinidysk. For example, if Decypharr used `/export`, add `/host/path/export:/export:ro` to the volumes. Keep it visible through the rewrite and any rollback. If infinidysk cannot verify this directory, it defers the STRM rewrite.
+- Mount the original export **read-only at the exact path in `strm.path`** inside infinidysk. For example, if Decypharr used `/export`, add `/host/path/export:/export:ro` to the volumes. Keep it visible through the rewrite and any rollback. In a container, a regular directory, a writable mount or a mount at a parent path will cause infinidysk to defer the STRM rewrite and block rollback. Check that the host path points to the actual Decypharr export.
 - Copy the files into a separate writable library folder. A second bind mount of the export or one of its subfolders still points to the original files. Add only the copy to the library folders.
 - Set the public URL in infinidysk. Keep the old signed URLs reachable until the copy is rewritten. If you use a reverse proxy, preserve the path and query string. Test playback and seeking from the copy. Symlinks and signed STRM links retire independently.
 
