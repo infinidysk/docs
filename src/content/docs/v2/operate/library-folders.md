@@ -3,7 +3,7 @@ title: Library folders
 description: Tell infinidysk 2.x where your Arrs keep their libraries, so it can convert the library, move the mount and clean up.
 ---
 
-Library folders are the folders that hold your Arrs' libraries: their root folders. See [Which path goes where](/v2/install/paths/) for how they relate to the mount. infinidysk only reads its own pointers in them: symlinks into `<mount>/.ids/` and its own `.strm` files. Nothing else is read or changed.
+Library folders are the folders that hold your Arrs' libraries: their root folders. See [Which path goes where](/v2/install/paths/) for how they relate to the mount. infinidysk looks for symlinks into `<mount>/.ids/` and its own `.strm` files. During migration from [Decypharr](/v2/upgrade/decypharr/) or [altmount](/v2/upgrade/altmount/), it also checks for old links to imported files and rewrites matching links.
 
 They are needed for:
 

@@ -29,7 +29,7 @@ Add `_FILE` to a name to read the value from a file; see [`_FILE` variables](#_f
 | `INFINIDYSK_EXPERIMENTS` | empty | Comma list of [experiments](#experiments) to switch on, on top of the `experiments` setting. |
 | `SQLITE_TMPDIR` / `TMPDIR` | `/var/tmp` | Where SQLite writes its temporary copy when the database is compacted. Needs free space the size of the database. |
 | `DATABASE_PROVIDER` / `DATABASE_CONNECTION_STRING` | unset | Only for the [upgrade from 1.x on PostgreSQL](/v2/upgrade/postgresql/): set them as 1.x had them. The import reads the 1.x database with them; remove them once it is done. Also honors the `PG…` variables 1.x's driver read, such as `PGPASSWORD` and `PGPASSFILE`. |
-| `INFINIDYSK_IMPORT_FROM` | unset | Only for a one-time [migration from altmount](/v2/upgrade/altmount/): set to `altmount:<folder>` pointing at the read-only altmount config mount on a fresh `/config`. Remove once the import finishes. |
+| `INFINIDYSK_IMPORT_FROM` | unset | Set to `altmount:<folder>` for [altmount](/v2/upgrade/altmount/) or `decypharr:<folder>` for [Decypharr](/v2/upgrade/decypharr/). Mount the source read-only and start with a fresh `/config`. Remove after import. |
 | `INFINIDYSK_IMPORT_SEEN_AS` | `/config` | Container path altmount saw for its config folder when migrating with `INFINIDYSK_IMPORT_FROM`. |
 | `INFINIDYSK_IMPORT_QUEUE_DIR` | unset | Optional read-only mount of altmount's staged queue folder (normally `/tmp/.altmount-queue`) when migrating pending NZB queue items with `INFINIDYSK_IMPORT_FROM`. |
 
@@ -370,6 +370,8 @@ Run the `infinidysk` binary without arguments to start the server. These subcomm
 | `infinidysk config validate` | Checks fresh-install environment variables offline without writing files or connecting anywhere. Exits `0` valid, `1` invalid, `2` bad arguments. |
 | `infinidysk healthcheck` | Probes `GET /healthz` on `INFINIDYSK_LISTEN`. Prints the JSON response and exits `0` when healthy, `1` otherwise. |
 | `infinidysk import-report [config_dir]` | Runs a read-only dry run against a 1.x SQLite config folder (defaults to `INFINIDYSK_CONFIG_DIR` or `/config`). |
+| `infinidysk import-report --from decypharr <dir> [--library-dir <folder>]` | Check a [Decypharr snapshot](/v2/upgrade/decypharr/) offline. Repeat `--library-dir` to check symlinks in more folders. |
+| `infinidysk import-rollback --to decypharr --dry-run` | Preview [symlink rollback](/v2/upgrade/decypharr/#roll-back-to-decypharr) while compatibility is active. Omit `--dry-run` to apply. |
 | `infinidysk openapi` | Prints the admin API's OpenAPI 3.1 JSON spec to stdout without starting the server. |
 | `infinidysk version` | Prints the binary's version, commit, build channel and database schema versions as JSON. |
 
