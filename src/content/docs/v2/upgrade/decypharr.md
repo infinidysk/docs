@@ -46,17 +46,19 @@ For additional library roots, add a read-only volume and repeat `--library-dir` 
 
 | Your Decypharr library | Mount for infinidysk |
 | --- | --- |
-| Usenet only | Reuse the old mount path so existing `__all__` symlinks can keep working during the rewrite. Keep Decypharr stopped. |
+| Usenet only | infinidysk reuses the old mount path from the snapshot when it is valid. Check that the report shows the path your `__all__` symlinks use. If you need to override the mount, set `INFINIDYSK__MOUNT__DIR` to that exact path. Keep Decypharr stopped. |
 | Usenet and debrid | Use a separate path such as `/mnt/infinidysk`. The old mount stays reserved for Decypharr. Neither path may contain the other, including through a symlink. Expect old links to be unavailable until they are rewritten or Decypharr is back online. |
 
-Start with the [Docker Compose file](/v2/install/docker/#compose-file). Keep its FUSE device, permissions and shared mount. Add the import variable and the two extra volumes below. Use a new, empty directory for `/config`. The example assumes the old mount is **not** `/mnt/infinidysk` on a mixed install.
+Start with the [Docker Compose file](/v2/install/docker/#compose-file). Keep its FUSE device, permissions and shared mount. Add the import variable and the two extra volumes below. Use a new, empty directory for `/config`. The example assumes Decypharr used `/mnt/decypharr`. Leave both mount overrides commented out to use the imported settings, or uncomment only the one for your setup.
 
 ```yaml
 services:
   infinidysk:
     environment:
       INFINIDYSK_IMPORT_FROM: decypharr:/source
-      # For a mixed library, uncomment and choose a separate mount.
+      # Usenet only, if you need to override the detected path
+      # INFINIDYSK__MOUNT__DIR: /mnt/decypharr
+      # Usenet and debrid, choose a separate path
       # INFINIDYSK__MOUNT__DIR: /mnt/infinidysk
     volumes:
       - ./config-infinidysk:/config
