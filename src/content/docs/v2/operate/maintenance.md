@@ -15,11 +15,13 @@ Every scheduled job runs once per window, one after another. A restart inside th
 
 ## Fetch recovery data
 
-This job uses Usenet quota. It needs [PAR2 repair](/v2/how-it-works/health/#par2-repair), an active [repair bucket](/v2/operate/repair-bucket/), **Save recovery data** and a positive download budget per run. Scheduling is off by default.
+This job uses Usenet quota. It needs [PAR2 repair](/v2/how-it-works/health/#par2-repair), an active [repair bucket](/v2/operate/repair-bucket/), **Save recovery data** and a download budget of at least 36 MB per run. Scheduling is off by default. A budget of 0 turns off this job.
 
-Start with **Dry run**. The estimate uses only the local catalog. Unknown sizes are listed separately. The job visits new imports first, then resumes older work. It yields to playback, imports and repairs. A scheduled run stops at the end of the window even if there is budget left.
+Save your budget, then choose **Dry run**. The estimate uses only the local catalog. Unknown sizes are listed separately. The job visits new imports first, then resumes older work. It yields to playback, imports and repairs. A scheduled run stops at the end of the window even if there is budget left.
 
-The job keeps up to 16 distinct recovery packets per eligible set. At 2.5 MB per packet, that is about 40 MB per set plus the index and headers. Discovery and retries also use the download budget. The job never spends a repair attempt.
+The job keeps up to 16 distinct recovery packets per eligible set. At 2.5 MB per packet, that is about 40 MB per set plus the index and headers. The job never spends a repair attempt.
+
+The budget tracks estimated Usenet traffic, including discovery and retries. Before each request the job sets aside enough for one maximum-size article. An interrupted transfer can use that full amount. The job stops when the remaining budget cannot cover another article. Your provider may count traffic differently.
 
 ## Remove unlinked files
 

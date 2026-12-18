@@ -13,7 +13,7 @@ This experiment is off by default. Turning on PAR2 repair alone leaves the bucke
 | --- | --- | --- |
 | Store repairs in my bucket | Articles that infinidysk has already rebuilt and verified, including earlier repairs | None |
 | Save recovery data | Set indexes and useful recovery packets that repair has already read | None |
-| Fetch recovery data | Additional recovery packets for eligible files in your library | Up to the download budget you set for the run |
+| Fetch recovery data | Additional recovery packets for eligible files in your library | Uses the run’s budget for estimated Usenet traffic |
 
 Suppose three articles are missing. Once a repair succeeds, all three are available locally. If two uploads succeed, those two articles can later leave the local store. The third stays on disk and waits for another upload attempt. A bucket failure cannot undo the repair.
 
@@ -36,13 +36,15 @@ Bucket requests go directly over HTTPS. The storage service sees your server's o
 ## Connect
 
 1. Back up your configuration. In **Settings > System > Experiments**, enable **Keep PAR2 repairs in S3-compatible storage** (`par2-bucket`), save and restart.
-2. Under **Health > PAR2**, enter the service's HTTPS endpoint, region, bucket and prefix. Enter the bucket separately from the endpoint. Choose the addressing style your service supports.
+2. Open **Settings > Automation > Health monitoring**. Under **PAR2 bucket**, turn on **Store repairs in my bucket**. Enter the service's HTTPS endpoint, region, bucket and prefix. Enter the bucket separately from the endpoint. Choose the addressing style your service supports.
 3. Enter the access key ID and secret. Choose **Test connection**. The test writes and reads small objects using the draft settings. It leaves the active connection alone.
-4. Check the estimated upload and verification traffic. Enable repair storage and save. The first connection writes a marker outside the test folder. Later connections read that marker to check the destination.
+4. Check the estimated upload and verification traffic. Save the settings. The first connection writes a marker outside the test folder. Later connections read that marker to check the destination.
 
 Every successful upload needs a full read back. Your storage service may bill for requests, stored versions, verification reads, playback downloads and backups. The referenced storage shown in Health excludes old versions and objects that the catalog no longer uses. infinidysk leaves objects in place when you remove a file or disconnect the bucket.
 
 When changing keys, provide both values if the access key ID changes. Test again and save. If you change credentials, region or addressing through environment variables, a restart can restore reads while uploads wait for a new successful test and save.
+
+To keep indexes and recovery packets as well, enable the PAR2 repair experiment and **Save recovery data**. This saves data that repair already read. To download extra recovery packets, see [Fetch recovery data](/v2/operate/maintenance/#fetch-recovery-data).
 
 ## Check a file
 
@@ -59,7 +61,9 @@ Health shows pending uploads and failures. When the local store fills up, repair
 
 **Pause uploads** to stop copying and keep verified local repairs on disk. Reads continue. Turning off bucket access also stops reads. Check how many repairs are only in the bucket first. Their references remain in the database so you can reconnect. Turning off PAR2 reconstruction alone leaves earlier repairs readable.
 
-To change destinations, pause uploads and bring bucket-only repairs back onto disk before detaching. Keep the original bucket and credentials until this finishes. If space runs out or a read fails, the old binding stays in place. Saved recovery data stays at the old destination.
+To change destinations, choose **Detach bucket** under **Settings > Automation > Health monitoring**. Check the download size and the space needed for local repairs. Confirm the extra space if the total will exceed 4 GB. Keep the original bucket and credentials until the job finishes.
+
+Detaching pauses uploads and copies bucket-only repairs back to disk. If space runs out or a read fails, the old bucket stays connected with uploads paused. Fix the problem and choose **Detach again**. After the job finishes, choose **Turn off bucket storage** if prompted. Saved recovery data stays at the old destination.
 
 ## Plan for a restore
 
