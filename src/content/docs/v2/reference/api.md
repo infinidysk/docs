@@ -115,6 +115,13 @@ curl -fsS -X DELETE -H "X-Api-Key: $KEY" "$PIN?source=$SOURCE"
 
 For a `409` response, inspect `code`. The values `cache_limit` and `disk_space` distinguish the configured limit from low volume space. Both include `required_bytes` and `available_bytes`. Other reasons include `disabled`, `needs_repair` and `placement`. For `503`, wait for the number of seconds in `Retry-After` before retrying.
 
+## Notifications
+
+Use `GET /api/v1/settings` to read `settings.notification_destinations` and the top-level `revision`. Saved credentials and addresses are masked. See [Notifications](/v2/operate/notifications/) for setup and [Notification destinations](/v2/reference/environment/#notification-destinations) for the fields.
+
+- `GET /api/v1/notifications` returns `revision`, the total `dropped` count and delivery results for active destinations. Match results by `id` only when the revisions agree. If the revisions differ, refresh settings first. An edit can reuse an ID for a different receiver.
+- `POST /api/v1/notifications/test` takes `revision` and one `destination` object, including its UUID `id`. It sends a real test without saving the destination. Check `ok` and `error` in the response. A `409` means settings changed. Read them again before testing.
+
 ## What you can rely on
 
 - The admin API under `/api/v1` is supported for scripts.

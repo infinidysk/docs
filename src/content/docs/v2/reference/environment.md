@@ -241,6 +241,54 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 |---------|---------|--------|
 | `arr.queue_management` | `true` | Clears downloads whose import is stuck for a known reason from the Arr queues. |
 
+### Notification destinations
+
+`INFINIDYSK__NOTIFICATION_DESTINATIONS` replaces the whole list of [notification destinations](/v2/operate/notifications/). The default is `[]`. For credentials, set `INFINIDYSK__NOTIFICATION_DESTINATIONS_FILE` to the path of a file containing the JSON list. While the override is active, the UI can test the configured destinations but cannot edit them.
+
+This example sends failed imports and file alerts to a webhook. Replace the example URL with your receiver's address.
+
+```json
+[
+  {
+    "name": "Operations",
+    "enabled": true,
+    "allow_private": false,
+    "events": ["queue.import.failed", "health.action_needed"],
+    "service": {
+      "kind": "webhook",
+      "url": "https://example.org/notify"
+    }
+  }
+]
+```
+
+Supply all five fields shown for each destination. The optional `id` is a UUID. If you omit it, infinidysk derives it from the name, so use distinct names. You can configure up to 32 destinations.
+
+Set `allow_private` to `true` only for a self-hosted Gotify, ntfy or webhook server that needs [private network access](/v2/operate/notifications/#connection-details). Use HTTPS for Gotify and authenticated ntfy. Plain HTTP exposes the token to anyone on the network path.
+
+:::caution[Rolling back]
+Before starting a version without notification support, remove `INFINIDYSK__NOTIFICATION_DESTINATIONS` or `INFINIDYSK__NOTIFICATION_DESTINATIONS_FILE` from the deployment. Older versions reject unknown settings at startup. Restoring a database backup leaves environment variables in place.
+:::
+
+Choose each [event](/v2/operate/notifications/#choose-events) at most once. An empty list sends nothing.
+
+| Events | Values |
+| --- | --- |
+| Imports | `queue.import.failed`, `queue.import.completed` |
+| File health | `health.action_needed`, `health.recovered` |
+| Providers | `provider.unavailable`, `provider.recovered` |
+
+Set `service.kind` and put the other fields inside `service`. Values are strings except for `topic_id`, which is an integer.
+
+| `kind` | Required fields | Optional fields |
+| --- | --- | --- |
+| `discord`, `slack` | `url` | — |
+| `telegram` | `token`, `chat_id` | `topic_id` |
+| `gotify` | `url`, `token` | — |
+| `ntfy` | `url`, `topic` | `token` |
+| `pushover` | `token`, `user_key` | — |
+| `webhook` | `url` | `secret` for [signed requests](/v2/operate/notifications/#verify-the-signature) |
+
 ### Imports (`imports`)
 
 | Setting | Default | Values |
