@@ -25,6 +25,7 @@ Forced values show in the UI but are not written back to the database. [Environm
 | Provider proxy<br/>`network.provider_proxy` | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. Off by default. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | Import strategy<br/>`imports.strategy` | Settings > Automation > Library. `symlinks` or `strm`; see [Choose an import strategy](/v2/install/import-strategy/). |
 | Library folders<br/>`imports.library_dirs` | Settings > Automation > Library. See [Library folders](/v2/operate/library-folders/). |
+| Notifications<br/>`notification_destinations` | Settings > Automation > Notifications. Choose where to send import, file health and provider alerts. No destinations by default. See [Notifications](/v2/operate/notifications/). |
 | Imports at once<br/>`queue.concurrency` | Settings > Automation > Imports. 1–10, default 2. |
 | Import sample size<br/>`health.import_check_percent` | Settings > Automation > Imports. Articles checked before an import completes, 5–100%, default 5. Independent of the health sample. At 100%, the import also performs the first health check. |
 | Keep unused NZBs<br/>`queue.nzb_retention_days` | Settings > Automation > Imports. Days an unused NZB is kept, default 30. |

@@ -62,6 +62,7 @@ const v2Sidebar = [
 			{ label: 'Web UI, Explorer and playback', slug: 'v2/operate/ui' },
 			{ label: 'Library folders', slug: 'v2/operate/library-folders' },
 			{ label: 'Performance and caching', slug: 'v2/operate/performance' },
+			{ label: 'Notifications', slug: 'v2/operate/notifications' },
 			{ label: 'Maintenance', slug: 'v2/operate/maintenance' },
 			{ label: 'Backups and restore', slug: 'v2/operate/backups' },
 			{ label: 'Update infinidysk', slug: 'v2/operate/updates' },
