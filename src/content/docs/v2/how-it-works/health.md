@@ -77,7 +77,7 @@ Arr replacement comes first. PAR2 repair rebuilds missing articles from the rele
 
 In the Explorer, file details offer **Check availability** and **Repair with PAR2**. A check sends small availability requests for every article and spot-checks a few bodies; it does not download the file or verify every byte. A repair needs the original NZB. The Health page lists pending work and the latest 20 results, and can cancel a job.
 
-Rebuilt articles are verified and saved in the config folder. Library paths do not change, and playback reads the repaired bytes. Saved repairs are part of backup, restore and cleanup. Playback keeps priority over repair work.
+Rebuilt articles are verified and saved in the config folder. Library paths do not change, and playback reads the repaired bytes. Saved repairs are part of backup, restore and cleanup. Playback keeps priority over repair work. You can also [keep verified articles in a private S3-compatible bucket](/v2/operate/repair-bucket/).
 
 The limits are fixed:
 
@@ -89,9 +89,9 @@ The limits are fixed:
 | Release set size | 16 GB |
 | Working memory | 256 MB |
 | Availability requests while idle | 64 at a time |
-| Saved repairs | 4 GB; the least recently read are removed first |
+| Saved repairs | 4 GB locally. With a bucket, live articles can leave disk only after the remote bytes are verified again |
 
-There is no library-wide PAR2 scan. Scheduled health checks find the files to repair.
+Scheduled health checks find the files to repair. The optional [recovery data job](/v2/operate/maintenance/#fetch-recovery-data) saves parity for later use without starting a repair.
 
 ## Settings
 
