@@ -5,11 +5,17 @@ description: Back up the 2.x SQLite database every night, download or upload a b
 
 infinidysk backs up its SQLite database: settings, logins, providers, Arr instances, the queue, history, the library, verified PAR2 repair bytes and pending 1.x repair candidates. Backups live under Settings > System > Backups.
 
-Backups cover SQLite only. On [PostgreSQL](/v2/operate/postgresql/) the page is off; back up with `pg_dump` instead. If you use [PAR2 repair](/v2/how-it-works/health/#par2-repair) on PostgreSQL, stop infinidysk and back up `pg_dump` and `/config/repairs/` together as a matched pair, then restore both before restarting. A dump alone cannot recover saved repair bytes; missing repairs trigger health rechecks. Outside Docker, `/config` is the folder set by `INFINIDYSK_CONFIG_DIR`; see [Ports, paths and mount layout](/v2/reference/paths/).
+For PostgreSQL, follow [Backups on PostgreSQL](/v2/operate/postgresql/#backups-on-postgresql). The built-in backup page covers SQLite only.
 
 :::caution[Backups hold secrets]
-A backup holds provider passwords, Arr API keys and the infinidysk API key. Keep downloaded backups as safe as the server itself.
+A backup holds saved provider passwords, Arr API keys, repair bucket credentials and the infinidysk API key. Keep downloaded backups as safe as the server itself.
 :::
+
+## Repairs in a backup
+
+A SQLite backup contains the verified repair bytes it needs, even for repairs kept only in a [PAR2 repair bucket](/v2/operate/repair-bucket/). Check the estimated disk space and download size before starting a manual backup. If a required bucket object cannot be read and verified, the backup fails. The last good backup stays in place.
+
+The database keeps references to archived PAR2 indexes and recovery packets. Keep those objects if you want to use them for future repairs.
 
 ## Back up every night
 
@@ -76,6 +82,8 @@ A reverse proxy may limit upload size. Raise the limit or copy the file in inste
 A backup made by a newer infinidysk cannot be restored. Upgrade first.
 
 ## Restore a backup
+
+You can restore the saved repair bytes without connecting to the bucket. Check free space for the staged database, the undo copy, the repair files and a reserve. If the backup contains more than 4 GB of repairs, confirm the extra space first. For an older backup with no size shown, choose **Verify** first. The estimate includes repair files already on disk. New repairs must wait while local storage exceeds its quota.
 
 Restore puts the database back to how it was when the backup was made. Choose **Restore…** on a backup and type `restore` to confirm.
 

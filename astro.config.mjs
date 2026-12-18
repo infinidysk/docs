@@ -63,6 +63,7 @@ const v2Sidebar = [
 			{ label: 'Library folders', slug: 'v2/operate/library-folders' },
 			{ label: 'Performance and caching', slug: 'v2/operate/performance' },
 			{ label: 'Maintenance', slug: 'v2/operate/maintenance' },
+			{ label: 'PAR2 repair bucket', slug: 'v2/operate/repair-bucket' },
 			{ label: 'Backups and restore', slug: 'v2/operate/backups' },
 			{ label: 'Update infinidysk', slug: 'v2/operate/updates' },
 			{ label: 'Move to PostgreSQL', slug: 'v2/operate/postgresql' },

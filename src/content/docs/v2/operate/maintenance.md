@@ -13,6 +13,14 @@ Every scheduled job runs once per window, one after another. A restart inside th
 
 **Run now** and **Dry run** ignore the window. A dry run lists what the job would do and changes nothing. One job runs at a time.
 
+## Fetch recovery data
+
+This job uses Usenet quota. It needs [PAR2 repair](/v2/how-it-works/health/#par2-repair), an active [repair bucket](/v2/operate/repair-bucket/), **Save recovery data** and a positive download budget per run. Scheduling is off by default.
+
+Start with **Dry run**. The estimate uses only the local catalog. Unknown sizes are listed separately. The job visits new imports first, then resumes older work. It yields to playback, imports and repairs. A scheduled run stops at the end of the window even if there is budget left.
+
+The job keeps up to 16 distinct recovery packets per eligible set. At 2.5 MB per packet, that is about 40 MB per set plus the index and headers. Discovery and retries also use the download budget. The job never spends a repair attempt.
+
 ## Remove unlinked files
 
 Deletes downloads nothing in your library uses. A file is **unlinked** when no symlink or STRM file in a library folder points to it and its job is no longer in the download history. Files you only played through the mount or WebDAV count as unlinked.
