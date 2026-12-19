@@ -71,3 +71,34 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 | `infinidysk_imports_total` | counter | `result` (`completed`, `failed`, `retried`) | Finished import attempts. |
 | `infinidysk_health_checks_total` | counter | `result` (`healthy`, `unhealthy`, `inconclusive`) | Health checks by result. |
 | `infinidysk_health_repairs_total` | counter | — | Unhealthy files an Arr is replacing. |
+
+### Runtime load <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
+
+These metrics show whether infinidysk can run its own work on time. Use them to tell a provider problem from a server that cannot keep up.
+
+infinidysk runs its async work on one main thread, and these metrics describe that thread. When it stays busy, infinidysk moves provider connections to extra threads. Those threads are not counted here.
+
+| Metric | Type | Labels | Description |
+|--------|------|--------|-------------|
+| `infinidysk_runtime_workers` | gauge | — | Worker threads of the main async runtime. This is 1. |
+| `infinidysk_runtime_alive_tasks` | gauge | — | Async tasks that were started and have not finished. |
+| `infinidysk_runtime_global_queue_depth` | gauge | — | Ready tasks that another thread woke or started and that wait for the main thread. |
+| `infinidysk_runtime_worker_busy_seconds_total` | counter | `worker` | Wall time the worker thread spent running tasks. |
+| `infinidysk_runtime_scheduler_lag_seconds` | histogram | — | How late a task ran that a 250 ms timer woke (exports `_bucket`, `_sum` and `_count`). |
+
+How to read them:
+
+- **Scheduler lag** is high when one task held the main thread for a long time, when many ready tasks ran first, or when the process did not get CPU: host load, a CPU limit that throttles the container, memory pressure or a paused container. A lag of up to about 2 ms is timer granularity.
+- **A busy share near 1 with a low lag** means the main thread is full but still runs its work on time. It has no room left.
+- **Busy time is wall time, not CPU time.** When a CPU limit throttles the container in the middle of the thread's work, that time counts as busy.
+- **Busy time arrives in steps.** The thread reports its busy time when it goes idle, or after 61 rounds of work. So the busy share over a short window can read more than 1. Use a window of 1 minute or more.
+
+```txt
+# Share of time the main thread was busy (1 = always busy)
+rate(infinidysk_runtime_worker_busy_seconds_total[1m])
+
+# 99th percentile of the scheduler lag
+histogram_quantile(0.99, sum by (le) (rate(infinidysk_runtime_scheduler_lag_seconds_bucket[5m])))
+```
+
+When the lag reaches 1 second while a file is being read, infinidysk also logs one warning, at most once every 15 minutes. A [support pack](/v2/operate/logs-traces/#support-pack) holds these numbers for the last 10 minutes in `status/runtime.json`.
