@@ -46,11 +46,13 @@ An alert shows **Unnamed NZB** when infinidysk cannot verify the original name. 
 
 infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed NZB**. The alert still includes the other available details.
 
-File alerts show the file name without its folder path. Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
+File alerts show the file name without its folder path. If a file appears to have taken its name from the NZB, the alert shows **Unnamed file** unless infinidysk verified that name during import. It remembers up to 4,096 such files until restart.
+
+Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
 
 Anyone who can read the destination can see the names in its alerts. This also applies to existing destinations after an upgrade. Clear the events you want to keep private before sending alerts to a shared destination.
 
-infinidysk groups completed and failed imports separately for 30 seconds. Consecutive file alerts or file recoveries of the same kind already in the queue can arrive as one message. A chat or push message lists up to three names and says how many more are in the group.
+infinidysk groups completed and failed imports separately for up to 30 seconds. Consecutive file alerts or file recoveries of the same kind already in the queue can arrive as one message. A chat or push message lists up to three names and says how many more are in the group.
 
 | Event | Selected by default | When it fires |
 | --- | --- | --- |
