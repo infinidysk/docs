@@ -40,9 +40,11 @@ If the list is read-only, check the [environment settings](/v2/reference/environ
 
 ## Choose events
 
-Import alerts show the name from History, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error.
+Import alerts show the submitted NZB name without its password, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error.
 
-An alert shows **Unnamed NZB** if the name might contain part of an archive password. This can also happen after a restart if a queued repair has replaced the original NZB and infinidysk can no longer verify the name.
+An alert shows **Unnamed NZB** when infinidysk cannot verify the original name. This includes names that might contain part of an archive password, jobs restored after a restart and jobs retried from History.
+
+infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed NZB**. The alert still includes the other available details.
 
 File alerts show the file name without its folder path. Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
 
