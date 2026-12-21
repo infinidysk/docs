@@ -40,7 +40,7 @@ If the list is read-only, check the [environment settings](/v2/reference/environ
 
 ## Choose events
 
-Import alerts include the name from History, the category and the size when available. Completed imports show the number of files imported. Failed imports include a short reason when available. Open History for the full error.
+Import alerts show the name from History, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error. If a name might contain part of an archive password, the alert uses **Unnamed NZB**.
 
 File alerts show the file name without its folder path. Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
 
@@ -89,7 +89,7 @@ A webhook receives a POST with `Content-Type: application/json`. Use **Send test
 
 Check `version` and ignore unknown fields and events. The event names for subscriptions are listed in [Notification destinations](/v2/reference/environment/#notification-destinations). Only a test uses `notification.test`. Severity is `info`, `success`, `warning` or `error`. The count is 1 for a single event and up to 256 for a group.
 
-For `queue.import.completed` and `queue.import.failed`, `data.imports` lists every import in the group, even when the message shows only three. Each entry has a `name`, a `total_bytes` value (zero if unknown) and a `category` when available. Completed entries include the number of imported files in `files`. Failed entries include a short `reason`.
+For `queue.import.completed` and `queue.import.failed`, `data.imports` lists every import in the group, even when the message shows only three. Each entry has a `name`, a `total_bytes` value (zero if unknown) and a `category` when available. Completed entries include the number of imported files in `files`. Failed entries include a short `reason`. If the cause is unknown, the message directs you to History.
 
 For `health.action_needed` and `health.recovered`, `data.files` lists every file name in the group. For `provider.unavailable` and `provider.recovered`, `data.provider` is the provider display name. Treat names and categories as user input when displaying them.
 
