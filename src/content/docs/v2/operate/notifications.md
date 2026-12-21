@@ -46,7 +46,9 @@ An alert shows **Unnamed NZB** when infinidysk cannot verify the original name. 
 
 infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed NZB**. The alert still includes the other available details.
 
-File alerts show the file name without its folder path. If a file appears to have taken its name from the NZB, the alert shows **Unnamed file** unless infinidysk verified that name during import. It remembers up to 4,096 such files until restart.
+File alerts show the file name without its folder path. A video or subtitle can inherit its name from an NZB. When the file name matches the job folder, the alert shows **Unnamed file** unless infinidysk verified the name during import. This can hide ordinary matching names in older or migrated libraries, even if the NZB had no password.
+
+infinidysk remembers up to 4,096 verified file IDs in memory. After a restart, files that match their job folder show **Unnamed file** again. Files with unrelated names still show their names.
 
 Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
 
