@@ -40,18 +40,22 @@ If the list is read-only, check the [environment settings](/v2/reference/environ
 
 ## Choose events
 
-Messages omit media names, paths and raw errors. Open History, Health or Providers in infinidysk to see what happened.
+Import alerts include the name from History, the category and the size when available. Completed imports show the number of files imported. Failed imports include a short reason when available. Open History for the full error.
+
+Anyone who can read the destination can see the import names. This also applies to existing destinations after an upgrade. Clear **Import completed** and **Import failed** for any destination where you want to keep names private.
+
+infinidysk groups completed and failed imports separately for 30 seconds. A chat or push message shows up to three imports and the number of additional imports in the group.
 
 | Event | Selected by default | When it fires |
 | --- | --- | --- |
-| Import failed | Yes | An NZB is refused or an import fails. Failures are grouped for 30 seconds. |
+| Import failed | Yes | An NZB is refused or an import fails. |
 | Import completed | No | An import finishes successfully. This can generate many messages. |
 | File needs action | Yes | A file enters **Needs action**. Repeated checks in that state stay quiet. |
 | File recovered | No | A scheduled check moves a file directly from **Needs action** to healthy or degraded. Starting a manual recheck or repair takes it out of that state, so a later success does not send this event. |
 | Provider unavailable | Yes | A provider stays unavailable for five minutes. A saved error on an idle backup alone cannot trigger an alert. |
 | Provider recovered | Yes | After an outage, the provider has a live connection and its circuit breaker has closed. |
 
-An empty selection sends no events. Consecutive file alerts, file recoveries or completed imports of the same kind already in the queue can arrive as one message.
+An empty selection sends no events. Consecutive file alerts or file recoveries of the same kind already in the queue can arrive as one message.
 
 ## Check delivery
 
@@ -82,6 +86,8 @@ A webhook receives a POST with `Content-Type: application/json`. Use **Send test
 ```
 
 Check `version` and ignore unknown fields and events. The event names for subscriptions are listed in [Notification destinations](/v2/reference/environment/#notification-destinations). Only a test uses `notification.test`. Severity is `info`, `success`, `warning` or `error`. The count is 1 for a single event and up to 256 for a group.
+
+For `queue.import.completed` and `queue.import.failed`, `data.imports` lists every import in the group, even when the message shows only three. Each entry has a `name`, a `total_bytes` value (zero if unknown) and a `category` when available. Completed entries include the number of imported files in `files`. Failed entries include a short `reason`. Treat names and categories as user input when displaying them.
 
 The `X-Notification-Id` and `X-Notification-Timestamp` headers match the body's UUIDv7 and timestamp. The timestamp is set when the message is built. It uses RFC 3339 UTC with a trailing `Z` and up to nine fractional digits.
 
