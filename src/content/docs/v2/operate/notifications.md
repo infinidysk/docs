@@ -40,18 +40,32 @@ If the list is read-only, check the [environment settings](/v2/reference/environ
 
 ## Choose events
 
-Messages omit media names, paths and raw errors. Open History, Health or Providers in infinidysk to see what happened.
+Import alerts show the submitted NZB name without its password, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error.
+
+An alert shows **Unnamed NZB** when infinidysk cannot verify the original name. This includes names that might contain part of an archive password, jobs restored after a restart and jobs retried from History.
+
+infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed NZB**. The alert still includes the other available details.
+
+File alerts show the file name without its folder path. A video or subtitle can inherit its name from an NZB. When the file name matches the job folder, the alert shows **Unnamed file** unless infinidysk verified the name during import. This can hide ordinary matching names in older or migrated libraries, even if the NZB had no password.
+
+infinidysk remembers up to 4,096 verified file IDs in memory. After a restart, files that match their job folder show **Unnamed file** again. Files with unrelated names still show their names.
+
+Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
+
+Anyone who can read the destination can see the names in its alerts. This also applies to existing destinations after an upgrade. Clear the events you want to keep private before sending alerts to a shared destination.
+
+infinidysk groups completed and failed imports separately for up to 30 seconds. Consecutive file alerts or file recoveries of the same kind already in the queue can arrive as one message. A chat or push message lists up to three names and says how many more are in the group.
 
 | Event | Selected by default | When it fires |
 | --- | --- | --- |
-| Import failed | Yes | An NZB is refused or an import fails. Failures are grouped for 30 seconds. |
+| Import failed | Yes | An NZB is refused or an import fails. |
 | Import completed | No | An import finishes successfully. This can generate many messages. |
 | File needs action | Yes | A file enters **Needs action**. Repeated checks in that state stay quiet. |
 | File recovered | No | A scheduled check moves a file directly from **Needs action** to healthy or degraded. Starting a manual recheck or repair takes it out of that state, so a later success does not send this event. |
 | Provider unavailable | Yes | A provider stays unavailable for five minutes. A saved error on an idle backup alone cannot trigger an alert. |
 | Provider recovered | Yes | After an outage, the provider has a live connection and its circuit breaker has closed. |
 
-An empty selection sends no events. Consecutive file alerts, file recoveries or completed imports of the same kind already in the queue can arrive as one message.
+An empty selection sends no events.
 
 ## Check delivery
 
@@ -82,6 +96,10 @@ A webhook receives a POST with `Content-Type: application/json`. Use **Send test
 ```
 
 Check `version` and ignore unknown fields and events. The event names for subscriptions are listed in [Notification destinations](/v2/reference/environment/#notification-destinations). Only a test uses `notification.test`. Severity is `info`, `success`, `warning` or `error`. The count is 1 for a single event and up to 256 for a group.
+
+For `queue.import.completed` and `queue.import.failed`, `data.imports` lists every import in the group, even when the message shows only three. Each entry has a `name`, a `total_bytes` value (zero if unknown) and a `category` when available. Completed entries include the number of imported files in `files`. Failed entries include a short `reason`. If the cause is unknown, the message directs you to History.
+
+For `health.action_needed` and `health.recovered`, `data.files` lists every file name in the group. For `provider.unavailable` and `provider.recovered`, `data.provider` is the provider display name. Treat names and categories as user input when displaying them.
 
 The `X-Notification-Id` and `X-Notification-Timestamp` headers match the body's UUIDv7 and timestamp. The timestamp is set when the message is built. It uses RFC 3339 UTC with a trailing `Z` and up to nine fractional digits.
 
