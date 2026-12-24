@@ -44,7 +44,7 @@ Every successful upload needs a full read back. Your storage service may bill fo
 
 When changing keys, provide both values if the access key ID changes. Test again and save. If you change credentials, region or addressing through environment variables, a restart can restore reads while uploads wait for a new successful test and save.
 
-To keep indexes and recovery packets as well, enable the PAR2 repair experiment and **Save recovery data**. This saves data that repair already read. To download extra recovery packets, see [Fetch recovery data](/v2/operate/maintenance/#fetch-recovery-data).
+To keep indexes and recovery packets as well, turn on [PAR2 repair](/v2/how-it-works/health/#par2-repair) and **Save recovery data**. This saves data that repair already read. To download extra recovery packets, see [Fetch recovery data](/v2/operate/maintenance/#fetch-recovery-data).
 
 ## Check a file
 

@@ -319,6 +319,7 @@ See [Health checks and repair](/v2/how-it-works/health/#settings) for what each 
 | `health.degraded_tolerance` | `true` | `true` or `false`. |
 | `health.unowned_action` | `delete` | `delete` or `action_needed`. |
 | `health.media_probe` | `true` | `true` or `false`. |
+| `health.par2_repair` | `false` | `true` or `false`. Applies after a restart. See [PAR2 repair](/v2/how-it-works/health/#par2-repair). |
 
 ### Maintenance (`maintenance`)
 
@@ -358,8 +359,9 @@ Current experiments, which may be removed or become defaults in any release:
 |------|--------------|
 | `win-floor` | Files posted in articles of 2.1 MB or more may keep two articles per connection in flight. |
 | `weight-large` | Articles of 2.1 MB or more count as a full connection's pipeline. |
-| `par2-repair` | Repairs damaged files with their PAR2 recovery data when Arr replacement cannot, and checks degraded files before they fail. See [PAR2 repair](/v2/how-it-works/health/#par2-repair). Back up `/config` first. |
 | `idle-memory-trim` | Linux only. Returns unused memory to the OS after two minutes without playback or other work. Keeps the segment cache; the next playback may start slightly slower. |
+
+PAR2 repair was the experiment `par2-repair` and is now the setting `health.par2_repair`. The old name in `INFINIDYSK_EXPERIMENTS` or `INFINIDYSK__EXPERIMENTS` still turns it on and locks the setting. Use `INFINIDYSK__HEALTH__PAR2_REPAIR=true` instead.
 
 ## Compose example
 
