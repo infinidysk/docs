@@ -105,7 +105,7 @@ What to expect:
 - **Turning off automatic replacement** does not cancel repairs that are already queued. Cancel them on the Health page.
 - **Turning PAR2 repair off** keeps the saved repairs, and playback still uses them. Their cleanup stops, so up to 4 GB stays on disk. An import that waits for a repair fails within about 15 minutes.
 
-infinidysk must be able to write to `/config/repairs`, and other users must not. If the group or others can write to it, repairs stop until you fix the permissions.
+infinidysk must be able to write to `/config/repairs`, and other users must not. If the group or others can write to it, repairs fail. After you fix the permissions, start a failed repair again by hand.
 
 Scheduled health checks find the files to repair. The optional [recovery data job](/v2/operate/maintenance/#fetch-recovery-data) saves parity for later use without starting a repair.
 
