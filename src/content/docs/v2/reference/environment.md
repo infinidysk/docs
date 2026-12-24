@@ -361,7 +361,7 @@ Current experiments, which may be removed or become defaults in any release:
 | `weight-large` | Articles of 2.1 MB or more count as a full connection's pipeline. |
 | `idle-memory-trim` | Linux only. Returns unused memory to the OS after two minutes without playback or other work. Keeps the segment cache; the next playback may start slightly slower. |
 
-PAR2 repair was the experiment `par2-repair` and is now the setting `health.par2_repair`. The old name in `INFINIDYSK_EXPERIMENTS` or `INFINIDYSK__EXPERIMENTS` still turns it on and locks the setting. Use `INFINIDYSK__HEALTH__PAR2_REPAIR=true` instead.
+PAR2 repair was the experiment `par2-repair` and is now the setting `health.par2_repair`. The old name in `INFINIDYSK_EXPERIMENTS` or `INFINIDYSK__EXPERIMENTS` still turns it on and locks the setting. Use `INFINIDYSK__HEALTH__PAR2_REPAIR=true` instead. If you set the whole section with `INFINIDYSK__HEALTH`, add `"par2_repair": true` to it: a saved opt-in does not apply while that variable is set.
 
 ## Compose example
 
