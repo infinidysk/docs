@@ -319,7 +319,7 @@ See [Health checks and repair](/v2/how-it-works/health/#settings) for what each 
 | `health.degraded_tolerance` | `true` | `true` or `false`. |
 | `health.unowned_action` | `delete` | `delete` or `action_needed`. |
 | `health.media_probe` | `true` | `true` or `false`. |
-| `health.par2_repair` | `false` | `true` or `false`. Applies after a restart. See [PAR2 repair](/v2/how-it-works/health/#par2-repair). |
+| `health.par2_repair` | `false` | `true` or `false`. Applies after a restart. See [PAR2 repair](/v2/how-it-works/health/#par2-repair). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
 
 ### Maintenance (`maintenance`)
 

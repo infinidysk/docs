@@ -68,6 +68,8 @@ Health work runs in this order: playback rechecks, due repairs, due confirming c
 
 ## PAR2 repair
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
+
 PAR2 repair is off by default. Turn on **PAR2 repair** under Settings > Automation > Health monitoring (`health.par2_repair`), save and restart. If you used the earlier `par2-repair` experiment, it stays on after the update.
 
 PAR2 repair rebuilds missing articles from the release's PAR2 recovery data:
