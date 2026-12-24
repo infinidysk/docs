@@ -68,12 +68,15 @@ Health work runs in this order: playback rechecks, due repairs, due confirming c
 
 ## PAR2 repair
 
-This is an experiment and is off by default. Turn on **Repair original articles with PAR2** under Settings > System > Experiments (`par2-repair`), save and restart. Back up `/config` first.
+PAR2 repair is off by default. Turn on **PAR2 repair** under Settings > Automation > Health monitoring (`health.par2_repair`), save and restart. If you used the earlier `par2-repair` experiment, it stays on after the update.
 
-Arr replacement comes first. PAR2 repair rebuilds missing articles from the release's PAR2 recovery data:
+PAR2 repair rebuilds missing articles from the release's PAR2 recovery data:
 
+- when an import fails because articles are missing;
 - when a broken file has no Arr, or its Arr has used up its replacement attempts;
-- for a file a health check finds degraded, before it fails, when **Replace broken files automatically** is on.
+- for a file a health check finds degraded, before it fails.
+
+The last two need **Replace broken files automatically**. Imports and repairs you start yourself work without it. For a broken file that an Arr can replace, the Arr comes first.
 
 In the Explorer, file details offer **Check availability** and **Repair with PAR2**. A check sends small availability requests for every article and spot-checks a few bodies; it does not download the file or verify every byte. A repair needs the original NZB. The Health page lists pending work and the latest 20 results, and can cancel a job.
 
@@ -83,13 +86,26 @@ The limits are fixed:
 
 | Limit | Value |
 |-------|-------|
-| Attempts per file | 3, six hours apart |
+| Attempts per repair | 3, six hours apart |
+| Missing slices | 8 per PAR2 set |
 | Time per attempt | 1 hour |
 | Source data read per attempt | 100 GB |
 | Release set size | 16 GB |
 | Working memory | 256 MB |
 | Availability requests while idle | 64 at a time |
 | Saved repairs | 4 GB locally. With a bucket, live articles can leave disk only after the remote bytes are verified again |
+
+What to expect:
+
+- **One repair covers the whole release** and reads it about three times. This counts toward your provider quota.
+- **An import can wait hours for its repair.** If the saved repair is lost before the import finishes, the import fails and the Arr can look for another release.
+- **Every file in the release needs PAR2 data,** subtitles and other small files too.
+- **New damage within six hours of a repair waits.** You can start a repair by hand in the file details.
+- **A broken file that no Arr imported stays in Needs action** once its release had a repair, also when such files are set to be deleted.
+- **Turning off automatic replacement** does not cancel repairs that are already queued. Cancel them on the Health page.
+- **Turning PAR2 repair off** keeps the saved repairs, and playback still uses them. Their cleanup stops, so up to 4 GB stays on disk. An import that waits for a repair fails within about 15 minutes.
+
+infinidysk must be able to write to `/config/repairs`, and other users must not. If the group or others can write to it, repairs fail. After you fix the permissions, start a failed repair again by hand.
 
 Scheduled health checks find the files to repair. The optional [recovery data job](/v2/operate/maintenance/#fetch-recovery-data) saves parity for later use without starting a repair.
 
@@ -103,8 +119,9 @@ Under Settings > Automation > Health monitoring:
 | **Health sample size** | `health.check_percent`: articles checked by scheduled checks, re-checks and playback reports, 5–100%. 5% by default. |
 | **Analyze media automatically** | Read each good media file once with ffprobe and show its codecs in the Explorer. Never changes health. On by default. |
 | **Replace broken files automatically** | Ask the Arr for a replacement. Off keeps broken files in **Needs action** instead. On by default. |
-| **Broken files not imported by an Arr** | Delete them (the default), or keep them in **Needs action**. |
+| **Broken files not imported by an Arr** | Delete them (the default), or keep them in **Needs action**. A file whose release had a PAR2 repair is always kept. |
 | **Keep files with small gaps** | Allow playback over small gaps. Off treats any confirmed miss as missing. On by default. |
+| **PAR2 repair** | Rebuild missing articles from the release's PAR2 data. See [PAR2 repair](#par2-repair). Applies after a restart. Off by default. |
 
 The separate **Import sample size** control is under Settings > Automation > Imports; see [Settings](/v2/reference/settings/).
 
