@@ -11,7 +11,7 @@ Pick a preset first, then override individual controls only if you need to. Ever
 
 | Preset | Read-ahead per file | Read-ahead memory (all files) | Memory cache | FUSE readahead | FUSE background | Best for |
 |--------|---------------------|-------------------------------|--------------|----------------|-----------------|----------|
-| **Balanced** (default) | 60 MB | 600 MB | 600 MB | 5,000 KB | 64 | Most Docker and Linux hosts with 2 GB+ free RAM. |
+| **Balanced** (default) | 60 MB | 600 MB | 600 MB | 5,000 KB | 256 (64 before 2.4.0) | Most Docker and Linux hosts with 2 GB+ free RAM. |
 | **Max playback** | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. |
 | **Low resources** | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 | Memory-constrained containers, small VPSes or single-stream setups. |
 
