@@ -186,7 +186,7 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 
 | Preset | Read-ahead MB | Read-ahead memory MB | Memory cache MB | FUSE readahead KB | FUSE background |
 |--------|---------------|----------------------|-----------------|-------------------|-----------------|
-| `balanced` | 60 | 600 | 600 | 5000 | 64 |
+| `balanced` | 60 | 600 | 600 | 5000 | 256 (64 before 2.4.0) |
 | `max_playback` | 150 | 2000 | 1250 | 10000 | 128 |
 | `low_resources` | 20 | 100 | 150 | 1250 | 32 |
 
