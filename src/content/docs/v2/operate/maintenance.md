@@ -92,7 +92,7 @@ The job leaves alone every download in a category folder that an enabled Arr dow
 
 Use this when a streaming client and your Arrs share categories, such as `movies` and `tv`:
 
-1. Under Settings > Automation > Download client > Connection, generate an **Unread cleanup key**. It must differ from the API key. To set it with a variable, use `INFINIDYSK__SAB__UNREAD_API_KEY`.
+1. Under Settings > Automation > Download client, generate an **Unread cleanup key**. It must differ from the API key. To set it with a variable, use `INFINIDYSK__SAB__UNREAD_API_KEY`.
 2. Enter it as the streaming client's SABnzbd API key. Keep your Arrs on the regular API key.
 
 The unread cleanup key can add NZBs by URL and read the queue and history, nothing else. The cleanup applies to downloads added with it after you set it. If the same NZB is also sent with the regular API key while it is queued, the download stays protected.
