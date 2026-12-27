@@ -43,6 +43,7 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 |--------|------|--------|-------------|
 | `infinidysk_served_bytes_total` | counter | `delivery` (`fuse`, `webdav`) | Bytes returned to readers. |
 | `infinidysk_open_reads` | gauge | — | Files being read right now. |
+| `infinidysk_waiting_reads` | gauge | — | Open reads that wait for bytes at the time of the scrape. Short waits are normal. The value does not show the cause, or that playback is buffering. Waits before the stream read starts are not counted. |
 
 ### Providers and failover
 
