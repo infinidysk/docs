@@ -61,7 +61,11 @@ kubectl --namespace infinidysk create secret generic infinidysk-env \
   --from-file=INFINIDYSK_ADMIN_PASSWORD=./admin-password
 ```
 
-The files must not end with a newline, because the newline becomes part of the value. Write them with `printf '%s' '<value>'` or an editor that adds none.
+The files must not end with a newline, because the newline becomes part of the value. Use an editor that adds none. In Bash or Zsh you can also type the value without showing it or saving it in the history. Run this, type the password and press Enter:
+
+```sh
+read -rs value && printf '%s' "$value" > admin-password && unset value
+```
 
 Then name the Secret in `values.yaml`. Without this line the chart does not use it:
 

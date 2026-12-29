@@ -18,14 +18,19 @@ infinidysk looks for a new release once an hour. When one is out, the System pag
 
 A container image never updates itself. The notice on the System page shows the reason and a link to the release.
 
-When the `image:` line of your Compose file names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` there is nothing to change. Make a [backup](/v2/operate/backups/#before-an-update), then pull the new image and recreate the container:
+When the `image:` line of your Compose file names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` there is nothing to change. Make a backup of [SQLite](/v2/operate/backups/#before-an-update) or [PostgreSQL](/v2/operate/postgresql/#backups-on-postgresql), then pull the new image and recreate the container:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-To go back, set the `image:` line to the old release tag. When the new version changed the database, the old one also needs [the backup](#put-back-a-library-backup).
+To go back:
+
+1. Stop the container with `docker compose stop`.
+2. Set the `image:` line to the old release tag.
+3. When the new version changed the database, [put back the backup](#put-back-a-library-backup).
+4. Run `docker compose up -d`.
 
 ## The Update button
 
@@ -66,6 +71,8 @@ The dialog tells you before the restart: **&lt;version&gt; changes the database*
 
 The same message appears when only the metrics store changes. That is the separate file `metrics.sqlite` in the config folder, and a database backup does not hold it. To keep the metrics history when you go back, stop infinidysk and copy that file too.
 
+If you stopped infinidysk for a copy, start it again and press **Update** again.
+
 You can install without a backup. If the library database changes and the new version does not start, there is then no way back.
 
 Such an update can take minutes on a large database. infinidysk does not answer until the change is done, and it sets no time limit for it. The page shows **Waiting for infinidysk to restart** for 15 minutes, then it says that infinidysk has not come back. When the [log](/v2/operate/logs-traces/) shows no error, let infinidysk finish and reload the page later.
@@ -97,7 +104,7 @@ The System page then shows **&lt;version&gt; was not installed** and says that t
 
 ### Put back a library backup
 
-Changes made after the backup are lost.
+Stop infinidysk first. Replacing a database that is in use can damage it. Changes made after the backup are lost.
 
 - **SQLite:** copy the backup file (`infinidysk-<time>-<kind>.sqlite` in the backup folder) over `infinidysk.sqlite` in the config folder. Delete `infinidysk.sqlite-wal` and `infinidysk.sqlite-shm` when they exist.
 - **PostgreSQL:** load the dump into a new, empty database and check that it ended without an error. Put that database and the repair folder you copied with it in place. With a [repair bucket](/v2/operate/repair-bucket/), its objects from that time must still be there.

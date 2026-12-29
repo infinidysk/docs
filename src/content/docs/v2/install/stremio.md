@@ -16,7 +16,7 @@ The Search Profile and its manifest URL are a [1.x feature](/v1/guides/stremio/)
 
 You need [Usenet providers](/v2/install/providers/) in infinidysk first. Then copy:
 
-- the **API key** under Settings > Automation > Download client;
+- the **API key** under Settings > Automation > Download client. If your Arrs use the same categories and infinidysk should clean up what you watched, copy the [**Unread cleanup key**](/v2/operate/maintenance/#category-folders-an-arr-uses) instead;
 - the **Username** and **Password** under Settings > Platform > WebDAV > Connection.
 
 ## 2. Add the service in AIOStreams
@@ -27,13 +27,13 @@ In AIOStreams, open **Services** and add **NzbDAV**. infinidysk was called NzbDA
 |-------|---------------|
 | URL | The address of infinidysk that AIOStreams can reach, without `/api`. AIOStreams uses it for the API and for WebDAV, also when you set a Public URL. In the same Docker network: `http://infinidysk:3000`. |
 | Public URL | The address your player can reach, such as `https://infinidysk.example.com`. Needed only when the player cannot reach the first address and AIOStreams does not proxy the streams. |
-| API key | The API key from step 1. |
+| API key | The key from step 1. |
 | WebDAV username and password | From step 1. |
 | AIOStreams Auth Token | Optional. A `username:password` pair from `AIOSTREAMS_AUTH`. AIOStreams then proxies the streams, so players do not need to reach infinidysk. It also helps with players that refuse stream addresses that contain a login. When its proxy fails, AIOStreams gives the player the direct address, which contains your WebDAV login. |
 
 The names can differ a little between AIOStreams versions. The [AIOStreams Usenet guide](https://aiostreams.org/guides/usenet/) has the current ones.
 
-If players reach infinidysk from outside your network, put it behind a [reverse proxy](/v2/operate/reverse-proxy/) with HTTPS.
+If players or AIOStreams reach infinidysk from outside your network, put it behind a [reverse proxy](/v2/operate/reverse-proxy/) with HTTPS. Without HTTPS, the API key and the WebDAV login can be read on the way.
 
 ## 3. Add your indexers
 
@@ -45,7 +45,7 @@ Then save, install the addon in Stremio and play a Usenet result.
 
 No Arr manages these downloads, so they stay in infinidysk until something removes them. [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads) deletes downloads nobody played for a number of days. It is off by default.
 
-If your Arrs use the same categories, follow [Category folders an Arr uses](/v2/operate/maintenance/#category-folders-an-arr-uses).
+If your Arrs use the same categories, it removes only downloads added with the [Unread cleanup key](/v2/operate/maintenance/#category-folders-an-arr-uses). Remove downloads you added with the regular API key yourself in Explorer.
 
 ## If it does not play
 

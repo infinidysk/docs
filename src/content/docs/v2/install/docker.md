@@ -51,7 +51,7 @@ Create the admin account before you expose port 3000 to an untrusted network. Un
 
 When the `image:` line names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` or `edge` there is nothing to change.
 
-Make a [backup](/v2/operate/backups/#before-an-update) first. Some releases change the database, and an older version cannot open it afterwards. To go back, you then need the backup as well as the old tag.
+Make a backup first, of [SQLite](/v2/operate/backups/#before-an-update) or [PostgreSQL](/v2/operate/postgresql/#backups-on-postgresql). Some releases change the database, and an older version cannot open it afterwards. To go back, you then need the backup as well as the old tag.
 
 Then pull the new image and recreate the container:
 

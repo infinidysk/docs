@@ -317,7 +317,7 @@ See [Health checks and repair](/v2/how-it-works/health/#settings) for what each 
 |---------|---------|--------|
 | `health.enabled` | `true` | `true` or `false`. |
 | `health.check_percent` | `5` | 5–100. Share of segments each health check probes. |
-| `health.import_check_percent` | `5` | 5–100. Share of segments an import probes, [with a maximum](/v2/how-it-works/import-pipeline/#how-much-an-import-checks) below 100. |
+| `health.import_check_percent` | `5` | 5–100. Share of segments an import probes. Below 100, the [number of articles is also limited](/v2/how-it-works/import-pipeline/#how-much-an-import-checks). |
 | `health.auto_repair` | `true` | `true` or `false`. |
 | `health.degraded_tolerance` | `true` | `true` or `false`. |
 | `health.unowned_action` | `delete` | `delete` or `action_needed`. |
