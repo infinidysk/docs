@@ -9,11 +9,38 @@ WebDAV serves the same tree as the mount, at the root of port 3000: `http://infi
 
 WebDAV uses basic authentication with the **Username** and **Password** under Settings > Platform > WebDAV > Connection. The username is `admin` by default, and infinidysk generates a random password on first start. Copy or change it there, or set `INFINIDYSK__WEBDAV__PASSWORD` (or `_FILE`) in your environment.
 
-Media is read-only. You can add an NZB to the queue by uploading it to `/nzbs/<category>/`, and remove a queued NZB by deleting it there. Completed downloads show as `.rclonelink` files, so rclone can present them as symlinks.
+Media is read-only, unless you let clients [delete downloads](#delete-downloads-from-a-file-manager). You can add an NZB to the queue by uploading it to `/nzbs/<category>/`, and remove a queued NZB by deleting it there. Completed downloads show as `.rclonelink` files, so rclone can present them as symlinks.
 
 ## Playback links
 
-Playback links in `.strm` files use `/view/…` with a signed token or the **Download key** under Settings > Platform > WebDAV > Download links, so players do not need the WebDAV login.
+Links under `/view/…` carry their own key, so players do not need the WebDAV login. There are three kinds:
+
+| Link | What it carries | How to revoke it |
+|------|-----------------|------------------|
+| `.strm` files | A signature for one file, made with the **STRM key** | [Rotate the STRM key](/v2/install/import-strategy/#rotating-the-strm-key) under Settings > Automation > Library, then press **Revoke now**. Otherwise the old key works until all files are rewritten and nothing used it for 7 days. |
+| **Copy stream link** in Explorer | A signature for one file, valid for 6 hours | It expires. To revoke it earlier, change [`auth.session_key`](/v2/reference/environment/); this also signs everyone out. |
+| Links you build yourself | The **Download key** under Settings > Platform > WebDAV > Download links. It opens every file. | Change the Download key |
+
+Changing the Download key does not revoke `.strm` files.
+
+## Delete downloads from a file manager
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
+
+By default no client can delete media. The experiment **Delete downloads from file managers** (`client-delete`) lets WebDAV and mount clients delete downloads under `/content`. Turn it on under Settings > System > Experiments, then restart.
+
+:::caution
+A delete is permanent and there is no confirmation. Anyone who can write to the mount or knows the WebDAV login can delete these downloads.
+:::
+
+It works only for downloads in categories no Arr uses. When an Arr's download client has no category or uses the default one, infinidysk refuses every delete. It also refuses to delete:
+
+- a category folder;
+- anything in a category an Arr uses;
+- a download an Arr imported;
+- a file that is open in a player.
+
+Deleting a whole download folder also removes its entry from the download history.
 
 ## Without FUSE
 

@@ -3,6 +3,8 @@ title: PAR2 repair bucket
 description: Keep verified repairs in private S3-compatible storage, check which files depend on the bucket and plan for a restore.
 ---
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
+
 A repair bucket lets you keep more [PAR2 repairs](/v2/how-it-works/health/#par2-repair) than fit in the 4 GB local store. If a player needs an article that is only in the bucket, infinidysk downloads that article and checks its bytes before serving it. Other parts of the file can still play from disk or Usenet.
 
 The repair bucket is an experiment and is off by default. PAR2 repair is a normal setting, and turning it on alone leaves the bucket off.

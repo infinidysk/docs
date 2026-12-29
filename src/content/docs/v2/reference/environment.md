@@ -124,7 +124,7 @@ Each table lists the setting path, its default and what it takes.
 |---------|---------|--------|
 | `auth.mode` | `required` | `required`, `local` (clients on private addresses skip sign-in) or `disabled`. |
 | `auth.api_key` | generated | Text. `X-Api-Key` for scripts calling the admin API. Separate from the SAB key. |
-| `auth.session_key` | generated | Text. Signs UI session cookies. Changing it signs everyone out. |
+| `auth.session_key` | generated | Text. Signs UI session cookies and the stream links you copy in Explorer. Changing it signs everyone out and ends those links. |
 | `auth.local_login` | `true` | `true` or `false`. `false` allows only SSO; it can be turned off in the UI only after an SSO sign-in has worked. Set `true` to get back in when the identity provider is down. |
 | `auth.oidc.issuer` | empty | Text. Issuer URL exactly as the provider publishes it. Empty turns SSO off. |
 | `auth.oidc.client_id` | empty | Text. |
@@ -162,9 +162,9 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 
 | Setting | Default | Values |
 |---------|---------|--------|
-| `mount.dir` | `/mnt/infinidysk` | Absolute path. Where the library is mounted, as the Arrs see it. |
+| `mount.dir` | `/mnt/infinidysk` | Absolute path. Where the library is mounted, as the Arrs see it. Read at startup. |
 | `mount.fuse` | `true` | `false` turns off the built-in FUSE mount, for WebDAV-only setups. Read at startup. See [WebDAV](/v2/operate/webdav/#without-fuse). |
-| `mount.epoch_times` | `false` | `true` shows 1970 dates on media files, like an rclone mount with `--no-modtime`. See [Move off rclone](/v2/upgrade/rclone/). |
+| `mount.epoch_times` | `false` | `true` shows 1970 dates on media files, like an rclone mount with `--no-modtime`. Read at startup. See [Move off rclone](/v2/upgrade/rclone/). |
 
 ### Performance (`performance`)
 
@@ -182,7 +182,7 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `performance.disk_cache_gb` | `25` | 1–100000. |
 | `performance.disk_cache_max_age_hours` | `168` | 1–8760. |
 | `performance.fuse_max_readahead_kb` | from preset | 128–65536. |
-| `performance.fuse_max_background` | from preset | 1–1024. Given to the kernel when the mount starts, with a congestion threshold of three quarters of it. See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-below-the-configured-ones). |
+| `performance.fuse_max_background` | from preset | 1–1024. Given to the kernel when the mount starts, with a congestion threshold of three quarters of it. See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-not-the-configured-ones). |
 
 | Preset | Read-ahead MB | Read-ahead memory MB | Memory cache MB | FUSE readahead KB | FUSE background |
 |--------|---------------|----------------------|-----------------|-------------------|-----------------|
@@ -242,6 +242,8 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `arr.queue_management` | `true` | Clears downloads whose import is stuck for a known reason from the Arr queues. |
 
 ### Notification destinations
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
 
 `INFINIDYSK__NOTIFICATION_DESTINATIONS` replaces the whole list of [notification destinations](/v2/operate/notifications/). The default is `[]`. For credentials, set `INFINIDYSK__NOTIFICATION_DESTINATIONS_FILE` to the path of a file containing the JSON list. While the override is active, the UI can test the configured destinations but cannot edit them.
 
@@ -305,6 +307,7 @@ Set `service.kind` and put the other fields inside `service`. Values are strings
 | `queue.concurrency` | `2` | 1–10. Imports at once. |
 | `queue.extra_blocklist` | `[]` | JSON list of file name globs (`*`, `?`) dropped from imports, on top of the built-in list. |
 | `queue.nzb_retention_days` | `30` | 0–3650. Days an unused NZB is kept. `0` deletes it at once. |
+| `queue.verify_article_offsets` | `false` | `true` reads whole files during import to find missing parts. Slow, and uses provider quota. See [Verify article offsets](/v2/how-it-works/import-pipeline/#verify-article-offsets). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
 
 ### Health (`health`)
 
@@ -314,7 +317,7 @@ See [Health checks and repair](/v2/how-it-works/health/#settings) for what each 
 |---------|---------|--------|
 | `health.enabled` | `true` | `true` or `false`. |
 | `health.check_percent` | `5` | 5–100. Share of segments each health check probes. |
-| `health.import_check_percent` | `5` | 5–100. Share of segments an import probes. |
+| `health.import_check_percent` | `5` | 5–100. Share of segments an import probes, [with a maximum](/v2/how-it-works/import-pipeline/#how-much-an-import-checks) below 100. |
 | `health.auto_repair` | `true` | `true` or `false`. |
 | `health.degraded_tolerance` | `true` | `true` or `false`. |
 | `health.unowned_action` | `delete` | `delete` or `action_needed`. |
@@ -329,11 +332,30 @@ See [Maintenance](/v2/operate/maintenance/).
 |---------|---------|--------|
 | `maintenance.window.start` | `03:00` | `HH:MM` in `TZ`. |
 | `maintenance.window.end` | `06:00` | `HH:MM` in `TZ`. An end before the start ends the next day. Start and end must differ. |
-| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `remove-unread-downloads` <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> and `backup-database`. Database compaction always runs. |
+| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `backup-database`, `remove-unread-downloads` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>) and `fetch-recovery-data` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>). Database compaction always runs. |
 | `maintenance.backup.dir` | `backups` beside the database (`/config/backups`) | Absolute path outside the mount. It must not be the database's own folder. See [Backups and restore](/v2/operate/backups/). |
 | `maintenance.backup.keep` | `3` | 1–100. Scheduled and manual backups kept; pinned, uploaded and added backups do not count. |
+| `maintenance.recovery_download_mb` | `0` | `0`, or 36 or more. Usenet budget in MB for one run of [Fetch recovery data](/v2/operate/maintenance/#fetch-recovery-data). `0` turns the job off. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
 | `maintenance.unread_days` | `30` | 7 or more. Days without a play before [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads) removes a download. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | `maintenance.unread_categories` | `[]` | JSON list of folder names under `/content`; case does not matter. Empty means every folder the job may use. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+
+### PAR2 repair bucket (`par2_bucket`)
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
+
+Needs the [experiment](#experiments) `par2-bucket`. See [PAR2 repair bucket](/v2/operate/repair-bucket/) for what each does.
+
+| Setting | Default | Values |
+|---------|---------|--------|
+| `par2_bucket.enabled` | `false` | `true` stores verified repairs in the bucket. |
+| `par2_bucket.save_recovery` | `false` | `true` also keeps PAR2 recovery data that a repair already read. Works only while the bucket is on. |
+| `par2_bucket.endpoint` | empty | `https://` address of the service, without the bucket or a path. |
+| `par2_bucket.bucket` | empty | Name of an existing private bucket. |
+| `par2_bucket.region` | `us-east-1` | The bucket's region. A service without regions accepts `us-east-1` or `auto`. |
+| `par2_bucket.prefix` | `infinidysk/` | Folder in the bucket for this installation, ending in `/`. Give each installation its own. |
+| `par2_bucket.path_style` | `true` | `true` puts the bucket in the path. `false` puts it in the host name. |
+| `par2_bucket.access_key_id` | empty | Text. |
+| `par2_bucket.secret_access_key` | empty | Text. |
 
 ### Metrics (`metrics`)
 
@@ -359,7 +381,10 @@ Current experiments, which may be removed or become defaults in any release:
 |------|--------------|
 | `win-floor` | Files posted in articles of 2.1 MB or more may keep two articles per connection in flight. |
 | `weight-large` | Articles of 2.1 MB or more count as a full connection's pipeline. |
-| `idle-memory-trim` | Linux only. Returns unused memory to the OS after two minutes without playback or other work. Keeps the segment cache; the next playback may start slightly slower. |
+| `par2-bucket` | Lets you keep PAR2 repairs in your own S3-compatible storage. See [PAR2 repair bucket](/v2/operate/repair-bucket/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
+| `client-delete` | Lets WebDAV and mount clients delete downloads in categories no Arr uses. See [Delete downloads from a file manager](/v2/operate/webdav/#delete-downloads-from-a-file-manager). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a> |
+
+The experiment `idle-memory-trim` is gone. Since 2.2.0, infinidysk always gives unused memory back on Linux.
 
 PAR2 repair was the experiment `par2-repair` and is now the setting `health.par2_repair`. The old name in `INFINIDYSK_EXPERIMENTS` or `INFINIDYSK__EXPERIMENTS` still turns it on and locks the setting. Use `INFINIDYSK__HEALTH__PAR2_REPAIR=true` instead. If you set the whole section with `INFINIDYSK__HEALTH`, add `"par2_repair": true` to it: a saved opt-in does not apply while that variable is set.
 
@@ -421,6 +446,8 @@ Run the `infinidysk` binary without arguments to start the server. These subcomm
 | `infinidysk healthcheck` | Probes `GET /healthz` on `INFINIDYSK_LISTEN`. Prints the JSON response and exits `0` when healthy, `1` otherwise. |
 | `infinidysk import-report [config_dir]` | Runs a read-only dry run against a 1.x SQLite config folder (defaults to `INFINIDYSK_CONFIG_DIR` or `/config`). |
 | `infinidysk import-report --from decypharr <dir> [--library-dir <folder>]` | Check a [Decypharr snapshot](/v2/upgrade/decypharr/) offline. Repeat `--library-dir` to check symlinks in more folders. |
+| `infinidysk import-report --from altmount <dir> [--seen-as <path>]` | Check an [altmount install](/v2/upgrade/altmount/) offline. `--seen-as` is the config folder as altmount called it, `/config` by default. |
+| `infinidysk import-rollback --to altmount --dry-run` | Preview the [rollback to altmount](/v2/upgrade/altmount/#roll-back-to-altmount) while compatibility is active. Omit `--dry-run` to apply. |
 | `infinidysk import-rollback --to decypharr --dry-run` | Preview [symlink rollback](/v2/upgrade/decypharr/#roll-back-to-decypharr) while compatibility is active. Omit `--dry-run` to apply. |
 | `infinidysk openapi` | Prints the admin API's OpenAPI 3.1 JSON spec to stdout without starting the server. |
 | `infinidysk version` | Prints the binary's version, commit, build channel and database schema versions as JSON. |

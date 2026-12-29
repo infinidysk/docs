@@ -20,6 +20,8 @@ The Queue page combines active jobs at the top with finished history below (50 r
 - **Add NZBs:** upload one or more `.nzb`, `.gz` or `.bz2` files directly and pick a category.
 - **Pause / Resume queue:** pause imports globally or per queued job without affecting playback.
 - **Failed filter:** by default, the unfiltered view hides failed imports older than 24 hours; switch the status filter to **Failed** to view and retry older failures.
+- **Mark all as seen** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>: hides finished imports from the default view in this browser, including failed ones. Search or filter by status to find them again. It deletes nothing.
+- **History** goes back 30 days. infinidysk then forgets the entry and keeps the files; see [what infinidysk deletes](/v2/operate/maintenance/#what-infinidysk-deletes-and-when).
 - **Arr queue alerts:** surfaces finished downloads that need manual intervention in an Arr, plus warnings when an Arr queue exceeds 10,000 entries.
 
 ## Explorer
@@ -46,9 +48,15 @@ The Stats page breaks down historical performance across `1 h`, `24 h`, `7 d`, `
 
 - **Providers:** live status, fallback level, outages, request/byte share, peak and busy average rates, error and missing rates, and `p50`/`p95`/`p99` latency.
 - **By workload:** traffic, errors, misses and latency split across Playback, Imports and Health checks.
-- **Backup rescues:** how many segments fallback providers saved, which provider needed rescuing most, and why primary requests missed.
-- **Most read files & By app (last 90 days):** top files and top clients across FUSE and WebDAV.
+- **Fallback rescues:** how many segments fallback providers saved, which provider needed rescuing most, and why primary requests missed.
+- **Most read files & By app:** top files and top clients across FUSE and WebDAV in the chosen window. `All` covers the last 90 days.
 - **Library & All time:** total playable catalog size and lifetime read totals.
+
+## What's new
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
+
+After an update that brings new features or breaking changes, a notice shows the new version. Choose **See what's new** to read its new features, or **Dismiss** to hide it. The System page opens the same list at any time.
 
 ## Theme and language
 

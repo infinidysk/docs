@@ -5,7 +5,7 @@ description: Where infinidysk 2.x writes its logs, how to trace a read, what a s
 
 ## Logs
 
-Every log event is written to `/config/logs/infinidysk.log`, so a crash keeps its lead-up. The file rotates at 10 MB and three old files are kept. Set `INFINIDYSK_LOG_DIR` to write them elsewhere.
+Log events are written to `/config/logs/infinidysk.log`, so after a crash the log usually shows what happened before it. The last lines can be missing after a crash or a very large burst of events. The file rotates at 10 MB and three old files are kept. Set `INFINIDYSK_LOG_DIR` to write them elsewhere.
 
 The System page shows the newest 2,000 events, including the previous run after a restart. Filter the list by maintenance task, search text or log level (Errors, Warnings, Info, Debug).
 
@@ -13,7 +13,9 @@ The System page shows the newest 2,000 events, including the previous run after 
 
 ## Read traces
 
-A read trace records every read of a file, for playback problems. On the System page, start a trace for 15, 30 or 60 minutes (or start one for one file from the [in-browser playback tester](/v2/operate/ui/#playback-tester)), then play the file through the mount or WebDAV.
+A read trace records every read of a file, for playback problems. On the System page, start a trace for 15, 30 or 60 minutes then play the file through the mount or WebDAV. A trace covers every file opened after you start it. A file that is already open is not traced, so open it again.
+
+**Trace this playback** in the [playback tester](/v2/operate/ui/#playback-tester) also turns tracing on for every new read, for 15 minutes. It then plays the file again and shows its trace.
 
 Select a trace in the table to open its detail page (`/system/traces/<id>`). It shows:
 

@@ -3,7 +3,7 @@ title: Single sign-on (SSO)
 description: Sign in to the infinidysk 2.x UI through an OpenID Connect provider such as Authentik, Authelia or Keycloak.
 ---
 
-infinidysk can sign you in to the UI through one OpenID Connect (OIDC) provider, such as Authentik, Authelia or Keycloak. SSO only covers the UI. WebDAV, the SABnzbd API and the admin API keep their own logins and keys.
+infinidysk can sign you in to the UI through one OpenID Connect (OIDC) provider, such as Authentik, Authelia or Keycloak. SSO covers the web UI. WebDAV and the SABnzbd API keep their own login and key, and scripts use the [admin API key](/v2/reference/api/#sign-in-from-a-script).
 
 :::caution[Every SSO user is an admin]
 2.x has no read-only role. Anyone your identity provider lets sign in to this client can change every setting. Limit who may use the client at the identity provider, for example with a group policy.
@@ -82,7 +82,7 @@ environment:
 
 ### Authentik
 
-1. Create an OAuth2/OpenID Provider and an application linked to it.
+1. Under **Applications > Applications**, create a new application with an **OAuth2/OIDC** provider.
 2. Use a confidential client.
 3. Add the redirect URI as a strict redirect URI.
 4. Include the `openid`, `profile` and `email` scopes.
@@ -95,7 +95,8 @@ environment:
 2. Add the redirect URI to `redirect_uris`.
 3. Allow the `openid`, `profile` and `email` scopes.
 4. Set an `authorization_policy` that only admins pass.
-5. Use Authelia's own address as the Issuer URL, for example `https://auth.example.com`.
+5. Set `token_endpoint_auth_method: client_secret_post`. Authelia uses `client_secret_basic` when you leave it out, and then refuses the way infinidysk sends the secret.
+6. Use Authelia's own address as the Issuer URL, for example `https://auth.example.com`.
 
 ### Keycloak
 
@@ -111,7 +112,7 @@ When SSO fails, the sign-in card shows a short message and the log has a warning
 
 - **Redirect URI mismatch at the provider.** Compare the Redirect URI field in Settings (its placeholder shows the address used when it is empty) with the one registered at the provider. Set the Public URL or the Redirect URI when infinidysk is behind a proxy.
 - **Issuer mismatch.** The Issuer URL must match the `issuer` in the provider's `/.well-known/openid-configuration`, including any trailing slash.
-- **Client authentication failed.** Check the client secret. infinidysk sends the secret in the request body when the provider lists `client_secret_post`, and as HTTP Basic otherwise.
+- **Client authentication failed.** Check the client secret. infinidysk sends the secret in the request body when the provider lists `client_secret_post`, and as HTTP Basic otherwise. Some providers, such as Authelia, also fix the method for each client. Set it to `client_secret_post` there.
 - **Login expired.** A sign-in must finish within 10 minutes. Start again from the sign-in page.
 - **The wrong username shows.** Set **Username claim** to a string claim your provider puts in the ID token.
 

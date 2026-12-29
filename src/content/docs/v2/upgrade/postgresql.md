@@ -10,7 +10,7 @@ Do the steps in [Before you upgrade](/v2/upgrade/) first. This page covers what 
 ## How it works
 
 1. On first start, 2.x connects to the 1.x database with the same settings 1.x used.
-2. It copies the 1.x tables to a temporary file, `/config/v1-postgres-import.sqlite`, in one read-only snapshot. The UI shows **Copying 1.x PostgreSQL data** and the rows copied.
+2. It copies the 1.x tables to a temporary file, `/config/v1-postgres-import.sqlite`, in one read-only snapshot. The UI shows **Copying PostgreSQL data** and the rows copied.
 3. It imports from that copy, as for a 1.x install on SQLite.
 4. It deletes the copy. 2.x now runs on SQLite, in `/config/infinidysk.sqlite`.
 
@@ -38,6 +38,8 @@ The import refuses these and the upgrade screen says what to change:
 | `SSL Password` (encrypted client key) | Use an unencrypted key file for the import. |
 | More than one server in `Host`, `Target Session Attributes` | Use a single server. |
 | `Options` | Move its value to `PGOPTIONS`. |
+| `SSL Negotiation=Direct` | Set it to `Postgres`, in the string and in `PGSSLNEGOTIATION`, for the import. |
+| `Replication Mode` | Remove it. |
 
 Settings that only tune the .NET driver (pool sizes, timeouts, keepalive and the like) are ignored.
 

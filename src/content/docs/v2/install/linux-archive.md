@@ -8,7 +8,7 @@ Each 2.x release has a Linux archive next to the container image. It holds the s
 This sets up a new 2.x install. Coming from 1.x? Read [Upgrade from 1.x](/v2/upgrade/) first.
 
 :::caution
-The built-in FUSE mount has not been tested outside Docker yet. [WebDAV](/v2/operate/webdav/) works without it.
+The built-in FUSE mount has been tested directly on Ubuntu, on x64 and arm64, with infinidysk running as root. It has not been tested in an LXC container or as another user. [WebDAV](/v2/operate/webdav/) works without it.
 :::
 
 ## Requirements
@@ -130,6 +130,8 @@ sudo systemctl enable --now infinidysk
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
 When a new stable release with the same major version is out, the System page offers it. Press **Update**, then **Install and restart**. infinidysk downloads the archive, checks its signature, replaces its files and starts the new version. [Update infinidysk](/v2/operate/updates/) has the details.
+
+An install that runs as root in an LXC container usually has no button, because infinidysk detects the container. The System page then says to pull a new image, but you update [by hand](#by-hand).
 
 The button needs three things from the install:
 

@@ -16,14 +16,16 @@ infinidysk looks for a new release once an hour. When one is out, the System pag
 
 ## In a container
 
-A container never updates itself. The notice on the System page shows the reason and a link to the release.
+A container image never updates itself. The notice on the System page shows the reason and a link to the release.
 
-When the `image:` line of your Compose file names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` there is nothing to change. Then pull the new image and recreate the container:
+When the `image:` line of your Compose file names one release (a `v2.x.y` tag), change the tag to the new release first. With `latest` there is nothing to change. Make a [backup](/v2/operate/backups/#before-an-update), then pull the new image and recreate the container:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
+
+To go back, set the `image:` line to the old release tag. When the new version changed the database, the old one also needs [the backup](#put-back-a-library-backup).
 
 ## The Update button
 
@@ -31,6 +33,7 @@ docker compose up -d
 
 The button shows when all of this is true:
 
+- infinidysk does not run in a container. An LXC or systemd-nspawn container counts when infinidysk can see that it is in one, as it does when it runs as root. The **Updates** line then says **Container image**. Update such an install [by hand](/v2/install/linux-archive/#by-hand).
 - infinidysk runs from the folder of the release archive. `LICENSE`, `version.txt` and `commit.txt` are next to the `infinidysk` binary.
 - The user that runs infinidysk can write to that folder. A systemd unit must not make the folder read-only: see [The folder is read-only for the service](/v2/install/linux-archive/#the-folder-is-read-only-for-the-service).
 - The binary has no file capabilities (`setcap`). A new binary would lose them.
@@ -59,9 +62,11 @@ infinidysk makes no copy of the database for an update. The database can be larg
 The dialog tells you before the restart: **&lt;version&gt; changes the database**. It also shows how old your newest backup is.
 
 - **SQLite:** make a [backup](/v2/operate/backups/#before-an-update) first. Press **Run now** on the **Back up database** job and wait until the new backup is in the backup list. Then come back. The dialog must show that your newest backup is the one you just made.
-- **PostgreSQL:** take a dump with `pg_dump` first, and check that it ended without an error.
+- **PostgreSQL:** stop infinidysk, take a dump with `pg_dump` and check that it ended without an error. Copy the repair folder (`/config/repairs`) at the same time. The dump does not hold the repaired articles, so the two belong together. With a [repair bucket](/v2/operate/repair-bucket/), also keep its objects.
 
-You can install without a backup. Then there is no way back if the new version does not start.
+The same message appears when only the metrics store changes. That is the separate file `metrics.sqlite` in the config folder, and a database backup does not hold it. To keep the metrics history when you go back, stop infinidysk and copy that file too.
+
+You can install without a backup. If the library database changes and the new version does not start, there is then no way back.
 
 Such an update can take minutes on a large database. infinidysk does not answer until the change is done, and it sets no time limit for it. The page shows **Waiting for infinidysk to restart** for 15 minutes, then it says that infinidysk has not come back. When the [log](/v2/operate/logs-traces/) shows no error, let infinidysk finish and reload the page later.
 
@@ -83,12 +88,21 @@ The System page then shows **&lt;version&gt; was not installed** with the reason
 
 1. Stop infinidysk.
 2. Move the four files from `.previous/<version>/` back into the install folder.
-3. Only when the new version changed the database, put back a backup made before the update:
-   - **SQLite:** copy the backup file (`infinidysk-<time>-<kind>.sqlite` in the backup folder) over `infinidysk.sqlite` in the config folder. Delete `infinidysk.sqlite-wal` and `infinidysk.sqlite-shm` when they exist.
-   - **PostgreSQL:** load the dump you took before the update.
-4. Start infinidysk.
+3. Start infinidysk and read the log. The update dialog does not say which file changed, but the previous version does:
+   - **infinidysk starts.** The library database did not change. Keep it.
+   - **It stops, and the log says `the database was created by another build`.** Stop infinidysk and put back a [library backup](#put-back-a-library-backup) made before the update.
+   - **The log says `metrics history is off`.** Only the metrics history is affected. Stop infinidysk, put back your copy of `metrics.sqlite` and start again. Without a copy, move the file away to start a new one.
 
-Changes made after that backup are lost. The System page then shows **&lt;version&gt; was not installed** and says that the previous version was put back by hand.
+The System page then shows **&lt;version&gt; was not installed** and says that the previous version was put back by hand.
+
+### Put back a library backup
+
+Changes made after the backup are lost.
+
+- **SQLite:** copy the backup file (`infinidysk-<time>-<kind>.sqlite` in the backup folder) over `infinidysk.sqlite` in the config folder. Delete `infinidysk.sqlite-wal` and `infinidysk.sqlite-shm` when they exist.
+- **PostgreSQL:** load the dump into a new, empty database and check that it ended without an error. Put that database and the repair folder you copied with it in place. With a [repair bucket](/v2/operate/repair-bucket/), its objects from that time must still be there.
+
+Then start infinidysk.
 
 ## Turn the check off
 

@@ -11,7 +11,7 @@ infinidysk can expose Prometheus metrics at `GET /metrics` on port 3000. It is o
 2. Copy the **Admin API key** from the same page (not the SABnzbd API key).
 3. Authenticate scrapes with `Authorization: Bearer <admin API key>` (or `X-Api-Key: <admin API key>`).
 
-While the setting is off, `/metrics` answers `404`. Requests without a valid admin API key answer `401`.
+`/metrics` has the same [access rules](/v2/reference/api/#sign-in-from-a-script) as the admin API. A request without access gets `401`. A request with access gets `404` while the setting is off.
 
 ### Prometheus scrape config
 
@@ -30,7 +30,7 @@ scrape_configs:
 On Kubernetes with the Prometheus Operator, the [official Helm chart](/v2/install/kubernetes/#ingress-gateway-api-and-prometheus) creates a `ServiceMonitor` and enables `metrics.prometheus` automatically when `serviceMonitor.enabled: true`.
 
 :::note[Upgrading dashboards from 1.x]
-2.x renames all metric prefixes from `nzbdav_*` to `infinidysk_*`, and `/metrics` always requires the admin API key (anonymous scrapes are removed). Update existing Prometheus queries and Grafana dashboards after upgrading.
+2.x renames all metric prefixes from `nzbdav_*` to `infinidysk_*`, and `/metrics` now has the same access rules as the admin API, so send the admin API key. Update existing Prometheus queries and Grafana dashboards after upgrading.
 :::
 
 ## Exported metrics
@@ -43,7 +43,7 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 |--------|------|--------|-------------|
 | `infinidysk_served_bytes_total` | counter | `delivery` (`fuse`, `webdav`) | Bytes returned to readers. |
 | `infinidysk_open_reads` | gauge | — | Files being read right now. |
-| `infinidysk_waiting_reads` | gauge | — | Open reads that wait for bytes at the time of the scrape. Short waits are normal. The value does not show the cause, or that playback is buffering. Waits before the stream read starts are not counted. |
+| `infinidysk_waiting_reads` | gauge | — | **Not in a release yet**, only in `nightly`. Open reads that wait for bytes at the time of the scrape. Short waits are normal. The value does not show the cause, or that playback is buffering. Waits before the stream read starts are not counted. |
 
 ### Providers and failover
 
@@ -60,7 +60,7 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 | `infinidysk_provider_circuit_trips_total` | counter | `provider` | Times the circuit breaker opened. |
 | `infinidysk_provider_connect_failures_total` | counter | `provider` | Failed connection attempts. |
 | `infinidysk_provider_rescues_total` | counter | `from`, `to`, `reason` | Segments served by a later provider after an earlier one missed or failed. |
-| `infinidysk_download_permits_free` | gauge | — | Global download permits not in use (emitted when a global permit cap is active). |
+| `infinidysk_download_permits_free` | gauge | — | Download permits not in use on the active priority level (exported when a permit limit is active). |
 
 ### Cache, imports and health
 
@@ -69,9 +69,39 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 | `infinidysk_cache_hits_total` | counter | `tier` (`memory`, `disk`, `shared`) | Segments served without a new provider request. |
 | `infinidysk_cache_misses_total` | counter | — | Segments fetched from providers. |
 | `infinidysk_cache_bytes_served_total` | counter | — | Bytes served from the cache. |
+| `infinidysk_cache_protected_bytes` | gauge | — | Disk cache bytes protected by [pins](/v2/operate/performance/#pin-a-file-for-local-playback). Only with the disk cache on. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a> |
+| `infinidysk_cache_committed_bytes` | gauge | — | Disk cache bytes protected by pins or reserved for them. Only with the disk cache on. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a> |
 | `infinidysk_imports_total` | counter | `result` (`completed`, `failed`, `retried`) | Finished import attempts. |
 | `infinidysk_health_checks_total` | counter | `result` (`healthy`, `unhealthy`, `inconclusive`) | Health checks by result. |
 | `infinidysk_health_repairs_total` | counter | — | Unhealthy files an Arr is replacing. |
+
+### Memory <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
+
+infinidysk leaves out a metric when the system does not report its value. The `cgroup` metrics need Linux with cgroup v2, and `infinidysk_cgroup_memory_limit_bytes` appears only when a limit is set. The `allocator` metrics exist on Linux only.
+
+| Metric | Type | Description |
+|--------|------|-------------|
+| `infinidysk_memory_article_budget_bytes` | gauge | Read-ahead memory held by open files. |
+| `infinidysk_memory_article_budget_capacity_bytes` | gauge | The limit for it, **Read-ahead memory, all files**. |
+| `infinidysk_memory_decoding_articles_bytes` | gauge | Memory for articles being decoded. |
+| `infinidysk_memory_segment_cache_bytes` | gauge | Bytes in the memory cache. |
+| `infinidysk_memory_segment_cache_capacity_bytes` | gauge | Configured size of the memory cache. |
+| `infinidysk_memory_vfs_meta_bytes` | gauge | Estimated size of the file metadata cache. |
+| `infinidysk_memory_vfs_meta_capacity_bytes` | gauge | Configured size of the file metadata cache. |
+| `infinidysk_process_resident_memory_bytes` | gauge | Memory the process has in RAM. |
+| `infinidysk_process_anon_memory_bytes` | gauge | The part that is the program's own data. |
+| `infinidysk_process_file_memory_bytes` | gauge | The part that is backed by files. |
+| `infinidysk_process_anon_huge_pages_bytes` | gauge | The part in transparent huge pages. |
+| `infinidysk_process_swap_bytes` | gauge | Memory moved to swap. |
+| `infinidysk_process_threads` | gauge | Threads of the process. |
+| `infinidysk_cgroup_memory_bytes` | gauge | All memory the container uses, including the kernel's file cache. |
+| `infinidysk_cgroup_anon_memory_bytes` | gauge | The part of it that is program data. |
+| `infinidysk_cgroup_memory_limit_bytes` | gauge | The container's memory limit. |
+| `infinidysk_allocator_in_use_bytes` | gauge | Heap memory in use by the program. |
+| `infinidysk_allocator_arena_bytes` | gauge | Heap memory the allocator got from the system for its arenas. |
+| `infinidysk_allocator_mmapped_bytes` | gauge | Heap memory in large blocks mapped directly. |
+| `infinidysk_allocator_trim_total` | counter | Times infinidysk gave unused memory back while idle. |
+| `infinidysk_allocator_trim_released_bytes_total` | counter | Memory given back by these trims. |
 
 ### Runtime load <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
 

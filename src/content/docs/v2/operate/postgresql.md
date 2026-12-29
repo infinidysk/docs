@@ -74,14 +74,26 @@ After the switch, the page shows **PostgreSQL** and the database it uses (`user@
 
 ## Go back to SQLite
 
+This needs the copy that infinidysk kept, `/config/infinidysk.sqlite.pre-postgres`. If you [deleted it](#delete-the-sqlite-copy), you cannot go back this way.
+
 1. Stop the container.
-2. In `/config`, rename `infinidysk.sqlite.pre-postgres` to `infinidysk.sqlite`.
+2. In `/config`, rename `infinidysk.sqlite.pre-postgres` to `infinidysk.sqlite`. When `infinidysk.sqlite.pre-postgres-wal` and `infinidysk.sqlite.pre-postgres-shm` exist, rename them to `infinidysk.sqlite-wal` and `infinidysk.sqlite-shm`. They can hold data that is not in the main file yet.
 3. Delete `/config/database.toml`.
 4. Start the container.
 
 infinidysk starts on SQLite with the data from the moment of the switch. Changes made on PostgreSQL after the switch stay in PostgreSQL only.
 
 To move again later, use a new, empty database, or empty the old one first.
+
+## Delete the SQLite copy
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>
+
+When PostgreSQL works and you do not need the way back, choose **Delete SQLite copy** under Settings > System > Database. This frees the disk space.
+
+:::caution
+You cannot go back to SQLite with this copy afterwards. Cleanup may also delete repair files that only this copy needs. Back up PostgreSQL and the repair folder together first.
+:::
 
 ## Use `INFINIDYSK_DATABASE_URL` instead
 

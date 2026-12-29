@@ -21,9 +21,9 @@ Every imported file stores a compact map of its Usenet segments (including archi
 
 Playback performance has priority over memory usage:
 
-- **Read-ahead:** while a player reads sequentially, infinidysk fetches segments ahead of the read position up to `performance.read_ahead_mb` per open file, bounded across all open files by `performance.read_ahead_memory_mb`.
+- **Read-ahead:** while a player reads sequentially, infinidysk fetches segments ahead of the read position up to about `performance.read_ahead_mb` per open file (at least two segments), bounded across all open files by `performance.read_ahead_memory_mb`.
 - **In-flight deduplication:** if two readers or overlapping reads ask for the same segment at the same time, infinidysk fetches it once and serves both.
-- **NNTP pipelining:** each provider connection can keep up to 16 article requests in flight at once (`pipeline_depth`, 4 by default). Use **Auto-tune pipeline** under Settings > Platform > Providers to pick the fastest depth for each provider.
+- **NNTP pipelining:** each provider connection can keep up to 16 article requests in flight at once (`pipeline_depth`, 4 by default). Set it per provider, and compare depths with the [speed test](/v2/install/providers/#speed-test).
 - **Workload priority:** active playback always takes priority over imports, health checks, provider tests and PAR2 repair.
 
 ## One shared segment cache

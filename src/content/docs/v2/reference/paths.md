@@ -15,7 +15,8 @@ Port 3000 serves everything: the UI, the SABnzbd API, WebDAV, `.strm` playback l
 |------|------------|
 | `/config/infinidysk.sqlite` | The database, unless it moved to [PostgreSQL](/v2/operate/postgresql/) or `INFINIDYSK_DATABASE_URL` points elsewhere. |
 | `/config/database.toml` | The PostgreSQL URL after a [move to PostgreSQL](/v2/operate/postgresql/). Holds the database password. |
-| `/config/infinidysk.sqlite.pre-postgres` | The SQLite database as it was at the move to PostgreSQL. Rename it back to [return to SQLite](/v2/operate/postgresql/#go-back-to-sqlite). |
+| `/config/infinidysk.sqlite.pre-postgres` | The SQLite database as it was at the move to PostgreSQL. Needed to [return to SQLite](/v2/operate/postgresql/#go-back-to-sqlite). It can have `-wal` and `-shm` files beside it. |
+| `/config/infinidysk.sqlite.pre-postgres.retired` | An empty marker, written when you [delete that copy](/v2/operate/postgresql/#delete-the-sqlite-copy). Keep it: it stops infinidysk from starting empty when `database.toml` is missing. |
 | `/config/metrics.sqlite` | The metrics store. Stays SQLite, also with PostgreSQL. |
 | `/config/v1-postgres-import.sqlite` | Temporary copy of a 1.x PostgreSQL database during the [upgrade](/v2/upgrade/postgresql/). Deleted when the import is done. |
 | `/config/backups/` | [Database backups](/v2/operate/backups/), unless you set another backup folder. Holds secrets. |
@@ -32,7 +33,7 @@ The mount and WebDAV show the same tree:
 
 | Directory | What it holds |
 |-----------|---------------|
-| `content/` | Imported files, by category and job. Read-only. |
+| `content/` | Imported files, by category and job. Read-only, unless you let clients [delete downloads](/v2/operate/webdav/#delete-downloads-from-a-file-manager). |
 | `completed-symlinks/` | Links to completed downloads, mirroring `content/`. Arrs import from here with the symlink strategy. |
 | `.ids/` | Every file by its id. Library symlinks point here. |
 | `nzbs/` | Queued NZBs, by category. |
