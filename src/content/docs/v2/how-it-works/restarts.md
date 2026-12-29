@@ -11,7 +11,7 @@ Nothing is rebuilt at startup. The library is servable as soon as the mount is u
 
 | What happens | Graceful stop (`docker stop`) | Crash (`kill -9`, out of memory) |
 |---|---|---|
-| Unmount | Clean, about 1 ms. A file still open makes it fall back to a lazy detach. | None. The kernel keeps a dead mount until the next start clears it. |
+| Unmount | Clean, about 1 ms. A file still open makes infinidysk stop its reads and retry for up to 2 seconds. | None. The kernel keeps a dead mount until the next start clears it. |
 | Reads while down | The mount point is an empty directory. | "Transport endpoint is not connected". |
 | Gap with `restart: unless-stopped` | 0.2 to 2.5 s | About 0.3 s plus startup |
 
@@ -38,7 +38,7 @@ With the [STRM strategy](/v2/install/import-strategy/), media servers read `.str
 
 ## Restart from the UI
 
-The mount directory, file dates, read-ahead memory and FUSE tuning are read only at startup. When you change one, Settings offers a restart. It is a graceful stop and start inside the same container, so it works with any Docker restart policy. Running imports continue from the queue afterwards.
+These settings are read only at startup: the mount directory, the built-in FUSE mount on or off, file dates, read-ahead memory, FUSE tuning, PAR2 repair, experiments and the rclone notifications. When you change one, Settings offers a restart. It is a graceful stop and start inside the same container, so it works with any Docker restart policy. Running imports continue from the queue afterwards.
 
 An [update from the System page](/v2/operate/updates/) restarts the same way. The process keeps its ID and starts as the new version.
 

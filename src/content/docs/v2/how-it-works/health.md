@@ -29,7 +29,7 @@ New releases are checked often; a check is due again after about as long as the 
 | Repairing | Damage confirmed; a replacement is being requested. |
 | Hidden | The Arr accepted a replacement request; the file is hidden until the new one imports, or for up to 24 hours. |
 | Needs action | infinidysk cannot or may not fix it; it is listed under **Needs action** on the Health page. |
-| Ignored | You chose to stop monitoring it. |
+| Ignored | Not a media file, so it is not checked. |
 
 ## Repair
 
@@ -53,7 +53,7 @@ When the Arr imports a single file for the replaced episode or movie, its first 
 
 The outcome stays unknown, and the history says so, when the new file covers only part of a replaced season pack, when the Arr imports several files, and for albums and books.
 
-A broken file no Arr imported (unowned) is deleted by default. Installs upgraded from 1.x keep it in **Needs action** instead.
+A broken file no Arr imported (unowned) is deleted by default. Installs upgraded from 1.x, or migrated from altmount or Decypharr, keep it in **Needs action** instead.
 
 ## Using the Health page
 
@@ -68,9 +68,7 @@ Health work runs in this order: playback rechecks, due repairs, due confirming c
 
 ## PAR2 repair
 
-<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
-
-PAR2 repair is off by default. Turn on **PAR2 repair** under Settings > Automation > Health monitoring (`health.par2_repair`), save and restart. If you used the earlier `par2-repair` experiment, it stays on after the update.
+PAR2 repair is off by default. Turn on **PAR2 repair** under Settings > Automation > Health monitoring (`health.par2_repair`, <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>), save and restart. Before 2.4.0 it was the experiment `par2-repair`. If you used that, it stays on after the update.
 
 PAR2 repair rebuilds missing articles from the release's PAR2 recovery data:
 
@@ -127,4 +125,4 @@ Under Settings > Automation > Health monitoring:
 
 The separate **Import sample size** control is under Settings > Automation > Imports; see [Settings](/v2/reference/settings/).
 
-Set `INFINIDYSK__HEALTH__IMPORT_CHECK_PERCENT=100` to check every article during import while keeping `INFINIDYSK__HEALTH__CHECK_PERCENT=5` for later checks. Omitting the import setting uses its default of 5; `null` is not accepted. Saved changes apply to subsequent import attempts; an attempt already running keeps its starting value. Full availability checks do not download and verify the entire file.
+Below 100%, an import checks [a limited number of articles](/v2/how-it-works/import-pipeline/#how-much-an-import-checks). Set `INFINIDYSK__HEALTH__IMPORT_CHECK_PERCENT=100` to check every article during import while keeping `INFINIDYSK__HEALTH__CHECK_PERCENT=5` for later checks. Omitting the import setting uses its default of 5; `null` is not accepted. Saved changes apply to subsequent import attempts; an attempt already running keeps its starting value. Full availability checks do not download and verify the entire file.

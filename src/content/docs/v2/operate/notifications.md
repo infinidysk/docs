@@ -5,7 +5,7 @@ description: Send import, file health and provider alerts to Discord, Slack, Tel
 
 Use **Settings > Automation > Notifications** to choose where alerts go and which events each destination receives. For example, you can send failures to your phone and send completed imports to a separate chat. Nothing is sent until you configure a destination or send a test.
 
-Notifications were added after 2.3.0. If the page is missing, check your build on the System page and see [Image tags](/v2/#image).
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
 
 ## Add a destination
 

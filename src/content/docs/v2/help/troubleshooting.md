@@ -51,13 +51,13 @@ With rootless Docker, container root and `SYS_ADMIN` do not grant host-root perm
 
 `FUSE kernel limits` reports a one-time reading after the app's tuning attempt. It may precede a host service's update. infinidysk does not reread these limits or monitor that service, so confirm external tuning from the live kernel values and the service's own status. A startup warning does not prove external tuning failed. [Readahead volume](/v2/install/docker/#readahead-volume) explains the rootful bind mount.
 
-## Warning: FUSE background limits are below the configured ones
+## Warning: FUSE background limits are not the configured ones
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
 infinidysk gives the kernel its background limits when it mounts: `performance.fuse_max_background` from the performance preset, and a congestion threshold of three quarters of it. They hold from the first read and need no writable fusectl, so they also apply in rootless Docker or Podman and in unprivileged LXC. Older versions wrote them through fusectl after the mount and logged `FUSE background limits could not all be set from this process` when they could not.
 
-This warning means the kernel kept lower limits, which can slow playback. It shows the requested and the actual values.
+This warning means the kernel uses other limits than infinidysk asked for, usually lower ones. That can slow playback. It shows the requested and the actual values.
 
 Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and `max_user_congthresh` parameters of the `fuse` kernel module. When these caps cause the gap, the warning names them. They are module parameters under `/sys/module/fuse/parameters`, not sysctls. Their defaults grow with the host's memory. To fix it, do one of these:
 
@@ -71,12 +71,27 @@ Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and
 
 ## Sign-in says to try again later
 
-**Too many failed sign-ins; try again in …** means this client entered a wrong password too often. Wait the time shown, then sign in with the right password. See [Wrong passwords](/v2/operate/reverse-proxy/#wrong-passwords).
+**Too many sign-in attempts. Try again in …** means this client entered a wrong password too often. Wait the time shown, then sign in with the right password. See [Wrong passwords](/v2/operate/reverse-proxy/#wrong-passwords).
 
 If several clients behind a reverse proxy get locked out together, check two possible causes before changing settings:
 
 - **Shared IPv6 `/64`:** clients in the same IPv6 `/64` share one sign-in limit even when the proxy is trusted. Check the forwarded client addresses in your proxy logs to see whether the requests come from the same `/64`.
 - **Untrusted proxy or missing header:** check whether the proxy's address is covered by the effective **Trusted proxies** ranges under Settings > System > Network (local and private ranges are trusted by default). If it is not covered, add the proxy's IP or CIDR range there. Also verify that the proxy forwards `X-Forwarded-For`; without it, infinidysk sees every client as the proxy's own address.
+
+## I forgot the admin password
+
+infinidysk 2.x cannot reset a forgotten password yet. Changing it needs the current one, and `INFINIDYSK_ADMIN_PASSWORD` only creates the first account. A reset is planned in [#2443](https://github.com/infinidysk/infinidysk/issues/2443).
+
+You can still get into the UI:
+
+1. Set `INFINIDYSK__AUTH__MODE=local` on the container and recreate it.
+2. Open infinidysk from your local network. It does not ask for a password there.
+
+:::caution
+While this is set, everyone on your local network can change every setting. If you use a reverse proxy, make sure it forwards the real client address. Otherwise visitors from the internet can count as local.
+:::
+
+To sign in without the old password from then on, set up [single sign-on](/v2/operate/sso/) and remove the variable.
 
 ## Provider shows Login rejected or Paused
 
@@ -100,6 +115,8 @@ The upgrade screen shows the reason, and 2.x copies again on the next start. See
 
 The log says `This install moved to PostgreSQL, but /config/database.toml is missing`. infinidysk refuses to start as an empty install. Restore `database.toml` from your backup to stay on PostgreSQL, or [go back to SQLite](/v2/operate/postgresql/#go-back-to-sqlite).
 
+When the log says `This install moved to PostgreSQL and the SQLite copy was deleted`, you cannot go back to SQLite. Restore `database.toml`. It holds the PostgreSQL URL.
+
 ## The switch to PostgreSQL failed
 
 infinidysk started on SQLite again and Settings > System > Database shows the reason. Nothing is lost; it copies again and you can switch once the page shows **In sync**. See [When something goes wrong](/v2/operate/postgresql/#when-something-goes-wrong).
@@ -111,6 +128,13 @@ The 2.x mount must sit at exactly the path rclone mounted. See [Move off rclone]
 ## Plex re-reads the whole library
 
 Either the time zone changed (set `TZ` to the zone 1.x ran in), or the old rclone mount used `--no-modtime`. See [Move off rclone](/v2/upgrade/rclone/#steps), step 4.
+
+## A media server reads files nobody plays
+
+Media servers also read files in the background, for example to analyze media, make preview thumbnails or detect intros and credits. What is not in the cache is downloaded from your providers, and some of these tasks read most of the file.
+
+1. Open **Stats** and look at **Most read files** and **By app** to see which files are read, and by which client. [Who is reading](/v2/operate/logs-traces/#who-is-reading) explains the names.
+2. Turn off the background tasks you do not need in your media server, or run them only for new items.
 
 ## The System page has no Update button
 

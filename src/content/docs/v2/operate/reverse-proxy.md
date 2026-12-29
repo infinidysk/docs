@@ -94,7 +94,7 @@ To sign in through an identity provider instead, see [Single sign-on](/v2/operat
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
-Repeated wrong passwords slow down password sign-in from that client. Each client gets 5 failed sign-ins. After that, each failure blocks the client for twice as long as the last one, from 1 second up to 15 minutes. The sign-in page shows **Too many failed sign-ins; try again in …**.
+Repeated wrong passwords slow down password sign-in from that client. Each client gets 5 failed sign-ins. After that, each failure blocks the client for twice as long as the last one, from 1 second up to 15 minutes. The sign-in page shows **Too many sign-in attempts. Try again in …**.
 
 - A correct password clears the client's failures.
 - Failures are forgotten 1 hour after the last one.

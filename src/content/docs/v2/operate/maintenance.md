@@ -3,7 +3,22 @@ title: Maintenance
 description: The daily maintenance window in 2.x and the jobs that remove unlinked files, remove unread downloads, remove dead links, compact the database and back it up.
 ---
 
-Maintenance jobs are housekeeping tasks. Each one can run by hand, as a dry run, or once in every daily maintenance window. They live under Settings > System > Maintenance.
+Maintenance jobs are housekeeping tasks. Each one can run by hand or once in every daily maintenance window. They live under Settings > System > Maintenance.
+
+## What infinidysk deletes, and when
+
+| What | When | On by default |
+|------|------|---------------|
+| Download history entries | 30 days after the download finished. The files stay. | Always |
+| Unused NZBs | After **Keep unused NZBs**, 30 days by default | Yes |
+| Files whose copy in the Arr is gone | When the Arr reports it, or at the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) | Yes, with an Arr connected |
+| Broken files no Arr imported | When a [health check](/v2/how-it-works/health/#settings) confirms the damage | Yes on a new install. After an upgrade from 1.x or a migration, they stay in **Needs action**. |
+| STRM files no Arr imported | Once a day, when the download or its history entry is gone | Always |
+| Library links to files that are gone | [Remove dead links](#remove-dead-links) | Yes |
+| Unlinked files | [Remove unlinked files](#remove-unlinked-files) | No |
+| Downloads nobody played for a number of days | [Remove unread downloads](#remove-unread-downloads) | No |
+
+A download stays while your library links to it. A download you never linked is protected by its history entry only for the first 30 days. After that, **Remove unlinked files** can delete it when that job is on.
 
 ## The window
 
@@ -11,9 +26,11 @@ The window runs from 03:00 to 06:00 by default, in the container's time zone. Se
 
 Every scheduled job runs once per window, one after another. A restart inside the window runs only what is left. A job still running when the window ends is stopped and runs again in the next one.
 
-**Run now** and **Dry run** ignore the window. A dry run lists what the job would do and changes nothing. One job runs at a time.
+**Run now** and **Dry run** ignore the window. A dry run lists what the job would do and changes nothing. **Compact database** and **Back up database** have no dry run. One job runs at a time.
 
 ## Fetch recovery data
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
 
 This job uses Usenet quota. It needs [PAR2 repair](/v2/how-it-works/health/#par2-repair), an active [repair bucket](/v2/operate/repair-bucket/), **Save recovery data** and a download budget of at least 36 MB per run. Scheduling is off by default. A budget of 0 turns off this job.
 
@@ -25,7 +42,7 @@ The budget tracks estimated Usenet traffic, including discovery and retries. Bef
 
 ## Remove unlinked files
 
-Deletes downloads nothing in your library uses. A file is **unlinked** when no symlink or STRM file in a library folder points to it and its job is no longer in the download history. Files you only played through the mount or WebDAV count as unlinked.
+Deletes downloads nothing in your library uses. A file is **unlinked** when no symlink or STRM file in a library folder points to it and its job is no longer in the download history. infinidysk forgets history entries after 30 days. Files you only played through the mount or WebDAV count as unlinked.
 
 It needs your [library folders](/v2/operate/library-folders/). The job refuses to delete anything when:
 
@@ -105,17 +122,17 @@ The job needs to know which categories each Arr uses. When an enabled Arr was no
 - A dry run lists what would go. Confirm it to remove the listed downloads that still qualify.
 - A run stops when settings are saved, or an Arr's categories change, while it runs. Run it again.
 
-Play times are recorded from the first start of 2.1.0, and again from scratch after a restore. Until play times cover the whole unread period, the **Unread for (days)** you set, a run removes nothing and says when it can. Once the history is cleared, a download's finish time is when its folder was made.
+Play times are recorded from the first start of 2.1.0. Recording starts over after a restore, after a crash, and whenever infinidysk may have missed a read. This keeps the job from deleting a file whose last play was not saved. Until play times cover the whole unread period, the **Unread for (days)** you set, a run removes nothing and says when it can. Once the history is cleared, a download's finish time is when its folder was made.
 
 ## Remove dead links
 
 Removes symlinks and STRM files in your library that point to downloads that no longer exist, for example ones a health check deleted. Sonarr and Radarr drop the file and search again for monitored media. Scheduled by default.
 
-When more than 5% of the links would go, it removes nothing and waits for review.
+When more than 5% of the links would go, it removes nothing and waits for review. If your import from 1.x skipped files, it holds every dead link for review, because some may belong to those files.
 
 ## Compact database
 
-Gives unused space in the SQLite files back to the disk. Always scheduled; skipped on PostgreSQL. In the window it runs only when at least 25% and 100 MB can be reclaimed, and never while imports run.
+Gives unused space in the SQLite files back to the disk. These are the library database and the metrics store. On PostgreSQL only the metrics store is compacted, because PostgreSQL reclaims its own space. The disk needs free space of about twice the size of the file, and SQLite's temporary folder needs room for the file once more. Without that room, the run is skipped. Always scheduled. In the window it runs only when at least 25% and 100 MB can be reclaimed, and never while imports run.
 
 ## Back up database
 

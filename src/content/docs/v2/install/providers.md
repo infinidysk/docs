@@ -14,7 +14,7 @@ Each provider has:
 | Field | Notes |
 |-------|-------|
 | Connections | The most connections your plan allows. |
-| Pipeline depth | Requests in flight per connection, 1–16. Auto-Tune Pipeline sets it. |
+| Pipeline depth | Requests in flight per connection, 1–16. 4 by default. A higher value helps most when the provider is far away. |
 | Priority | Lower numbers are asked first. See below. |
 | Download cap | Optional, in GB. Monthly with a reset day, or a prepaid block that resets only by hand. |
 
@@ -41,14 +41,19 @@ When a provider uses up its cap, requests go to other providers until it resets.
 
 To adjust a provider's tracked usage — for example when adding a block that is already partly used — open its row menu and choose **Reset usage**. You can enter **Already used (GB)** and, for monthly plans, choose **Make today the monthly reset day**.
 
-## Speed test and Auto-Tune Pipeline
+## Speed test
 
-Under Settings > Platform > Providers you can measure throughput and tune pipelining without leaving the UI:
+**Speed test** in a provider's row actions under Settings > Platform > Providers measures that provider in MB/s. 2.4.0 redesigned the test; this section describes the new one.
 
-- **Speed test** (in a provider's row actions) downloads a public 1 GB test NZB (`sabnzbd.org`) on that provider and records its throughput in MB/s.
-- **Auto-tune pipeline** (in the page header) tests pipeline depths `1`, `4`, `8` and `16` on 4 connections for each enabled provider and saves the fastest depth that beats depth `1` by at least 10%.
+The test downloads articles of SABnzbd's public 10 GB test post. It warms up for 2 seconds and measures for 10 seconds. It uses the provider's saved connections and pipeline depth. An enabled provider keeps one or two connections free for playback. When it has only one connection, the test uses that one at depth 1. A disabled provider uses all its connections.
 
-Both tests wait for active work to settle, stop immediately if playback starts, count transferred bytes against provider download caps, and label each result *direct* or *via SOCKS5*.
+- **Budget** is the most data the test may download. The dialog shows an estimate when a recent speed is known.
+- **Spend block quota** must be on before a test can use a provider with a block quota, or one that likely shares its account.
+- **Ignore the download limit for this test** lifts your [download speed limit](/v2/operate/performance/#download-speed-limit) for the test only.
+
+The test waits for imports and background work to pause, and stops when playback starts. What it downloads counts against the provider's download cap. It changes no settings. The result says whether it ran directly or through the [proxy](#provider-proxy).
+
+To compare pipeline depths, save a depth, run the test, and repeat with another one. 2.4.0 removed the automatic pipeline tuning of older versions.
 
 ## Provider proxy
 
@@ -73,7 +78,7 @@ If the proxy fails, nothing connects directly. Providers wait for the proxy. A p
 
 **Test proxy** in the dialog tries the settings you entered, before you save them. It opens a tunnel to one of your enabled providers and reads its greeting. It does not send your provider login. The provider check on a provider uses the saved proxy.
 
-A saved change applies without a restart. Reads already running finish on their connection. New connections use the new route. Speed tests and Auto-Tune Pipeline show when they run through the proxy, and results say *via SOCKS5* or *direct*. Saving a new route stops a test that is running.
+A saved change applies without a restart. Reads already running finish on their connection. New connections use the new route. The speed test shows when it runs through the proxy. Saving a new route stops a test that is running.
 
 :::caution
 SOCKS5 sends the proxy username and password unencrypted. A provider with TLS off also sends its login and articles through the proxy in plain text; the dialog warns about this.

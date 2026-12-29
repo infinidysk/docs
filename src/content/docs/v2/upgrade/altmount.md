@@ -5,6 +5,8 @@ description: Move an existing altmount install (SQLite or PostgreSQL) to infinid
 
 infinidysk 2.x includes a one-time importer for a stopped altmount install. It reads altmount's config folder read-only and writes into a fresh infinidysk `/config`, without downloading your library again.
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
+
 ## What carries over
 
 - **Files and metadata:** v1 and v3 `.meta` files, shared `.nzbz` stores (regenerated as NZB blobs so PAR2 files stay available), plain files, stored RAR/7z/multipart members, AES-encrypted archive members and nested plain or AES archives.
@@ -113,9 +115,9 @@ Old altmount path-based symlinks (`<old mount>/<virtual path>`) and `/api/files/
 While nothing streams or imports, infinidysk's library sweep rewrites pointers in place:
 
 - Matching symlinks are replaced with native `/.ids/<shard>/<uuid>` symlinks at the same library path.
-- Matching `.strm` files are replaced with native signed `/view/.ids/...` URLs at the same library path, with a fresher `mtime` so Jellyfin and Emby re-read them without losing watch state or triggering an Arr rescan.
+- Matching `.strm` files are replaced with native signed `/view/.ids/...` URLs at the same library path (needs a [public URL](/v2/operate/reverse-proxy/#public-url); without one they stay as they are), with a fresher `mtime` so Jellyfin and Emby re-read them without losing watch state or triggering an Arr rescan.
 
-Check **Settings → Library** (see [Library folders](/v2/operate/library-folders/)) to monitor altmount symlink and STRM compatibility:
+Check Settings > Automation > Library (see [Library folders](/v2/operate/library-folders/)) to monitor altmount symlink and STRM compatibility:
 
 - Play at least one migrated file and confirm a new grab imports cleanly.
 - Each mode tracks compatibility hits and rewritten files independently, and retires automatically once a full library sweep finds zero legacy pointers left and 7 quiet days pass with zero compatibility hits.
@@ -123,7 +125,7 @@ Check **Settings → Library** (see [Library folders](/v2/operate/library-folder
 
 ### 6. Clean up the import variable
 
-Remove `INFINIDYSK_IMPORT_FROM` (and `INFINIDYSK_IMPORT_SEEN_AS` / `INFINIDYSK_IMPORT_QUEUE_DIR`) and the `:ro` altmount volume from your Compose file. Leaving `INFINIDYSK_IMPORT_FROM` set after completion does not re-import; infinidysk logs one reminder warning and starts normally.
+Remove `INFINIDYSK_IMPORT_FROM` (and `INFINIDYSK_IMPORT_SEEN_AS` / `INFINIDYSK_IMPORT_QUEUE_DIR`) and the `:ro` altmount volume from your Compose file. Leaving `INFINIDYSK_IMPORT_FROM` set after completion does not re-import; infinidysk logs one reminder warning and starts normally. Keep the altmount folder itself: a [rollback](#roll-back-to-altmount) of `.strm` files needs it.
 
 ## Roll back to altmount
 
@@ -139,11 +141,12 @@ While altmount compatibility has not retired (so `legacy_paths` is still present
 Reverse-rewriting a `.strm` file rebuilds its full altmount URL from `legacy_paths` and overwrites any manual edit made to that `.strm` file after the sweep ran. Always run `--dry-run` first and verify the report before applying.
 :::
 
-1. Stop infinidysk.
-2. Run a dry run first:
+1. Stop infinidysk and keep altmount stopped.
+2. Run a dry run first. The `-v` line mounts the altmount config folder again, because you removed it from the Compose file after the import. If you set `INFINIDYSK_IMPORT_SEEN_AS` for the import, add `--seen-as` with the same path. For a library with symlinks only, leave out `-v`, `--altmount-dir` and `--seen-as`.
 
    ```sh
-   docker compose run --rm --no-deps infinidysk \
+   docker compose run --rm --no-deps \
+     -v /host/path/altmount:/altmount:ro infinidysk \
      import-rollback --to altmount --dry-run \
      --altmount-dir /altmount
    ```

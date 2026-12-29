@@ -36,11 +36,19 @@ With an Arr connected, 2.x:
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
 
-Whisparr and Sportarr work like Sonarr and Radarr and support both symlinks and STRM imports.
+Whisparr works like Sonarr and Radarr. Both Whisparr and Sportarr support symlinks and STRM imports.
+
+### Sportarr
+
+infinidysk can do less with Sportarr than with the other Arrs:
+
+- **No automatic replacement.** A broken file moves to **Needs action** on the Health page. Replace it in Sportarr yourself. Clearing a stuck import can blocklist the release, but does not search again.
+- **No automatic removal.** When Sportarr deletes a file, infinidysk keeps its item.
+- **Library folders are required** to match files with Sportarr. infinidysk finds out which files Sportarr imported through the symlinks and STRM files in your [library folders](/v2/operate/library-folders/).
 
 ### Daily library reconciliation
 
-Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down.
+Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) it only updates which files Sportarr imported, and deletes nothing.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
@@ -48,7 +56,7 @@ If a reconciliation run would delete more than 5% of an Arr's owned items, it de
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
-Queue clearing reads the first 10,000 entries of each Arr's queue. Sonarr lists one entry per episode, so a few large season packs can fill that quickly.
+Queue clearing reads the first 10,000 entries of each Arr's queue. Sonarr before version 5 lists one entry per episode, so a few large season packs can fill that quickly.
 
 When a queue is longer, the Queue page shows **The &lt;Arr&gt; queue is too long to read in full**, and the Overview page lists it at the top. Stuck downloads past the first 10,000 entries are not cleared. A download whose entries run past the end of the read also waits. Both are handled once the queue is shorter. Clear the Arr's queue backlog to bring it under the limit.
 
@@ -67,7 +75,7 @@ Chaptarr's SABnzbd client has two category fields: one for audiobooks and one fo
 Chaptarr categories always hand off as [symlinks](/v2/install/import-strategy/), so Chaptarr and your media server must see the mount.
 
 :::caution[Readarr is no longer supported]
-Readarr is abandoned upstream, so 2.x supports Chaptarr instead. Newer 2.x releases do not start while a Readarr instance is configured. Before you update, remove it under Settings > Automation > Arr instances (or from [`INFINIDYSK__ARR_INSTANCES`](/v2/reference/environment/#arr-instances-arr_instances-arr)), then add Chaptarr after the update. If you already updated, start the previous version to remove it, or set `INFINIDYSK__ARR_INSTANCES` to a list without it.
+Readarr is abandoned upstream, so 2.x supports Chaptarr instead. 2.x does not start while a Readarr instance is configured; only early pre-releases accepted one. Before you update, remove it under Settings > Automation > Arr instances (or from [`INFINIDYSK__ARR_INSTANCES`](/v2/reference/environment/#arr-instances-arr_instances-arr)), then add Chaptarr after the update. If you already updated, start the previous version to remove it, or set `INFINIDYSK__ARR_INSTANCES` to a list without it.
 
 The [upgrade from 1.x](/v2/upgrade/) does not carry Readarr instances over.
 :::

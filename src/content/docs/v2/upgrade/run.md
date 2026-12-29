@@ -35,7 +35,9 @@ Environment variables do not carry over. `ENABLE_API_DOCS=true` becomes `INFINID
 
 ### 1.x files left on disk
 
-2.x leaves your 1.x files (`db.sqlite*` and `blobs/`) untouched. After the upgrade, the Overview and System pages show an **infinidysk 1.x data** notice that measures how much disk space those files still use and warns if 2.x is still reading any staged 1.x repair data. Once you are happy with 2.x and no longer plan to roll back, you can delete those leftover files yourself.
+2.x leaves your 1.x files (`db.sqlite*` and `blobs/`) untouched. After the upgrade, the Overview and System pages show an **infinidysk 1.x data** notice that measures how much disk space those files still use. Once your library plays and you no longer plan to roll back, you can delete them yourself.
+
+Check the notice on the System page first, and delete only the paths it says 2.x no longer reads. Keep a path marked **Still in use** or **2.x uses this path; keep it**. For example, `blobs/` can hold a folder that 2.x uses, such as a backup folder you moved there.
 
 ### Existing STRM files and saved repairs
 

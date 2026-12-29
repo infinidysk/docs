@@ -23,7 +23,7 @@ Send the admin API key in an `X-Api-Key` header or as `Authorization: Bearer <ad
 
 A browser that is signed in to the web UI uses its session cookie instead.
 
-A request without a valid key gets `401`. Every error is JSON with an `error` text. An error about a setting also has `path`, the setting it is about, such as `mount.dir`.
+A request with neither a valid key nor a browser session gets `401`, unless [Sign-in](/v2/operate/reverse-proxy/#sign-in) lets that client in without a password. Always send the key from a script. Every error is JSON with an `error` text. An error about a setting also has `path`, the setting it is about, such as `mount.dir`.
 
 ## Example: add and remove NZBs
 
@@ -77,6 +77,8 @@ Removing files does not tell an Arr. If an Arr imported them, remove them in the
 
 ## Pin a file
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>
+
 [Enable the disk cache](/v2/operate/performance/#pin-a-file-for-local-playback) first. An app can pin upcoming files for seven days, then release each one after playback. The app chooses which files to pin.
 
 Use the `item_id` from `GET /api/v1/files` or resolve an exact file path. The resolver accepts a virtual path under `/content`, `/.ids` or `/completed-symlinks`, optionally prefixed with the configured mount directory. If the media server uses a different mount prefix, map it first. For a library symlink, use its target.
@@ -105,7 +107,7 @@ curl -fsS -H "X-Api-Key: $KEY" "$PIN" \
 curl -fsS -H "X-Api-Key: $KEY" "$BASE/api/v1/pins?source=$SOURCE&limit=50&offset=0"
 ```
 
-The states are `unpinned`, `queued`, `pinning`, `pinned` and `failed`. The list accepts optional `state` and `source` filters. Each entry shows all sources. The file's `expires_at` is the latest deadline in Unix milliseconds, or `null` when a source has no deadline. Check `reason` on failure.
+The states are `unpinned`, `queued`, `pinning`, `pinned` and `failed`. The list shows only files with a pin, so none of them is `unpinned`. It accepts optional `state` and `source` filters. Each entry shows all sources. The file's `expires_at` is the latest deadline in Unix milliseconds, or `null` when a source has no deadline. Check `reason` on failure.
 
 **Release this app's pin.** DELETE returns `204` even if this source has already expired.
 
@@ -116,6 +118,8 @@ curl -fsS -X DELETE -H "X-Api-Key: $KEY" "$PIN?source=$SOURCE"
 For a `409` response, inspect `code`. The values `cache_limit` and `disk_space` distinguish the configured limit from low volume space. Both include `required_bytes` and `available_bytes`. Other reasons include `disabled`, `needs_repair` and `placement`. For `503`, wait for the number of seconds in `Retry-After` before retrying.
 
 ## Notifications
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>
 
 Use `GET /api/v1/settings` to read `settings.notification_destinations` and the top-level `revision`. Saved credentials and addresses are masked. See [Notifications](/v2/operate/notifications/) for setup and [Notification destinations](/v2/reference/environment/#notification-destinations) for the fields.
 
@@ -156,11 +160,11 @@ For the SABnzbd API, open **SABnzbd API** at the top of the sidebar and paste th
 
 ## SABnzbd API
 
-The SABnzbd-compatible API at `/api` is for Sonarr, Radarr and other SAB clients. For custom scripts, the admin API under `/api/v1` is easier to use.
+The SABnzbd-compatible API at `/api`, and at `/sabnzbd/api` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>), is for Sonarr, Radarr and other SAB clients. For custom scripts, the admin API under `/api/v1` is easier to use.
 
 - **Version reported:** `4.5.1`.
 - **Auth:** `apikey` parameter (query or form) or `X-Api-Key` header, using the **API key** under Settings > Automation > Download client. `mode=version` needs no key.
-- **Supported modes:** `version`, `get_config`, `get_cats`, `status`, `fullstatus`, `addfile`, `addurl`, `queue` (`name=delete|pause|resume`), `history` (`name=delete`), `retry`, `pause`, `resume`, and `config` (`name=speedlimit`, accepted as a no-op). Any other mode answers `400`.
+- **Supported modes:** `version`, `get_config`, `get_cats`, `status`, `fullstatus`, `addfile`, `addurl`, `queue` (`name=delete|pause|resume`), `history` (`name=delete`), `retry`, `pause`, `resume`, `server_stats` and `warnings` (both <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>; `warnings` is always an empty list), and `config` (`name=speedlimit`, accepted as a no-op). Any other mode answers `400`.
 - **Job IDs and pause/resume:** `mode=pause` and `mode=resume` pause or resume the whole queue. Per-job `mode=queue&name=pause` and `mode=queue&name=resume` take comma-separated IDs in the `value` parameter (they do not read JSON `nzo_ids`). A JSON body with `{"nzo_ids": [...]}` is accepted alongside `value` for `mode=queue&name=delete`, `mode=history&name=delete` and `mode=retry`.
 - **Unread cleanup key:** `sab.unread_api_key` works only for `addurl` and for `queue` / `history` listings, and opts added downloads into [Remove unread downloads](/v2/operate/maintenance/#remove-unread-downloads).
 - **Format and units:** accepts `GET` and `POST` (query, form, multipart up to 256 MB, or JSON `nzo_ids` on the actions above), always responds in JSON regardless of `output`, and keeps SABnzbd's field units (`mb` is MiB).

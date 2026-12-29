@@ -37,6 +37,8 @@ The System page shows live disk cache usage, segment count, volume free space, h
 
 ## Pin a file for local playback
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>
+
 A pin keeps all the segments a file needs in the shared disk cache. Playback through the mount, WebDAV and STRM can use the same local data. You can keep a file indefinitely or pin it for a few days before you expect to play it.
 
 1. Enable **Disk cache** under Settings > Platform > Performance.
@@ -74,11 +76,15 @@ If infinidysk runs in a container with a tight memory limit:
 
 1. Switch the preset to **Low resources**.
 2. Keep **Disk cache** off unless you need it (or place it on local disk instead of a tmpfs).
-3. Optionally enable **Release unused memory when idle** (`idle-memory-trim`) under Settings > System > Experiments and restart. On Linux, it returns unused heap pages to the OS after 2 minutes without playback or other work while keeping the segment cache intact. The next stream may start slightly slower.
+3. Check the log for memory warnings <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>:
+   - `configured memory settings may cause out-of-memory kills`: the settings can use more than 85% of the container limit or of the host's memory. The warning names a preset that fits, when there is one. It appears at startup and when you save performance settings.
+   - `container memory pressure is high`: the memory of the programs in the container is above 85% of the limit now. File cache does not count, so Docker can show a higher number without this warning. Lower the read-ahead memory or the memory cache, or raise the limit.
+
+On Linux, infinidysk gives unused memory back to the system by itself after 2 minutes without playback or other work. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a> It keeps the segment cache. Before 2.2.0 this was the experiment `idle-memory-trim`; you can remove that name from your settings.
 
 ## Kernel FUSE tuning
 
 Under **Advanced settings** (restart required):
 
 - **Mount read-ahead (`performance.fuse_max_readahead_kb`, 128–65,536 KB):** raises the kernel's `read_ahead_kb` for the FUSE mount so sequential reads arrive in larger chunks. In rootful Docker, this requires `/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw`; see [Readahead volume](/v2/install/docker/#readahead-volume).
-- **Mount background requests (`performance.fuse_max_background`, 1–1,024):** sets the maximum concurrent asynchronous FUSE requests in flight (with a congestion threshold of three-quarters of that value). See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-below-the-configured-ones).
+- **Mount background requests (`performance.fuse_max_background`, 1–1,024):** sets the maximum concurrent asynchronous FUSE requests in flight (with a congestion threshold of three-quarters of that value). See [FUSE background limits](/v2/help/troubleshooting/#warning-fuse-background-limits-are-not-the-configured-ones).

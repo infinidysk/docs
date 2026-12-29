@@ -34,6 +34,7 @@ const v2Sidebar = [
 			{ label: 'Connect Arr instances', slug: 'v2/install/connect-arr' },
 			{ label: 'Connect your media server', slug: 'v2/install/media-servers' },
 			{ label: 'Choose an import strategy', slug: 'v2/install/import-strategy' },
+			{ label: 'Stremio via AIOStreams', slug: 'v2/install/stremio' },
 		],
 	},
 	{

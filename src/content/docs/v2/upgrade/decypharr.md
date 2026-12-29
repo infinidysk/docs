@@ -5,16 +5,16 @@ description: Check a Decypharr Usenet library, import completed files into infin
 
 Use this one-time import to move a **Decypharr 2.5–2.7.2 Usenet library that uses symlinks** to a fresh infinidysk 2.x install. Your Arr library stays in place. infinidysk reads the saved metadata and rewrites matching symlinks without downloading the whole library.
 
-:::caution[Check your build before switching]
-The importer was added after infinidysk 2.2.0. Use a [build](/v2/#image) that includes [Decypharr migration](https://github.com/infinidysk/infinidysk/pull/2213). Run the report below with the same image you plan to deploy. If it does not recognize `--from decypharr`, stop and choose a newer build.
-:::
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>
+
+Run the report below with the same image you plan to deploy.
 
 ## What carries over
 
 - Completed Usenet files with usable metadata, including plain files and supported stored archive members.
 - Providers, categories and supported Arr connections from `config.json`. Check any settings supplied only through Decypharr's environment variables. They are absent from the snapshot.
 
-The importer skips local downloads, compressed archive members, pending jobs and SAB history. This procedure covers symlinks. If you rely on [signed STRM links](https://github.com/infinidysk/infinidysk/pull/2222) or [encrypted stored RAR5 files](https://github.com/infinidysk/infinidysk/pull/2223), confirm your build includes that support before switching. Keep torrents and debrid accounts in Decypharr.
+The importer skips local downloads, compressed archive members, pending jobs and SAB history. This procedure covers symlinks, and [signed STRM links](#signed-strm-links) with a few more steps. Encrypted stored RAR5 files are supported too. Keep torrents and debrid accounts in Decypharr.
 
 Imported files have no original NZB for export, reprocessing or PAR2 repair. They start due for a health check. Arr ownership is matched again after the import.
 
@@ -72,7 +72,7 @@ Give infinidysk write access to the library folders so it can replace links. Mak
 
 Run `docker compose up -d infinidysk`. If a provider is unavailable, correct its connection settings and restart with the same snapshot, destination and import variable. The import resumes without duplicating committed files. If the source changed, restore the original snapshot or start over with a fresh destination.
 
-### If your build supports signed STRM links
+### Signed STRM links
 
 Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url_base` in the stopped snapshot. Check the startup report for imported signed links. Decypharr must have saved stable file IDs.
 
@@ -88,7 +88,7 @@ Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url
 4. Remove `INFINIDYSK_IMPORT_FROM` and the read-only `/source` volume from Compose. Keep the backup, library volumes and mount settings. Recreate the service with `docker compose up -d infinidysk`. Resume automation and trash removal only after checking the library.
 
 :::caution[Rollback has a deadline]
-Compatibility retires after a complete clean scan and seven days without use of the old links. Choosing **Stop accepting now** ends compatibility immediately. Both remove the mappings needed for automatic rollback. Keep your backup for exact restoration.
+Compatibility retires after a complete clean scan and seven days without use of the old links. Choosing **Stop accepting now** ends compatibility immediately. Symlinks and signed STRM links retire separately, and automatic rollback ends for each one when it retires. Keep your backup for exact restoration.
 :::
 
 ## Roll back to Decypharr
