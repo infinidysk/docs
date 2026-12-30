@@ -12,6 +12,22 @@ environment:
 
 Forced values show in the UI but are not written back to the database. [Environment variables](/v2/reference/environment/) lists every setting, its variable name and the startup variables.
 
+## Find a setting
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">since 2.5.0</a>
+
+Choose **Search settings** above the list of categories, or press Ctrl+K (⌘K on a Mac) anywhere in Settings. Type what you are looking for:
+
+- the name of the setting, or a word from its description;
+- its key, as in the tables below, such as `queue.nzb_retention_days`;
+- an everyday word. For example, "retention" finds how long history and unused NZBs are kept.
+
+Choosing a result opens its category, opens **Advanced settings** if the setting is in there, and marks the setting. It changes nothing.
+
+The address in your browser is then a link to that setting, such as `/settings/imports#queue-retention`. You can bookmark it. When you help someone, the part from `/settings` on works on their server too.
+
+The fields of a provider, an Arr instance or a notification are not separate results. Searching for one, such as "pipeline depth", opens the category it belongs to.
+
 ## Useful settings
 
 ### Platform
