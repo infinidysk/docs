@@ -28,6 +28,8 @@ Press **Test** in the Arr, then save. To check the whole path, send one download
 
 Add each Arr under Settings > Automation > Arr instances with its URL and API key. Choose the type for each instance. Use **HolyArrs** for both of its compatibility APIs. See [HolyArrs setup](#holyarrs) before adding it.
 
+Use the final server URL. If you change the server address or path, enter the API key again. infinidysk follows redirects within the same origin. It also accepts an upgrade from HTTP to HTTPS on the same host using the default ports.
+
 infinidysk then finds out which categories each Arr owns by reading its download clients. You do not map categories by hand. The instance shows what was found.
 
 For Arrs with full queue and library support, infinidysk 2.x does the following.
@@ -78,6 +80,8 @@ When another Arr releases a shared download, infinidysk keeps the file if HolyAr
 ### Daily library reconciliation
 
 Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
+
+If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Use **Remove unlinked files** to check for it.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
