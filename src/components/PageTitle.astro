@@ -26,6 +26,13 @@ const preselect = `(() => {
 	{version && <Badge text={version} variant={version === '2.x' ? 'success' : 'note'} class="version-badge" />}
 </h1>
 {
+	version === '1.x' && (
+		<p class="version-note" data-pagefind-ignore>
+			1.x gets bug fixes only. For a new install, use <a href="/v2/">2.x</a>.
+		</p>
+	)
+}
+{
 	showActions && (
 		<div class="page-actions-fallback">
 			<PageActions />
@@ -45,6 +52,14 @@ const preselect = `(() => {
 	h1 :global(.version-badge) {
 		vertical-align: middle;
 		margin-inline-start: 0.5rem;
+	}
+	.version-note {
+		margin-top: 0.5rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.version-note a {
+		color: var(--sl-color-text-accent);
 	}
 	.page-actions-fallback {
 		margin-top: 1rem;

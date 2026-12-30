@@ -1,5 +1,6 @@
 ---
 title: "Media servers"
+next: { label: Backups and upgrades, link: /v1/guides/backups-upgrades/ }
 ---
 ## Plex
 

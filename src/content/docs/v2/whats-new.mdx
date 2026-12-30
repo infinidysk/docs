@@ -6,7 +6,11 @@ description: How infinidysk 2.x differs from 1.x, which 1.x features are not in 
 import VersionDiff from '../../../components/VersionDiff.astro';
 import Performance from '../../../components/Performance.astro';
 
-Both versions speak the same SABnzbd API and serve the same WebDAV paths, so Arrs and media servers see no difference.
+2.x keeps the SABnzbd API and the main WebDAV paths of 1.x. Three things can need a change:
+
+- Apps that used the internal port 8080 of 1.x. 2.x serves everything on [one port](/v2/reference/paths/#port).
+- A self-built 1.x image with a [sub-path](/v1/configuration/url-base/) (`NZBDAV_URL_BASE`). 2.x works only at the root of its own [host name](/v2/operate/reverse-proxy/).
+- Apps that delete files over WebDAV. 2.x refuses that by default. You can [allow it for some downloads](/v2/operate/webdav/#delete-downloads-from-a-file-manager).
 
 ## Feature comparison
 
