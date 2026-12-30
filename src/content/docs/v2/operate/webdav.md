@@ -27,20 +27,19 @@ Changing the Download key does not revoke `.strm` files.
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
 
-By default no client can delete media. The experiment **Delete downloads from file managers** (`client-delete`) lets WebDAV and mount clients delete downloads under `/content`. Turn it on under Settings > System > Experiments, then restart.
+By default, file managers cannot delete downloads under `/content`. To change this, open **Settings > Platform > WebDAV > Advanced settings**, turn on **Allow deletions** and save. Restart infinidysk to apply the change. Turning it off also needs a restart.
+
+The same switch controls WebDAV and the built-in FUSE mount. Older releases call it **Delete downloads from file managers** under **Settings > System > Experiments**. If you already enabled the `client-delete` experiment, your choice carries over on upgrade.
 
 :::caution
 A delete is permanent and there is no confirmation. Anyone who can write to the mount or knows the WebDAV login can delete these downloads.
 :::
 
-It works only for downloads in categories no Arr uses. When an Arr's download client has no category or uses the default one, infinidysk refuses every delete. It also refuses to delete:
+You can delete downloads only in categories no Arr uses. Category folders, downloads an Arr imported and files open in a player stay protected.
 
-- a category folder;
-- anything in a category an Arr uses;
-- a download an Arr imported;
-- a file that is open in a player.
+infinidysk refuses all file manager deletes if it cannot check which categories an Arr uses. The same protection applies when an Arr's download client has no category or uses the default one.
 
-Deleting a whole download folder also removes its entry from the download history.
+Deleting a whole download folder also removes its entry from the download history. Deleting individual files keeps the folder and its history entry, even after the last file is gone.
 
 ## Without FUSE
 

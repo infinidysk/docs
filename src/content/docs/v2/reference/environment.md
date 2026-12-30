@@ -145,6 +145,7 @@ The admin account is not a setting. Create it in the UI, or with `INFINIDYSK_ADM
 | `webdav.user` | `admin` | Text, not empty. |
 | `webdav.password` | generated | Text. |
 | `webdav.download_key` | generated | Text. The `downloadKey` that `/view` links must carry. |
+| `webdav.client_delete` | `false` | Allow [permanent deletes from file managers](/v2/operate/webdav/#delete-downloads-from-a-file-manager) over WebDAV and the built-in FUSE mount in categories no Arr uses. Read at startup. |
 
 ### Remote rclone mount (`rclone_rc`)
 
@@ -382,7 +383,8 @@ Current experiments, which may be removed or become defaults in any release:
 | `win-floor` | Files posted in articles of 2.1 MB or more may keep two articles per connection in flight. |
 | `weight-large` | Articles of 2.1 MB or more count as a full connection's pipeline. |
 | `par2-bucket` | Lets you keep PAR2 repairs in your own S3-compatible storage. See [PAR2 repair bucket](/v2/operate/repair-bucket/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
-| `client-delete` | Lets WebDAV and mount clients delete downloads in categories no Arr uses. See [Delete downloads from a file manager](/v2/operate/webdav/#delete-downloads-from-a-file-manager). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a> |
+
+The former `client-delete` experiment is now `webdav.client_delete`. The old name in `INFINIDYSK_EXPERIMENTS` or `INFINIDYSK__EXPERIMENTS` still turns it on and locks the switch. To migrate, remove the name from the list and set `INFINIDYSK__WEBDAV__CLIENT_DELETE=true`. Set it to `false` to deny deletes even if the old name remains. If you set the whole `INFINIDYSK__WEBDAV` object, put `client_delete` in that object instead.
 
 The experiment `idle-memory-trim` is gone. Since 2.2.0, infinidysk always gives unused memory back on Linux.
 
