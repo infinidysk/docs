@@ -20,7 +20,7 @@ Categories owned by a music or book Arr (Lidarr and Chaptarr) always hand off as
 
 STRM needs a [public URL](/v2/operate/reverse-proxy/#public-url) that your media server can reach, because every `.strm` file points to it.
 
-### Shared group permissions
+## Shared group permissions
 
 When infinidysk and the Arr run as different users, use a trusted shared numeric group and set the infinidysk service umask to `0002` or `0007`. Choose `0007` to grant the group write access while keeping other users out (`UMask=0007` in a systemd service). If new handoffs already have the shared group, no setgid change is needed. Otherwise, make the parent directory group-owned by the shared group and set its setgid bit so new children inherit that group. Apply this to existing category directories too if new jobs below them would otherwise get the wrong group. Setgid controls group inheritance, not write access.
 

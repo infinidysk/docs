@@ -134,6 +134,7 @@ export default defineConfig({
 				SiteTitle: './src/components/SiteTitle.astro',
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				Search: './src/components/Search.astro',
 				TableOfContents: './src/components/TableOfContents.astro',
 				Footer: './src/components/Footer.astro',
 			},
