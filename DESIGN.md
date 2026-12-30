@@ -110,6 +110,7 @@ Text reaches 4.5:1; diagram marks, outlines and large text reach 3:1, in both th
 
 - Starlight's shell: the header and sidebar, a content column and the "On this page" column. The two versions are sidebar topics (`starlight-sidebar-topics`); the topic badge says which one is current.
 - The h1 badge (1.x, 2.x) shows only below `50rem`, where the sidebar is hidden. It uses the same variant as the topic badge: `note` for 1.x, `success` for 2.x.
+- Every 1.x page has one muted line under the h1 that says 1.x gets bug fixes only and links to 2.x. Do not repeat it in the page text.
 - Every page works at 360px with no page-level horizontal scroll; tables scroll inside themselves.
 
 ## Elevation & Depth

@@ -3,7 +3,7 @@ title: infinidysk 1.x
 description: Docs for infinidysk 1.x (formerly NzbDAV), the stable C# release. Install, configure and run the WebDAV server, SABnzbd-compatible API and rclone mount.
 ---
 
-import { Aside, CardGrid, LinkButton, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+import { CardGrid, LinkButton, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import overview from '../../../assets/overview.png';
 import HowItWorks from '../../../components/HowItWorks.astro';
@@ -20,10 +20,6 @@ import HowItWorks from '../../../components/HowItWorks.astro';
 infinidysk (formerly [NzbDAV](/v1/community/renaming-to-infinidysk/)) is a **WebDAV server** that mounts NZB documents as a browsable virtual filesystem. Content streams on demand from your Usenet provider. A **SABnzbd-compatible API** lets Sonarr and Radarr use it as a download client, so you can build a large media library without storing full files on disk.
 
 <Image src={overview} alt="infinidysk 1.x overview dashboard showing throughput, provider activity and active streams" class="screenshot" loading="eager" />
-
-<Aside type="note" title="Bug fixes only">
-1.x gets bug fixes only. New features go into 2.x, the current release. See [What's new in 2.x](/v2/whats-new/).
-</Aside>
 
 ## How it works
 

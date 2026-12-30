@@ -1,5 +1,6 @@
 ---
 title: "Backups and upgrades"
+prev: { label: Media servers, link: /v1/guides/media-servers/ }
 ---
 ## In-app backup and restore {#in-app-backup-restore}
 

@@ -13,6 +13,8 @@ export const collections = {
 				changelog: 'https://raw.githubusercontent.com/infinidysk/infinidysk/main/CHANGELOG.md',
 				title: 'Changelog',
 				pageSize: 20,
+				// Release notes would be more than half of the search index and rank above the guides.
+				pagefind: false,
 				// A custom process gets the raw heading, so return the bare version (the date is still parsed).
 				process: ({ title }) => {
 					const version = /^v?(\d+\.\d+\.\d+\S*)/.exec(title)?.[1];
@@ -25,6 +27,7 @@ export const collections = {
 				changelog: 'https://raw.githubusercontent.com/infinidysk/infinidysk/v1/CHANGELOG.md',
 				title: 'Changelog',
 				pageSize: 20,
+				pagefind: false,
 				// Pre-1.0 entries predate the project and reference other projects.
 				process: ({ title }) => {
 					const version = /^v?(\d+\.\d+\.\d+\S*)/.exec(title)?.[1];

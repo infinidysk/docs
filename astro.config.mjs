@@ -129,6 +129,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: socialCard } },
 			],
+			routeMiddleware: './src/routeData.ts',
 			components: {
 				SiteTitle: './src/components/SiteTitle.astro',
 				Hero: './src/components/Hero.astro',
@@ -202,6 +203,7 @@ function v1Sidebar() {
 		{
 			label: 'Upgrade and migrate',
 			items: [
+				{ label: 'Upgrade to 2.x', link: '/v2/upgrade/' },
 				{ label: 'Backups and upgrades', slug: 'v1/guides/backups-upgrades' },
 				{ label: 'Migrate from nzbdav-dev', slug: 'v1/getting-started/migration' },
 				{ label: 'Migrate from AltMount', slug: 'v1/guides/altmount-migration' },
