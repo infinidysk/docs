@@ -14,27 +14,39 @@ Forced values show in the UI but are not written back to the database. [Environm
 
 ## Useful settings
 
-| Setting | What it does |
-|---------|--------------|
-| Mount directory<br/>`mount.dir` | Settings > Platform > Mount. `/mnt/infinidysk` by default. Read at startup. |
-| Built-in FUSE mount<br/>`mount.fuse` | Settings > Platform > Mount. On by default. Turn it off if you only use WebDAV. Read at startup. |
-| Disable file timestamps<br/>`mount.epoch_times` | Settings > Platform > Mount. For libraries moved off an rclone mount that used `--no-modtime`; see [Move off rclone](/v2/upgrade/rclone/). Read at startup. |
-| Notify rclone of directory changes<br/>`rclone_rc.enabled` | Settings > Platform > WebDAV > Remote rclone mount. Off by default. Tells an rclone mount of the WebDAV root which folders changed; see [Tell rclone about changes](/v2/operate/webdav/#tell-rclone-about-changes). Read at startup. |
-| Performance preset<br/>`performance.preset` | Settings > Platform > Performance. Read-ahead, memory cache and optional disk cache; see [Performance and caching](/v2/operate/performance/). |
-| Download speed limit<br/>`network.download_limit_mb_per_s` | Settings > Platform > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. See [Performance and caching](/v2/operate/performance/#download-speed-limit). |
-| Provider proxy<br/>`network.provider_proxy` | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. Off by default. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
-| Import strategy<br/>`imports.strategy` | Settings > Automation > Library. `symlinks` or `strm`; see [Choose an import strategy](/v2/install/import-strategy/). |
-| Library folders<br/>`imports.library_dirs` | Settings > Automation > Library. See [Library folders](/v2/operate/library-folders/). |
-| Notifications<br/>`notification_destinations` | Settings > Automation > Notifications. Choose where to send import, file health and provider alerts. No destinations by default. See [Notifications](/v2/operate/notifications/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
-| Imports at once<br/>`queue.concurrency` | Settings > Automation > Imports. 1–10, default 2. |
-| Import sample size<br/>`health.import_check_percent` | Settings > Automation > Imports. Articles checked before an import completes, 5–100%, default 5. Below 100%, the [number of articles is also limited](/v2/how-it-works/import-pipeline/#how-much-an-import-checks). Independent of the health sample. At 100%, the import also performs the first health check. |
-| Verify article offsets<br/>`queue.verify_article_offsets` | Settings > Automation > Imports. Off by default. Reads whole files before an import completes; see [Verify article offsets](/v2/how-it-works/import-pipeline/#verify-article-offsets). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
-| Keep unused NZBs<br/>`queue.nzb_retention_days` | Settings > Automation > Imports. Days an unused NZB is kept, default 30. |
-| Public URL<br/>`network.public_url` | Settings > System > Network. The address Arrs and media servers use; see [Reverse proxy](/v2/operate/reverse-proxy/#public-url). |
-| Trusted proxies<br/>`network.trusted_proxies` | Settings > System > Network. Proxies whose `X-Forwarded-For` header is trusted. |
-| Check for new versions<br/>`update.check` | Settings > System > Network. On by default. Looks for a new release once an hour; see [Update infinidysk](/v2/operate/updates/#turn-the-check-off). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
-| Single sign-on<br/>`auth.oidc` | Settings > System > Access > Single sign-on. Sign in to the UI through an OIDC provider; see [Single sign-on](/v2/operate/sso/). |
-| Password sign-in<br/>`auth.local_login` | Settings > System > Access > Single sign-on. Turn off to allow only SSO. |
-| Prometheus metrics<br/>`metrics.prometheus` | Settings > System > Access. Serves `/metrics` behind the admin API key; see [Prometheus metrics](/v2/operate/prometheus/). |
+### Platform
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Mount directory<br/>`mount.dir` | `/mnt/infinidysk` | Settings > Platform > Mount. Where the library is mounted. Read at startup. |
+| Built-in FUSE mount<br/>`mount.fuse` | On | Settings > Platform > Mount. Turn it off if you only use WebDAV. Read at startup. |
+| Disable file timestamps<br/>`mount.epoch_times` | Off | Settings > Platform > Mount. For libraries moved off an rclone mount that used `--no-modtime`; see [Move off rclone](/v2/upgrade/rclone/). Read at startup. |
+| Notify rclone of directory changes<br/>`rclone_rc.enabled` | Off | Settings > Platform > WebDAV > Remote rclone mount. Tells an rclone mount of the WebDAV root which folders changed; see [Tell rclone about changes](/v2/operate/webdav/#tell-rclone-about-changes). Read at startup. |
+| Performance preset<br/>`performance.preset` | Balanced | Settings > Platform > Performance. Read-ahead, memory cache and optional disk cache; see [Performance and caching](/v2/operate/performance/). |
+| Download speed limit<br/>`network.download_limit_mb_per_s` | No limit | Settings > Platform > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. See [Performance and caching](/v2/operate/performance/#download-speed-limit). |
+| Provider proxy<br/>`network.provider_proxy` | Off | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+
+### Automation
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Import strategy<br/>`imports.strategy` | Symlinks | Settings > Automation > Library. `symlinks` or `strm`; see [Choose an import strategy](/v2/install/import-strategy/). |
+| Library folders<br/>`imports.library_dirs` | None | Settings > Automation > Library. See [Library folders](/v2/operate/library-folders/). |
+| Notifications<br/>`notification_destinations` | None | Settings > Automation > Notifications. Choose where to send import, file health and provider alerts. See [Notifications](/v2/operate/notifications/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
+| Imports at once<br/>`queue.concurrency` | 2 | Settings > Automation > Imports. 1–10. |
+| Import sample size<br/>`health.import_check_percent` | 5% | Settings > Automation > Imports. Articles checked before an import completes, 5–100%. Below 100%, the [number of articles is also limited](/v2/how-it-works/import-pipeline/#how-much-an-import-checks). Independent of the health sample. At 100%, the import also performs the first health check. |
+| Verify article offsets<br/>`queue.verify_article_offsets` | Off | Settings > Automation > Imports. Reads whole files before an import completes; see [Verify article offsets](/v2/how-it-works/import-pipeline/#verify-article-offsets). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
+| Keep unused NZBs<br/>`queue.nzb_retention_days` | 30 days | Settings > Automation > Imports. Days an unused NZB is kept. |
+
+### System
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Public URL<br/>`network.public_url` | Empty | Settings > System > Network. The address Arrs and media servers use; see [Reverse proxy](/v2/operate/reverse-proxy/#public-url). |
+| Trusted proxies<br/>`network.trusted_proxies` | Local and private addresses | Settings > System > Network. Proxies whose `X-Forwarded-For` header is trusted. |
+| Check for new versions<br/>`update.check` | On | Settings > System > Network. Looks for a new release once an hour; see [Update infinidysk](/v2/operate/updates/#turn-the-check-off). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| Single sign-on<br/>`auth.oidc` | Off | Settings > System > Access > Single sign-on. Sign in to the UI through an OIDC provider; see [Single sign-on](/v2/operate/sso/). |
+| Password sign-in<br/>`auth.local_login` | On | Settings > System > Access > Single sign-on. Turn off to allow only SSO. |
+| Prometheus metrics<br/>`metrics.prometheus` | Off | Settings > System > Access. Serves `/metrics` behind the admin API key; see [Prometheus metrics](/v2/operate/prometheus/). |
 
 Health settings are listed in [Health checks and repair](/v2/how-it-works/health/#settings). UI theme and language preferences are per-browser in the sidebar Account menu; see [Web UI, Explorer and playback tester](/v2/operate/ui/#theme-and-language).

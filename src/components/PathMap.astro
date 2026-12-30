@@ -20,7 +20,7 @@ const symlinks: Row[] = [
 	{ name: 'content/', depth: 1, role: 'never', note: 'Downloads by category and job. Not a root folder, not a library.' },
 	{ name: 'completed-symlinks/', depth: 1, role: 'handoff', note: 'Finished jobs wait here. infinidysk sends the Arr the path of each job folder.' },
 	{ name: '.ids/', depth: 1, role: 'source', note: 'Every library symlink points into here.' },
-	{ name: 'nzbs/', depth: 1 },
+	{ name: 'nzbs/', depth: 1, note: 'Queued NZBs, by category. Your Arrs and media server do not need it.' },
 	{ name: '/data/media/', depth: 0, role: 'library', note: 'A normal folder on disk, outside the mount.' },
 	{ name: 'tv/', depth: 1, role: 'library', note: 'Sonarr root folder and media server TV library.' },
 	{ name: 'movies/', depth: 1, role: 'library', note: 'Radarr root folder and media server movie library.' },

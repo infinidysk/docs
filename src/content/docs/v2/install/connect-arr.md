@@ -11,14 +11,18 @@ In each Arr, add a **SABnzbd** download client:
 
 | Field | Value |
 |-------|-------|
-| Host | `infinidysk` (the container name) |
-| Port | `3000` |
+| Host | `infinidysk` (the container name) when the Arr is on the same Docker network. Otherwise the address of the Docker host. |
+| Port | `3000` on the same Docker network. Otherwise the host port in your Compose file, also `3000` in the [example](/v2/install/docker/#compose-file). |
 | API key | The **API key** field under Settings > Automation > Download client. Not the unread cleanup key, which is for streaming clients. |
 | Category | One of the **Categories** under Settings > Automation > Download client, for example `tv` or `movies` |
 
 The download client has no path field. infinidysk tells the Arr where each completed download is: in the mount with symlinks, in the STRM folder with STRM. The Arr must see that folder. The same path as in infinidysk is simplest; otherwise add a Remote Path Mapping. See [Which path goes where](/v2/install/paths/#when-paths-cannot-match).
 
-Set the Arr's root folder to a normal folder, for example `/data/media/tv`, never a folder in the mount. See [Which path goes where](/v2/install/paths/).
+:::caution[Do not use the mount as a root folder]
+Set the Arr's root folder to a normal folder, for example `/data/media/tv`, never a folder in the mount. The mount is read-only for the Arrs, so imports fail there. See [Which path goes where](/v2/install/paths/).
+:::
+
+Press **Test** in the Arr, then save. To check the whole path, send one download from the Arr. It shows on the **Queue** page in infinidysk, and the Arr imports it when it is done.
 
 ## Add the Arr to infinidysk
 

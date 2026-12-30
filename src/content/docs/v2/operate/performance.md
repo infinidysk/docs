@@ -9,11 +9,11 @@ Performance settings live under Settings > Platform > Performance. The top of th
 
 Pick a preset first, then override individual controls only if you need to. Every override can be reset back to the preset with **Reset to &lt;Preset&gt;**.
 
-| Preset | Read-ahead per file | Read-ahead memory (all files) | Memory cache | FUSE readahead | FUSE background | Best for |
-|--------|---------------------|-------------------------------|--------------|----------------|-----------------|----------|
-| **Balanced** (default) | 60 MB | 600 MB | 600 MB | 5,000 KB | 256 (64 before 2.4.0) | Most Docker and Linux hosts with 2 GB+ free RAM. |
-| **Max playback** | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. |
-| **Low resources** | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 | Memory-constrained containers, small VPSes or single-stream setups. |
+| Preset | Best for | Read-ahead per file | Read-ahead memory (all files) | Memory cache | FUSE readahead | FUSE background |
+|--------|----------|---------------------|-------------------------------|--------------|----------------|-----------------|
+| **Balanced** (default) | Most Docker and Linux hosts with 2 GB+ free RAM. | 60 MB | 600 MB | 600 MB | 5,000 KB | 256 (64 before 2.4.0) |
+| **Max playback** | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 |
+| **Low resources** | Memory-constrained containers, small VPSes or single-stream setups. | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 |
 
 Changes to **Read-ahead memory, all files**, **Mount read-ahead** and **Mount background requests** apply after a restart. Everything else applies immediately.
 
