@@ -88,7 +88,7 @@ Starlight reads its own variables. `custom.css` sets them from the app tokens:
 
 - Starlight names do not match their colors here: `purple` holds the success green and `orange` the warning amber, so that the tip and caution asides follow the app's status colors.
 - Status colors only report state: a "Latest" badge, a danger aside, a "Do not use" role. Categories take the data colors (`chart-playback`, `chart-imports`, `accent`), never `success` or `warning`.
-- No color literals outside the two theme blocks at the top of `custom.css`. Opacity and `color-mix()` on a variable are fine.
+- No color literals outside the two theme blocks at the top of `custom.css`. Opacity and `color-mix()` on a variable are fine. The one exception is `@media (forced-colors: active)`, where the diagrams and the copy icon use system colors, because high contrast mode removes their fills.
 - No gradients, no colored section backgrounds and no second accent. The banner sits on the shell color with a hairline, not on a colored band.
 
 ### Contrast
@@ -102,14 +102,16 @@ Text reaches 4.5:1; diagram marks, outlines and large text reach 3:1, in both th
 
 - Geist Variable for text and Geist Mono Variable for code, paths, image names and versions, self-hosted through `@fontsource-variable`.
 - Body text is Starlight's 16px reading size, not the app's 14px.
-- Weights: headings, the hero title, the site title and the version numbers on the homepage use 600, the weight Starlight's heading scale is drawn for. Everything else uses 400, or 500 for labels, link calls to action and diagram node names. No 700.
+- Weights: headings, the hero title, the site title and the version numbers on the homepage use 600, the weight Starlight's heading scale is drawn for. Bold text and table headers use 600 too. Everything else uses 400, or 500 for labels, badges, link calls to action and diagram node names. No 700.
 - Headings and the hero title use `text-wrap: balance`.
-- Homepage paragraphs stop at `40rem` and small text (captions, the benchmark method) at `32rem`, about 80 characters. Paragraphs use `text-wrap: pretty`.
+- Paragraphs and lists stop at `40rem` and small text (captions, the benchmark method) at `32rem`, about 80 characters. Homepage paragraphs use `text-wrap: pretty`. Code, tables and diagrams use the full column.
 
 ## Layout
 
 - Starlight's shell: the header and sidebar, a content column and the "On this page" column. The two versions are sidebar topics (`starlight-sidebar-topics`); the topic badge says which one is current.
-- The h1 badge (1.x, 2.x) shows only below `50rem`, where the sidebar is hidden. It uses the same variant as the topic badge: `note` for 1.x, `success` for 2.x.
+- The h1 badge (1.x, 2.x) shows only below `50rem`, where the sidebar is hidden. It uses the same variant as the topic badge: `note` for 1.x, `success` for 2.x. It stays on the same line as the last word of the title.
+- The page actions (copy and open as Markdown) are under "On this page" from `72rem`, and at the end of the page below that. They never sit between the title and the text.
+- With a touch screen, the sidebar links, the search and menu buttons and the page actions are at least 44px high.
 - Every 1.x page has one muted line under the h1 that says 1.x gets bug fixes only and links to 2.x. Do not repeat it in the page text.
 - Every page works at 360px with no page-level horizontal scroll; tables scroll inside themselves.
 
@@ -134,7 +136,9 @@ No one-sided borders or stripes on rounded boxes. Use a full border, a tint or a
 ## Components
 
 - **Asides:** Starlight asides with a 1px border. Note, tip, caution and danger take the accent, success, warning and destructive colors.
-- **Badges:** Starlight `Badge`. `since` badges link a setting to its release and use mono, `gray-6` on `gray-2`.
+- **Badges:** Starlight `Badge`, always a pill. "Latest" is `success` everywhere. `since` badges link a setting to its release and use mono, `gray-6` on `gray-2`.
+- **Code blocks:** the copy button is always visible and opaque.
+- **Search:** an empty search and a search without results show links to the common pages of the reader's version and to Discord. The version filter takes one version at a time.
 - **Homepage:** the install and upgrade actions sit beside a playback demo. The three setup steps link to their guides. Show the full theme-matched dashboard below the steps, including its navigation sidebar. Pair the Rust libraries with the benchmarks. Each crate has a panel with a copyable Cargo command and links to GitHub and crates.io. Keep the full feature comparison in the 2.x guide.
 - **Playback demo:** use the same cell patterns as the seek strip. Outline the current segment. Start paused, support keyboard seeking and show a static example without JavaScript.
 - **Version cards (homepage):** the whole card is the link. The border turns `accent` on hover; focus is a 2px accent outline.

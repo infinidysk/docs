@@ -103,6 +103,33 @@
 	text-wrap: pretty;
 }
 
+/* About 80 characters. Code, tables and diagrams keep the full column. */
+.sl-markdown-content > p,
+.sl-markdown-content > :is(ul, ol):not(.not-content, :has(pre, table)),
+.sl-markdown-content > :is(ul, ol):not(.not-content) li > p {
+	max-width: 40rem;
+}
+
+.sl-markdown-content :is(strong, b, th) {
+	font-weight: 600;
+}
+
+.sl-markdown-content details:not(:where(.not-content *)) {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: var(--radius-lg);
+}
+
+/* Always visible, not only on hover, and opaque so long lines do not show through. */
+.sl-markdown-content .expressive-code .copy button {
+	opacity: 1;
+}
+
+/* One version at a time. With both ticked, Pagefind looks for pages that are in 1.x and 2.x, and finds none. */
+.pagefind-ui__filter-group:has(:checked) .pagefind-ui__filter-value:not(:has(:checked)) {
+	display: none;
+}
+
 .starlight-aside {
 	border: 1px solid var(--sl-color-asides-border);
 	border-radius: var(--radius-lg);
@@ -175,7 +202,20 @@
 }
 
 .sl-badge {
+	border-radius: 999px;
 	font-family: var(--sl-font);
+	font-weight: 500;
+}
+
+/* The changelog plugin shows "Latest" as a note; the sidebar shows it as a success. */
+.sl-markdown-content h2 > .sl-badge.note {
+	--sl-color-bg-badge: var(--sl-badge-success-bg);
+	--sl-color-border-badge: var(--sl-badge-success-border);
+	--sl-color-text-badge: var(--sl-badge-success-text);
+}
+
+.pagination-links a {
+	box-shadow: none;
 }
 
 .sl-link-card:hover {
@@ -728,7 +768,6 @@ p.perf-method {
 }
 
 .version-diff {
-	display: table;
 	width: 100%;
 }
 
@@ -746,11 +785,6 @@ p.perf-method {
 
 .version-diff .missing {
 	color: var(--sl-color-gray-3);
-}
-
-/* Keep long keys and paths from widening tables on phones. */
-.sl-markdown-content td code {
-	overflow-wrap: anywhere;
 }
 
 .perf {
@@ -968,5 +1002,63 @@ p.perf-method {
 @media (min-width: 50rem) {
 	.path-map-note {
 		flex-basis: auto;
+	}
+}
+
+/* Fingers need more room than a mouse pointer. */
+@media (pointer: coarse) {
+	:root {
+		--sl-menu-button-size: 2.75rem;
+	}
+
+	.sl-menu-button {
+		padding: 0.875rem;
+	}
+
+	site-search button[data-open-modal] {
+		justify-content: center;
+		min-width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.sidebar-content :is(a, summary),
+	.page-actions-end .toc-action {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+}
+
+/* High contrast mode removes backgrounds, and the diagrams are drawn with them. */
+@media (forced-colors: active) {
+	.how-cell,
+	.perf-track,
+	.perf-bar,
+	.perf-range {
+		--sl-color-accent: Highlight;
+		--sl-color-gray-3: CanvasText;
+		--sl-color-gray-6: Canvas;
+		forced-color-adjust: none;
+	}
+
+	.pipe-seg {
+		color: HighlightText;
+	}
+
+	.expressive-code .copy button::after {
+		background-color: ButtonText;
+		forced-color-adjust: none;
+	}
+
+	.perf-row {
+		--bar: CanvasText;
+	}
+
+	.perf-row.is-next {
+		--bar: Highlight;
+	}
+
+	.perf-track {
+		outline: 1px solid CanvasText;
 	}
 }

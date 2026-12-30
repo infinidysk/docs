@@ -1,0 +1,79 @@
+---
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+
+const v1 = Astro.locals.starlightRoute.id.split('/')[0] === 'v1';
+const pages = v1
+	? [
+			['Run with Docker', '/v1/getting-started/docker/'],
+			['Connect Arr instances', '/v1/getting-started/connect-arr/'],
+			['Upgrade to 2.x', '/v2/upgrade/'],
+			['Troubleshooting', '/v1/guides/troubleshooting/'],
+		]
+	: [
+			['Run with Docker', '/v2/install/docker/'],
+			['Connect Arr instances', '/v2/install/connect-arr/'],
+			['Upgrade from 1.x', '/v2/upgrade/'],
+			['Troubleshooting', '/v2/help/troubleshooting/'],
+		];
+---
+
+<DefaultSearch {...Astro.props} />
+<template id="search-extras">
+	<div class="search-help">
+		<p class="search-untick" hidden>Untick the version to search 1.x and 2.x.</p>
+		<p>Common pages</p>
+		<ul>
+			{pages.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+			<li><a href="https://discord.gg/DAya7W6QMa">Ask on Discord</a></li>
+		</ul>
+	</div>
+	<p class="sr-only" role="status"></p>
+</template>
+
+<script>
+	// Pagefind shows an empty dialog, no next step after "No results", and counts that are not announced.
+	const frame = document.querySelector('site-search .dialog-frame');
+	const search = frame?.querySelector('#starlight__search');
+	const extras = document.querySelector<HTMLTemplateElement>('#search-extras');
+	if (frame && search && extras) {
+		frame.append(extras.content);
+		const help = frame.querySelector<HTMLElement>('.search-help')!;
+		const untick = frame.querySelector<HTMLElement>('.search-untick')!;
+		const status = frame.querySelector('[role="status"]')!;
+		let timer: number | undefined;
+		// Results leave the page on every keystroke, so wait until they settle.
+		new MutationObserver(() => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				const open = search.querySelector('.pagefind-ui__drawer:not(.pagefind-ui__hidden)');
+				const message = open?.querySelector('.pagefind-ui__message')?.textContent?.trim() ?? '';
+				help.hidden = !!open?.querySelector('.pagefind-ui__result');
+				untick.hidden = !message || !search.querySelector('.pagefind-ui__filter-checkbox:checked');
+				if (status.textContent !== message) status.textContent = message;
+			}, 400);
+		}).observe(search, { childList: true, subtree: true, characterData: true, attributeFilter: ['class'] });
+	}
+</script>
+
+<style>
+	.search-help {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.search-help ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		margin-top: 0.25rem;
+		padding: 0;
+		list-style: none;
+	}
+	.search-help a {
+		display: inline-block;
+		padding-block: 0.25rem;
+		color: var(--sl-color-text-accent);
+	}
+	.search-untick {
+		margin-bottom: 0.75rem;
+	}
+</style>

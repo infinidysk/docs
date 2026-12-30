@@ -97,7 +97,7 @@ jobs:
 
       - name: Keep previews out of search engines
         run: |
-          printf '/*\n  X-Robots-Tag: noindex\n' > site/_headers
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> site/_headers
 
       - name: Deploy Preview
         id: preview

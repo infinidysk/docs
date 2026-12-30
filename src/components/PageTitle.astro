@@ -1,12 +1,11 @@
 ---
 import { Badge } from '@astrojs/starlight/components';
-// Not in the package exports; starlight-page-actions is pinned in package.json so this path stays valid.
-import PageActions from '../../node_modules/starlight-page-actions/components/PageActions.astro';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const version = { v1: '1.x', v2: '2.x' }[id.split('/')[0]];
-// Changelog pages are generated from a remote file, so they have no Markdown copy.
-const showActions = !id.startsWith('v1/changelog') && !id.startsWith('v2/changelog');
+// The badge stays with the last word when the title wraps.
+const words = entry.data.title.split(' ');
+const last = words.pop();
 // Pre-selects this page's version in search once per page load; the reader can clear it.
 const preselect = `(() => {
 	const version = document.currentScript.dataset.version;
@@ -22,8 +21,8 @@ const preselect = `(() => {
 ---
 
 <h1 id="_top" data-pagefind-filter={version ? `version:${version}` : undefined}>
-	{entry.data.title}
-	{version && <Badge text={version} variant={version === '2.x' ? 'success' : 'note'} class="version-badge" />}
+	{words.map((word) => `${word} `)}
+	<span class="last-word">{last}{version && <Badge text={version} variant={version === '2.x' ? 'success' : 'note'} class="version-badge" data-pagefind-ignore />}</span>
 </h1>
 {
 	version === '1.x' && (
@@ -32,14 +31,33 @@ const preselect = `(() => {
 		</p>
 	)
 }
-{
-	showActions && (
-		<div class="page-actions-fallback">
-			<PageActions />
-		</div>
-	)
-}
 {version && <script is:inline data-version={version} set:html={preselect} />}
+
+<script>
+	// Starlight opens the sidebar at the top, which can leave the current page far out of view.
+	const pane = document.querySelector<HTMLElement>('.sidebar-pane');
+	const showCurrent = () => {
+		const link = pane?.querySelector('a[aria-current="page"]');
+		if (!pane || !link) return;
+		const view = pane.getBoundingClientRect();
+		const { top, bottom, height } = link.getBoundingClientRect();
+		if (height && (top < view.top || bottom > view.bottom)) pane.scrollTop += top - view.top - view.height / 2;
+	};
+	showCurrent();
+	pane?.addEventListener('toggle', showCurrent);
+
+	// The changelog's version box only reacts to a click on a suggestion.
+	const form = document.querySelector('starlight-changelogs-versions-list form');
+	const input = form?.querySelector('input');
+	form?.addEventListener('submit', () => {
+		const version = input!.value.trim().replace(/^v/i, '');
+		const link = [...input!.list!.options].find(({ value }) => value === version)?.dataset.link;
+		if (link) return location.assign(link);
+		input!.setCustomValidity(`There is no version ${version}.`);
+		input!.reportValidity();
+	});
+	input?.addEventListener('input', () => input.setCustomValidity(''));
+</script>
 
 <style>
 	h1 {
@@ -48,6 +66,10 @@ const preselect = `(() => {
 		line-height: var(--sl-line-height-headings);
 		font-weight: 600;
 		color: var(--sl-color-white);
+		text-wrap: balance;
+	}
+	.last-word {
+		display: inline-block;
 	}
 	h1 :global(.version-badge) {
 		vertical-align: middle;
@@ -61,17 +83,9 @@ const preselect = `(() => {
 	.version-note a {
 		color: var(--sl-color-text-accent);
 	}
-	.page-actions-fallback {
-		margin-top: 1rem;
-	}
 	@media (min-width: 50rem) {
 		/* The sidebar topic already says which version this is. */
 		h1 :global(.version-badge) {
-			display: none;
-		}
-	}
-	@media (min-width: 72rem) {
-		.page-actions-fallback {
 			display: none;
 		}
 	}

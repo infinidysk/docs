@@ -7,7 +7,7 @@ Containers on the same Docker network (Arrs, media servers) can keep using `http
 
 Proxy everything to port 3000: the UI, the SABnzbd API, WebDAV and playback links all share it. Serve infinidysk at the root of its own host name; a sub-path such as `/infinidysk` is not supported.
 
-### Caddy
+## Caddy
 
 ```
 infinidysk.example.com {
@@ -19,7 +19,7 @@ infinidysk.example.com {
 
 Caddy sends `X-Forwarded-For` and `X-Forwarded-Proto` by default. `flush_interval -1` disables response buffering for media playback and live UI events.
 
-### Nginx
+## Nginx
 
 ```nginx
 server {
@@ -49,7 +49,7 @@ server {
 }
 ```
 
-### Traefik
+## Traefik
 
 ```yaml
 services:

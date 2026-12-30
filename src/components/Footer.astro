@@ -2,11 +2,25 @@
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import PageActions from '../../node_modules/starlight-page-actions/components/PageActions.astro';
 
+const { id, entry } = Astro.locals.starlightRoute;
 // Splash pages have no sidebar, so on mobile the header hides these with nowhere else to find them.
-const splash = Astro.locals.starlightRoute.entry.data.template === 'splash';
+const splash = entry.data.template === 'splash';
+// Changelog pages are generated from a remote file, so they have no Markdown copy.
+const showActions = !splash && !id.startsWith('v1/changelog') && !id.startsWith('v2/changelog');
 ---
 
+{
+	showActions && (
+		<>
+			<div class="page-actions-end" data-pagefind-ignore>
+				<PageActions variant="table-of-contents" />
+			</div>
+			<p class="sr-only" role="status" id="copy-status" data-pagefind-ignore />
+		</>
+	)
+}
 <DefaultFooter />
 {
 	splash && (
@@ -17,7 +31,30 @@ const splash = Astro.locals.starlightRoute.entry.data.template === 'splash';
 	)
 }
 
+<script>
+	// The plugin only swaps an icon for 3 seconds, so say the result too.
+	const status = document.querySelector('#copy-status');
+	const observer = new MutationObserver(([{ target }]) => {
+		const { classList } = target as HTMLElement;
+		status!.textContent = classList.contains('copied') ? 'Copied' : classList.contains('error') ? 'Copy failed' : '';
+	});
+	if (status) {
+		for (const button of document.querySelectorAll('[data-page-action="copy-markdown"]')) {
+			observer.observe(button, { attributeFilter: ['class'] });
+		}
+	}
+</script>
+
 <style>
+	.page-actions-end {
+		max-width: 20rem;
+	}
+	/* From here on, the same list is under "On this page". */
+	@media (min-width: 72rem) {
+		.page-actions-end {
+			display: none;
+		}
+	}
 	.splash-footer {
 		display: flex;
 		align-items: center;
