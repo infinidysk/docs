@@ -71,6 +71,10 @@ If you already added one of these URLs as Sonarr or Radarr, discovery pauses tha
 
 HolyArrs polls for completed downloads and handles stuck imports and replacements. Import and rename events ask infinidysk to check the current library links. A file missing from the list may still have another copy. The scan keeps it. If a mapped root is empty or unreadable, removal of unlinked files and unread downloads waits until the root is populated and readable.
 
+If you move the mount, keep the previous path available until you update the links in HolyArrs. infinidysk skips those folders during library conversion.
+
+When another Arr releases a shared download, infinidysk keeps the file if HolyArrs may still use it. The file can remain indefinitely if **Remove unlinked files** is off.
+
 ### Daily library reconciliation
 
 Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
