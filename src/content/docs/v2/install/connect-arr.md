@@ -26,11 +26,11 @@ Press **Test** in the Arr, then save. To check the whole path, send one download
 
 ## Add the Arr to infinidysk
 
-Add each Arr under Settings > Automation > Arr instances with its URL and API key. Each instance has a type (Sonarr, Radarr, Lidarr, Chaptarr, Whisparr or Sportarr); there is one list for all of them.
+Add each Arr under Settings > Automation > Arr instances with its URL and API key. Choose the type for each instance. Use **HolyArrs** for both of its compatibility APIs. See [HolyArrs setup](#holyarrs) before adding it.
 
 infinidysk then finds out which categories each Arr owns by reading its download clients. You do not map categories by hand. The instance shows what was found.
 
-With an Arr connected, 2.x:
+For Arrs with full queue and library support, infinidysk 2.x does the following.
 
 - tells the Arr to check its queue as soon as a job completes or fails;
 - registers a webhook in the Arr, so it knows which library file came from which download;
@@ -50,9 +50,30 @@ infinidysk can do less with Sportarr than with the other Arrs:
 - **No automatic removal.** When Sportarr deletes a file, infinidysk keeps its item.
 - **Library folders are required** to match files with Sportarr. infinidysk finds out which files Sportarr imported through the symlinks and STRM files in your [library folders](/v2/operate/library-folders/).
 
+### HolyArrs
+
+Use this profile for the main versions of movies and shows. You can connect either library or both. Music and alternate versions are outside the scope of this profile.
+
+1. In infinidysk, select **Symlinks** for imports. Add the [library folders](/v2/operate/library-folders/) that HolyArrs uses. Map each folder to the path HolyArrs sees.
+2. Mount the infinidysk filesystem at the same path in both containers. In HolyArrs set `HOLYARRS_FOLLOW_LINKS=1` and set `HOLYARRS_LINK_TARGETS` to that mount path. Leave **Place a link** off. This lets HolyArrs keep the permanent `.ids` target when the completed download disappears from history.
+3. Add infinidysk as a SABnzbd downloader in HolyArrs. Set separate categories for shows and movies. Give music its own category. Turn off per-version category overrides. An override can leave a file unprotected until a scan finds its link.
+4. In HolyArrs, open **Settings > API Keys**, enable **Answer Seerr and Overseerr**, then select **Make key** for each library you use. Use an account with settings permission so infinidysk can register its webhook. Leave file deletion disabled.
+5. Under **Settings > Automation > Arr instances** in infinidysk, select **HolyArrs**. Enter the server URL, including any proxy prefix, and choose the library. Save one entry per row you need.
+
+| Library | Example saved URL | API key |
+| --- | --- | --- |
+| Movies | `http://holyarrs:6262/radarr` | Movies |
+| Shows | `http://holyarrs:6262/sonarr` | Shows |
+
+If you already added one of these URLs as Sonarr or Radarr, discovery pauses that entry. Edit it and change its type to **HolyArrs**. Keep the same URL and library. Use a new entry for a different library.
+
+**Test** checks the server and key. After saving, check that the downloader shows as verified and the webhook has a URL. If the webhook fails, check settings permission and the public URL of infinidysk. HolyArrs must reach that address directly, without a redirect. Daily scans still work while the hook is unavailable.
+
+HolyArrs polls for completed downloads and handles stuck imports and replacements. Import and rename events ask infinidysk to check the current library links. A file missing from the list may still have another copy. The scan keeps it. If a mapped root is empty or unreadable, removal of unlinked files and unread downloads waits until the root is populated and readable.
+
 ### Daily library reconciliation
 
-Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) it only updates which files Sportarr imported, and deletes nothing.
+Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
