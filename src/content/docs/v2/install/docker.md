@@ -1,9 +1,19 @@
 ---
 title: Run with Docker
 description: Start a new infinidysk 2.x install with Docker Compose.
+next: { label: Providers, link: /v2/install/providers/ }
 ---
 
 This sets up a new 2.x install. Coming from 1.x? Follow [Upgrade from 1.x](/v2/upgrade/) instead, so your library and history carry over.
+
+## Before you start
+
+You need:
+
+- A Linux host on x64 or arm64, with Docker Compose.
+- `/dev/fuse` on that host, for the mount. Without it, infinidysk serves [WebDAV](/v2/operate/webdav/) only.
+- An account at a Usenet provider.
+- Something that sends NZBs: an Arr with an indexer, [AIOStreams](/v2/install/stremio/), or NZB files that you upload yourself.
 
 ## Compose file
 
@@ -32,6 +42,14 @@ services:
       - apparmor:unconfined
 ```
 
+Change these values before you start it:
+
+- **`PUID` and `PGID`:** the user and group that own the files in the mount. Use the user and group that your Arrs run as.
+- **`TZ`:** your time zone.
+- **`/mnt`:** the folder that holds the mount, which is `/mnt/infinidysk`. To mount somewhere else, change this line and set `INFINIDYSK__MOUNT__DIR`.
+
+Without `/dev/fuse`, leave out `devices`, `cap_add`, `security_opt` and the last two volumes, and [turn the mount off](/v2/operate/webdav/#without-fuse).
+
 `latest` follows the newest stable 2.x release. To stay on one release, use its `v2.x.y` tag. To try changes before they are released, use `edge`; see [Image](/v2/#image).
 
 ## First start
@@ -39,9 +57,10 @@ services:
 1. Run `docker compose up -d`.
 2. Open `http://<host>:3000` and create the admin account.
 3. Add your providers. See [Providers](/v2/install/providers/).
-4. Plan your folders. See [Which path goes where](/v2/install/paths/).
-5. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/).
-6. Share the mount or public URL with your media server. See [Connect your media server](/v2/install/media-servers/).
+4. Choose between symlinks and STRM files. See [Choose an import strategy](/v2/install/import-strategy/).
+5. Plan your folders. See [Which path goes where](/v2/install/paths/).
+6. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/).
+7. Share the mount or public URL with your media server. See [Connect your media server](/v2/install/media-servers/).
 
 :::caution
 Create the admin account before you expose port 3000 to an untrusted network. Until an admin exists, anyone who reaches the page can create one. To create it from the Compose file instead, see [Unattended deployment](/v2/install/unattended/).

@@ -217,9 +217,16 @@ Most commands use Docker Compose service names. On a host without Docker, run th
 
 1. The Arr sees the completed downloads at infinidysk's path:
 
+   With symlinks:
+
    ```sh
-   docker compose exec sonarr ls /mnt/infinidysk/completed-symlinks   # Symlinks
-   docker compose exec sonarr ls /data/completed-downloads            # STRM
+   docker compose exec sonarr ls /mnt/infinidysk/completed-symlinks
+   ```
+
+   With STRM:
+
+   ```sh
+   docker compose exec sonarr ls /data/completed-downloads
    ```
 
 2. With symlinks, the media server sees the mount:
