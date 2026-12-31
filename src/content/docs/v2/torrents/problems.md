@@ -96,7 +96,7 @@ For the same reason, infinidysk refuses an album at Real-Debrid when a part of i
 
 ## The Arr does not import a torrent
 
-First read the warning in the queue of Sonarr or Radarr. The Queue page in infinidysk has the reason too: open **Downloads** under **… download needs you in the Arr before it can import**. Then find the torrent in Queue > **Torrents**.
+First read the warning in the queue of Sonarr or Radarr. The Queue page in infinidysk has the reason too: open **Downloads** under **… download needs you in the Arr**. Then find the torrent in Queue > **Torrents**.
 
 - **It shows Failed:** [remove it in the Arr](/v2/torrents/sonarr-radarr/#if-a-download-fails-later).
 - **It shows Completed:** act on the warning.

@@ -46,7 +46,7 @@ Open **Health** and look at **Torrent files**. It has one part for each account 
 | **Back again** | The service has a lost file again. | Press **Check access** to prove that it can be read. |
 | **Account down** | The account serves nothing now. | [Look at the account](/v2/torrents/debrid-accounts/#what-the-states-mean). |
 
-The Overview page also shows these problems. You can get a message with the events **File needs action** and **File recovered** in [Notifications](/v2/operate/notifications/#choose-events).
+The Overview page shows only account problems and files that are **Lost**, **Back again** or **Read failed**. You can get a message with the events **File needs action** and **File recovered** in [Notifications](/v2/operate/notifications/#choose-events).
 
 ### Check access
 

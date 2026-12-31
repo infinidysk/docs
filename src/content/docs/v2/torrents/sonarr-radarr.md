@@ -59,7 +59,7 @@ Real-Debrid does not say what other users cached. If you rely on torrents, choos
 
 ### If a download fails later
 
-An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. The Overview page then says **… download needs you in the Arr before it can import**. The Queue page has the reason. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
+An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. The Overview page then says **… download needs you in the Arr**. The Queue page has the reason. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
 
 infinidysk gives up on a download that makes no progress for 24 hours. The service can go on with it and use a download slot, so stop it there too.
 
