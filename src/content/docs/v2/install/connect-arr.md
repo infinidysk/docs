@@ -69,7 +69,9 @@ Use this profile for the main versions of movies and shows. You can connect eith
 
 If you already added one of these URLs as Sonarr or Radarr, discovery pauses that entry. Change its type to **HolyArrs**. Keep the same URL and library. Use a new entry for a different library.
 
-If you set Arr instances through the environment, the UI locks the list. Edit the [full list](/v2/install/unattended/#lists-and-ids) in `INFINIDYSK__ARR_INSTANCES` or the file named by `INFINIDYSK__ARR_INSTANCES_FILE`. Change only that entry's `profile` to `holyarrs` so its name, ID and URL stay the same. Restart infinidysk with the updated configuration.
+If you set Arr instances through the environment, the UI locks the list. Edit the [full list](/v2/install/unattended/#lists-and-ids) in `INFINIDYSK__ARR_INSTANCES` or the file named by `INFINIDYSK__ARR_INSTANCES_FILE`. Change only that entry's `profile` to `holyarrs` so its name, ID and URL stay the same.
+
+With Docker Compose, run `docker compose up -d --force-recreate infinidysk` after changing either the variable or the file. A restart alone can leave the old configuration in place. If you run the binary directly, restart it with the updated environment.
 
 **Test** checks the server and key. After saving, check that the downloader shows as verified and the webhook has a URL. If the webhook fails, check settings permission and the public URL of infinidysk. HolyArrs must reach that address directly, without a redirect. Daily scans still work while the hook is unavailable.
 
