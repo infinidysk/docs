@@ -1,6 +1,6 @@
 ---
 title: Add torrents by hand
-description: Add magnet links and `.torrent` files on the Queue page of infinidysk 2.x, choose the debrid account, and see what each state means.
+description: Add magnet links and torrent files on the Queue page of infinidysk 2.x, choose the debrid account, and see what each state means.
 ---
 
 You can add a torrent yourself, without Sonarr or Radarr. You need a [debrid account](/v2/torrents/debrid-accounts/) that is enabled.
@@ -41,11 +41,11 @@ With Real-Debrid you get only common video files, and MP3, FLAC and M4A audio. [
 | **Refused** | infinidysk or the service did not take it. The reason is below the name. |
 | **Failed** | It cannot go on without you. The reason is below the name. |
 
-The other states say what happens now: the torrent waits, downloads, is added to the library, is paused or is done.
+The other states say what happens now.
 
-If a magnet link was refused with **Allow downloads**, it can [already be in your account](/v2/torrents/problems/#refused-torrents).
+A refused torrent can [still be in your account](/v2/torrents/problems/#refused-torrents).
 
-Open **Details** from the row to see the files, the folder, the dates and the full reason.
+Press the info icon (**Details**) in the row to see the files, the folder, the dates and the full reason.
 
 ## Pause, retry and remove
 

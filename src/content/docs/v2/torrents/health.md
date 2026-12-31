@@ -41,7 +41,7 @@ Open **Health** and look at **Torrent files**. It has one part for each account 
 | **Not confirmed** | The last check got no clear answer. | Wait. infinidysk checks again. |
 | **Unavailable** | The service says that it cannot serve the file now. | Wait. This can pass. |
 | **Maybe lost** | The service said once that it does not have the file. | Wait. A second check decides. |
-| **Lost** | The service no longer has the file, or could not serve it for a day. | [Replace or remove it](#when-a-file-is-lost). At Real-Debrid, first press **Check access**: infinidysk checks a lost file there again only when somebody plays it. |
+| **Lost** | The service no longer has the file, or could not serve it for a day. | [Replace or remove it](#when-a-file-is-lost). At Real-Debrid, first open the file and press **Check access**. infinidysk checks a lost file there again only when somebody plays it. |
 | **Read failed** | A player or a check asked for data and did not get it. | Press **Check access**. |
 | **Back again** | The service has a lost file again. | Press **Check access** to prove that it can be read. |
 | **Account down** | The account serves nothing now. | [Look at the account](/v2/torrents/debrid-accounts/#what-the-states-mean). |
@@ -50,9 +50,9 @@ The Overview page also shows these problems. You can get a message with the even
 
 ### Check access
 
-**Check access** is on the Health page and in the details of a file in Explorer. It asks the service about the file and then reads up to 8 MB of it. That counts as traffic of your account. It can take up to 45 seconds.
+**Check access** is in the details of a file in Explorer, and on the Health page for files that need it. It asks the service about the file and then reads up to 8 MB of it. That counts as traffic of your account. It can take up to 45 seconds.
 
-If parts of the file failed before, the check reads those first. When there is more to read, press it again to go on. When the service does not answer, nothing changes. Try again later.
+If parts of the file failed before, the check reads those first. If more than 8 MB failed, press **Check access** again to check the rest. When the service does not answer, nothing changes. Try again later.
 
 ## When a file is lost
 
@@ -63,13 +63,19 @@ If parts of the file failed before, the check reads those first. When there is m
 1. Open the episode or movie in Sonarr or Radarr.
 2. Start an interactive search and pick another release.
 
-The Arr can pick a torrent or a Usenet release. infinidysk [keeps the old file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed.
+You can pick a torrent or a Usenet release. infinidysk [keeps the old file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed.
 
-**No Arr has the file.** Health says **No Arr has this file. Open it to remove it from infinidysk.** Open the file and press **Remove**.
+**No Arr has the file.** Health says **No Arr has this file. Open it to remove it from infinidysk.** If Sonarr or Radarr still lists the file, check your [library folders](/v2/operate/library-folders/) and wait for the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) first. Otherwise open the file and press **Remove**.
 
 ## When many files stop at once
 
-This is almost always the account, not the files. Open Settings > Sources > Debrid. If the account is disabled, removed, without a plan or has a rejected token, fix that. The files play again when the service confirms the account.
+This is almost always the account, not the files.
+
+1. On the Health page, look at the box of the account. If it names a problem with the account, [fix that](/v2/torrents/debrid-accounts/#what-the-states-mean) first. The files then play again.
+2. If the account is connected and the files say **Lost**, open one of them and press **Check access**.
+3. If it is still lost, [replace or remove](#when-a-file-is-lost) the files one by one. Start with those you want to play.
+
+After a move from Decypharr, files that it had marked as bad are among them.
 
 :::caution
 Do not delete files in the Arr because of an account problem.

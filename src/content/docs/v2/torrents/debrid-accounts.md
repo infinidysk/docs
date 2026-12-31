@@ -26,6 +26,8 @@ Players never contact the service. All data goes through infinidysk, so your ser
 
 The account shows **Connected**, with its plan and the date the plan ends.
 
+If your accounts come from environment variables, you cannot change them here. See [Debrid accounts](/v2/reference/environment/#debrid-accounts-debrid).
+
 :::caution
 The token gives full access to your account at the service. Do not share it. infinidysk never shows or logs it, but [database backups](/v2/operate/backups/) contain it.
 :::
@@ -38,7 +40,7 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 |-------|---------------|------------|
 | **Connected** | infinidysk can use the account. | Nothing. |
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
-| **Allowance used up** | New torrents wait. Files play as long as the service delivers them. | Wait. The account shows when new torrents resume, if the service says so. |
+| **Allowance used up** | An allowance or all download slots are used, or the service starts no new downloads for now. New torrents wait. Files play as long as the service delivers them. | Wait. infinidysk tries again at the time the account shows. |
 | **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
 | **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
 | **Disabled** | You turned the account off. | Turn on **Enabled** in the account. |
@@ -47,17 +49,17 @@ When an account is disabled, its token is rejected or its plan ended, torrents t
 
 ## Plan limits
 
-The service sets the limits, and your plan decides how high they are. infinidysk shows what the service tells it.
+The service sets the limits, and your plan decides how high they are.
 
 - **Takes torrents up to …** is the largest torrent your plan allows. The service refuses larger ones.
-- **Download slots** are the downloads that can run at the same time. When all slots are used, a new download waits. It goes on when a slot is free.
-- **The service starts no new downloads for now** means that you added many torrents in a short time. The line says when that ends.
+- **Download slots** are the downloads that can run at the same time. When all slots are used, a new download waits.
+- **The service starts no new downloads for now** means that you added many torrents in a short time. The account shows when that ends.
 
 A torrent that TorBox already has uses no download slot.
 
 When the traffic allowance of a Real-Debrid account is spent, its files stop until it resets. The account can still show **Connected**. Library scans use this allowance too.
 
-Real-Debrid takes one new torrent every 20 seconds from infinidysk. A large batch takes some time.
+Real-Debrid takes one new torrent every 20 seconds from infinidysk.
 
 ## Disable an account
 
@@ -81,9 +83,9 @@ To bring the files back, add the same account again. infinidysk knows it from be
 
 ## Change the token or the account
 
-**A new token for the same user:** open the account, enter the new token and save. The files go on working.
+**A new token for the same account:** open the account, enter the new token and save. The files go on working. A file that plays at that moment can stop. Start it again.
 
-**A different account:** add it as a new account. An existing one does not take its token. Files of the old account do not move to the new one.
+**A different account:** add it as a new account. You cannot use its token in an existing one. Files of the old account do not move to the new one.
 
 ## Usage
 

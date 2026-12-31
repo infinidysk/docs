@@ -50,7 +50,7 @@ It needs your [library folders](/v2/operate/library-folders/). The job refuses t
 - no library folder is set, or one is missing, unreadable or empty;
 - fewer than 5 pointers are found;
 - a library conversion is running or unfinished;
-- an Arr does not answer, or one of its root folders is outside every library folder.
+- an Arr does not answer, or one of its root folders is outside every library folder. A root folder that is a symlink counts by where it leads, and the report names the folder to add.
 
 Files open in a player are skipped.
 
@@ -93,11 +93,11 @@ When an Arr deletes a torrent file, infinidysk only stops tracking it. This job 
 
 A file goes only when two runs at least 20 hours apart both found it unused.
 
-The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five links or STRM files together. A root folder that is a symlink counts by where it leads. Until then every file stays, and the report says which folder to add.
+The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five symlinks or STRM files in total. A root folder that is a symlink counts by where it leads. Until then every file stays, and the report says which folder to add.
 
 Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/add-by-hand/), stay until you confirm. Press **Dry run**, read the list and confirm it. Files that have not waited 20 hours yet need another review later.
 
-The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once. It remembers such a folder until you confirm a report that names it.
+The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once. It keeps waiting for your review until you confirm a report that names that folder.
 
 The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them.
 

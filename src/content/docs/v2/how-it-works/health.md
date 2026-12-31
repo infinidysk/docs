@@ -117,7 +117,7 @@ Under Settings > Automation > Health monitoring:
 
 | Setting | What it does |
 |---------|--------------|
-| **Routine checks** | Run routine checks, also the daily look at debrid accounts. Playback failures are still recorded when off. On by default. |
+| **Routine checks** | Run routine checks, also the daily check of debrid accounts. Playback failures are still recorded when off. On by default. |
 | **Health sample size** | `health.check_percent`: articles checked by scheduled checks, re-checks and playback reports, 5–100%. 5% by default. |
 | **Analyze media automatically** | Read each good media file once with ffprobe and show its codecs in the Explorer. Never changes health. On by default. |
 | **Replace broken files automatically** | Ask the Arr for a replacement. Off keeps broken files in **Needs action** instead. On by default. |

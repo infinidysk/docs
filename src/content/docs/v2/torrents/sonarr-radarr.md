@@ -20,8 +20,10 @@ infinidysk needs this to follow which files the Arr imports, replaces and delete
 3. Enter the **App name**, for example `Sonarr`. infinidysk fills in a **Username**.
 4. Leave the **Password** empty. infinidysk makes a random one.
 5. Pick the **Debrid account**.
-6. Choose what the service may do. [The next section](#3-choose-what-the-service-may-do) explains the choices.
+6. Choose [what the service may do](#3-choose-what-the-service-may-do).
 7. Press **Add login**.
+
+If your logins come from environment variables, the button is missing. See [Torrent logins](/v2/reference/environment/#torrent-logins-torrents).
 
 :::caution[One login for each Arr]
 Do this again for every Arr, also for a second Sonarr. infinidysk tells the Arrs apart by the login. When two Arrs use the same login, infinidysk refuses every new torrent from both.
@@ -38,7 +40,7 @@ This choice matters most when nobody watches the queue. Until you choose, infini
 | Real-Debrid | **Already in this account** | infinidysk refuses it. The Arr tries the next release within seconds. |
 | Real-Debrid | **Allow downloads** | Real-Debrid downloads it. This uses a download slot and can take hours. |
 
-infinidysk waits up to 20 seconds for the service. If there is no answer by then, or while torrents are paused, it accepts the torrent first. If that torrent fails later, a person has to [remove it in the Arr](#if-a-download-fails-later). So do not leave torrents paused while the Arrs search.
+infinidysk waits up to 20 seconds for the service to answer. If there is no answer by then, if the account has no free slot or allowance, or while torrents are paused, it accepts the torrent anyway. If that torrent fails later, you have to [remove it in the Arr](#if-a-download-fails-later). So do not leave torrents paused while the Arrs search.
 
 ### TorBox
 
@@ -55,7 +57,7 @@ Real-Debrid does not say what other users cached. If you rely on torrents, choos
 
 ### If a download fails later
 
-An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. **A person has to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
+An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
 
 infinidysk gives up on a download that makes no progress for 24 hours. The service can go on with it and use a download slot, so remove it there too.
 
@@ -78,7 +80,7 @@ infinidysk shows the values under **qBittorrent connection** and **Torrent login
 | Category | Keep the Arr's default, or enter another name. infinidysk makes the folder. |
 | Initial State | **Start**. infinidysk refuses torrents that are added stopped. |
 | Remove Completed | On. The files stay in your library. |
-| Seed Ratio and Seed Time (in each torrent indexer, not here) | Empty. |
+| All seed fields (in each torrent indexer, not here) | Empty. |
 
 Leave the other fields as they are. Press **Test**, then save.
 
@@ -105,7 +107,7 @@ If the login says **No Arr uses it yet**, press **Test** in the Arr's download c
 Sonarr and Radarr show **no reason** for a refused torrent, and no entry in their queue, history or blocklist. Look in infinidysk:
 
 1. Open Queue > **Torrents** and set the status filter to **Refused**. The reason is below the name.
-2. If the torrent is not there, look in the [log](/v2/operate/logs-traces/). Private torrents and files that infinidysk cannot read are only there.
+2. If the torrent is not there, look in the [log](/v2/operate/logs-traces/). Private torrents and unreadable `.torrent` files are only there.
 
 The Arr tries the next release within seconds. That can be another torrent or a Usenet release. When no release is left, the item stays missing until the Arr's feed or a new search finds one.
 
@@ -115,7 +117,7 @@ When you pick a release by hand in the Arr, only that one is tried. The Arr then
 
 ## When the Arr replaces a file
 
-Sonarr and Radarr can replace a file with a better one. The Arr changes its own link at once, so you play the new file. When the Arr has a torrent login, infinidysk keeps the old file on the mount until the new one is confirmed. This also covers old files from Usenet. If the new file does not come from infinidysk, this check needs your [library folders](/v2/operate/library-folders/).
+Sonarr and Radarr can replace a file with a better one. The Arr changes its own link at once, so you play the new file. When the Arr has a torrent login, infinidysk keeps the old file on the mount until infinidysk confirms the new one. This also covers old files from Usenet. If the new file does not come from infinidysk, this check needs your [library folders](/v2/operate/library-folders/).
 
 You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. To stop waiting:
 
@@ -123,7 +125,7 @@ You do not have to do anything. After more than a day without confirmation, the 
 2. Open the old file from the Health page.
 3. Press **Stop keeping it**.
 
-infinidysk deletes a Usenet file at once if no Arr uses it any more. A torrent file stays until the [cleanup](/v2/operate/maintenance/#remove-unused-torrent-files) finds that nothing uses it.
+Then infinidysk deletes a Usenet file at once if no Arr uses it any more. A torrent file stays until the [cleanup](/v2/operate/maintenance/#remove-unused-torrent-files) finds that nothing uses it.
 
 ## Change something later
 
