@@ -67,7 +67,9 @@ Use this profile for the main versions of movies and shows. You can connect eith
 | Movies | `http://holyarrs:6262/radarr` | Movies |
 | Shows | `http://holyarrs:6262/sonarr` | Shows |
 
-If you already added one of these URLs as Sonarr or Radarr, discovery pauses that entry. Edit it and change its type to **HolyArrs**. Keep the same URL and library. Use a new entry for a different library.
+If you already added one of these URLs as Sonarr or Radarr, discovery pauses that entry. Change its type to **HolyArrs**. Keep the same URL and library. Use a new entry for a different library.
+
+If you set Arr instances through the environment, the UI locks the list. Edit the [full list](/v2/install/unattended/#lists-and-ids) in `INFINIDYSK__ARR_INSTANCES` or the file named by `INFINIDYSK__ARR_INSTANCES_FILE`. Change only that entry's `profile` to `holyarrs` so its name, ID and URL stay the same. Restart infinidysk with the updated configuration.
 
 **Test** checks the server and key. After saving, check that the downloader shows as verified and the webhook has a URL. If the webhook fails, check settings permission and the public URL of infinidysk. HolyArrs must reach that address directly, without a redirect. Daily scans still work while the hook is unavailable.
 
@@ -81,7 +83,7 @@ When another Arr releases a shared download, infinidysk keeps the file if HolyAr
 
 Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
 
-If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Use **Remove unlinked files** to check for it.
+If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Run [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) after the old download leaves history. The job skips downloads still in history.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
