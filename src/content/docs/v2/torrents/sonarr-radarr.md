@@ -106,7 +106,7 @@ If the login says **No Arr uses it yet**, press **Test** in the Arr's download c
 
 Sonarr and Radarr show **no reason** for a refused torrent, and no entry in their queue, history or blocklist. Look in infinidysk:
 
-1. Open Queue > **Torrents** and set the status filter to **Refused**. The reason is below the name.
+1. Open Queue > **Torrents** and set the status filter to **Refused**. The reason is below the name. When the Arr tries the same torrent again, the entry shows the last try.
 2. If the torrent is not there, look in the [log](/v2/operate/logs-traces/). Private torrents and unreadable `.torrent` files are only there.
 
 The Arr tries the next release within seconds. That can be another torrent or a Usenet release. When no release is left, the item stays missing until the Arr's feed or a new search finds one.
@@ -117,9 +117,11 @@ When you pick a release by hand in the Arr, only that one is tried. The Arr then
 
 ## When the Arr replaces a file
 
-Sonarr and Radarr can replace a file with a better one. The Arr changes its own link at once, so you play the new file. When the Arr has a torrent login, infinidysk keeps the old file on the mount until infinidysk confirms the new one. This also covers old files from Usenet. If the new file does not come from infinidysk, this check needs your [library folders](/v2/operate/library-folders/).
+Sonarr and Radarr can replace a file with a better one. The Arr changes its own link at once, so you play the new file. When the Arr has a torrent login, infinidysk keeps the old file on the mount until infinidysk confirms the new one. This also covers old files from Usenet.
 
-You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. To stop waiting:
+You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. If it says that infinidysk cannot see the new file, add the folder of that file to your [library folders](/v2/operate/library-folders/).
+
+To stop waiting without that:
 
 1. Check in the Arr that the new file plays.
 2. Open the old file from the Health page.
