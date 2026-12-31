@@ -13,7 +13,7 @@ The import of Usenet files works <a class="since" href="https://github.com/infin
 - Providers, categories and supported Arr connections from `config.json`. Check any settings supplied only through Decypharr's environment variables. They are absent from the snapshot.
 - Completed files at TorBox and Real-Debrid, with their accounts. See [Files at TorBox and Real-Debrid](#files-at-torbox-and-real-debrid).
 
-The importer skips local downloads, compressed archive members, pending jobs and SAB history. This procedure covers symlinks, and [signed STRM links](#signed-strm-links) with a few more steps. Encrypted stored RAR5 files are supported too.
+The importer skips local downloads (see [below](#files-at-torbox-and-real-debrid) for the exception), compressed archive members, pending jobs and SAB history. This procedure covers symlinks, and [signed STRM links](#signed-strm-links) with a few more steps. Encrypted stored RAR5 files are supported too.
 
 Imported Usenet files have no original NZB for export, reprocessing or PAR2 repair. They start due for a health check. Arr ownership is matched again after the import.
 
@@ -22,7 +22,8 @@ Imported Usenet files have no original NZB for export, reprocessing or PAR2 repa
 The import uses only what Decypharr saved. Nothing is added, selected or deleted at the service.
 
 - **Accounts.** TorBox and Real-Debrid accounts come along with their main token. Extra download tokens and account proxies do not.
-- **Other debrid services** are not supported. Their files stay in Decypharr, and the report counts them.
+- **Other debrid services** are not supported. Their files stay in Decypharr, and the report counts them. An account without files there does not keep the old mount path.
+- **Local downloads.** Videos that Decypharr downloaded to disk (action `download`) come along when its STRM export is on, because the export still streams them. Without the export they stay local files.
 - **Logins.** Each Arr or category that sent torrents to Decypharr through a supported account gets a new [torrent login](/v2/torrents/sonarr-radarr/). It refuses every torrent until you choose what the service may do. So the move starts no downloads.
 - **State.** The files start as **Unchecked**. infinidysk confirms TorBox files with the first daily check. Real-Debrid files are checked one by one, which takes about a week. A file that is gone shows as [**Lost**](/v2/torrents/health/#when-a-file-is-lost) after a second check, or after a day of refusals. That includes jobs that Decypharr marked as bad.
 - **Archives.** Files inside an archive at the debrid service are not imported.
