@@ -30,18 +30,23 @@ The fields of a provider, an Arr instance or a notification are not separate res
 
 ## Useful settings
 
-### Platform
+### Sources
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| Mount directory<br/>`mount.dir` | `/mnt/infinidysk` | Settings > Platform > Mount. Where the library is mounted. Read at startup. |
-| Built-in FUSE mount<br/>`mount.fuse` | On | Settings > Platform > Mount. Turn it off if you only use WebDAV. Read at startup. |
-| Disable file timestamps<br/>`mount.epoch_times` | Off | Settings > Platform > Mount. For libraries moved off an rclone mount that used `--no-modtime`; see [Move off rclone](/v2/upgrade/rclone/). Read at startup. |
-| Notify rclone of directory changes<br/>`rclone_rc.enabled` | Off | Settings > Platform > WebDAV > Remote rclone mount. Tells an rclone mount of the WebDAV root which folders changed; see [Tell rclone about changes](/v2/operate/webdav/#tell-rclone-about-changes). Read at startup. |
-| Performance preset<br/>`performance.preset` | Balanced | Settings > Platform > Performance. Read-ahead, memory cache and optional disk cache; see [Performance and caching](/v2/operate/performance/). |
-| Download speed limit<br/>`network.download_limit_mb_per_s` | No limit | Settings > Platform > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. See [Performance and caching](/v2/operate/performance/#download-speed-limit). |
-| Provider proxy<br/>`network.provider_proxy` | Off | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| Provider proxy<br/>`network.provider_proxy` | Off | Settings > Sources > Providers. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | Debrid accounts<br/>`debrid.accounts` | None | Settings > Sources > Debrid. TorBox and Real-Debrid accounts; see [Connect a debrid account](/v2/torrents/debrid-accounts/). |
+
+### Delivery
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Mount directory<br/>`mount.dir` | `/mnt/infinidysk` | Settings > Delivery > Mount. Where the library is mounted. Read at startup. |
+| Built-in FUSE mount<br/>`mount.fuse` | On | Settings > Delivery > Mount. Turn it off if you only use WebDAV. Read at startup. |
+| Disable file timestamps<br/>`mount.epoch_times` | Off | Settings > Delivery > Mount. For libraries moved off an rclone mount that used `--no-modtime`; see [Move off rclone](/v2/upgrade/rclone/). Read at startup. |
+| Notify rclone of directory changes<br/>`rclone_rc.enabled` | Off | Settings > Delivery > WebDAV > Remote rclone mount. Tells an rclone mount of the WebDAV root which folders changed; see [Tell rclone about changes](/v2/operate/webdav/#tell-rclone-about-changes). Read at startup. |
+| Performance preset<br/>`performance.preset` | Balanced | Settings > Delivery > Performance. Read-ahead, memory cache and optional disk cache; see [Performance and caching](/v2/operate/performance/). |
+| Download speed limit<br/>`network.download_limit_mb_per_s` | No limit | Settings > Delivery > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. See [Performance and caching](/v2/operate/performance/#download-speed-limit). |
 
 ### Automation
 

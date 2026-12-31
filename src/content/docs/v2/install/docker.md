@@ -84,7 +84,7 @@ A container never updates itself. The System page shows **Container image** on i
 ## Where things are
 
 - **Port 3000** serves the UI, the SABnzbd API, the qBittorrent API for torrents and WebDAV.
-- **The mount** is at `/mnt/infinidysk` by default. Change it under Settings > Platform > Mount, or with `INFINIDYSK__MOUNT__DIR`. It is not your library: your Arrs and media server use normal folders. See [Which path goes where](/v2/install/paths/).
+- **The mount** is at `/mnt/infinidysk` by default. Change it under Settings > Delivery > Mount, or with `INFINIDYSK__MOUNT__DIR`. It is not your library: your Arrs and media server use normal folders. See [Which path goes where](/v2/install/paths/).
 - **The database** is `/config/infinidysk.sqlite`. To use PostgreSQL instead, see [Move to PostgreSQL](/v2/operate/postgresql/).
 - **Logs** go to `/config/logs/infinidysk.log` and the System page.
 
@@ -106,7 +106,7 @@ The mount works without this volume. It only makes sequential reads faster.
 
 With 128 KB, a player reading a file from start to end sends many small reads to infinidysk. A larger window means fewer, larger reads, and more of the file is on its way before the player asks for it. That gives smoother playback, mostly on high-bitrate files.
 
-The value comes from the preset under Settings > Platform > Performance, or from `performance.fuse_max_readahead_kb` (see [Environment variables](/v2/reference/environment/)).
+The value comes from the preset under Settings > Delivery > Performance, or from `performance.fuse_max_readahead_kb` (see [Environment variables](/v2/reference/environment/)).
 
 If infinidysk cannot write the readahead setting, it logs `FUSE readahead could not be set from this process` (older versions say `FUSE readahead stays at the kernel default`). The mount still works, but this warning does not establish whether an external service tunes it later.
 

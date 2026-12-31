@@ -28,7 +28,7 @@ Your library symlinks only keep working if the 2.x mount sits at exactly the pat
          INFINIDYSK__MOUNT__EPOCH_TIMES: "true"
    ```
 
-   With `--no-modtime`, every file on the rclone mount showed a 1970 date and your media server stored that. 2.x shows real dates by default, so without this Plex and similar servers re-read every file on their next scan. **Disable file timestamps** under Settings > Platform > Mount does the same, but takes effect only after a restart and must be on before any library scan. Without `--no-modtime`, leave it off.
+   With `--no-modtime`, every file on the rclone mount showed a 1970 date and your media server stored that. 2.x shows real dates by default, so without this Plex and similar servers re-read every file on their next scan. **Disable file timestamps** under Settings > Delivery > Mount does the same, but takes effect only after a restart and must be on before any library scan. Without `--no-modtime`, leave it off.
 
 Then [run the upgrade](/v2/upgrade/run/).
 
@@ -44,7 +44,7 @@ Then open one existing library symlink and confirm it plays.
 
 ## Moving the mount later
 
-Set your [library folders](/v2/operate/library-folders/) first, then change **Directory** under Settings > Platform > Mount. After the restart, 2.x rewrites the symlinks in those folders.
+Set your [library folders](/v2/operate/library-folders/) first, then change **Directory** under Settings > Delivery > Mount. After the restart, 2.x rewrites the symlinks in those folders.
 
 ## Without FUSE
 

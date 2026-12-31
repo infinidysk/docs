@@ -7,7 +7,7 @@ This page is about Usenet. To play torrents from TorBox or Real-Debrid, see [Con
 
 ## Add a provider
 
-Pick your provider from the catalog under Settings > Platform > Providers. The profile fills in the hostname, port and **backbone**, so you only enter your username, password and connection count.
+Pick your provider from the catalog under Settings > Sources > Providers. The profile fills in the hostname, port and **backbone**, so you only enter your username, password and connection count.
 
 If your provider is not in the catalog, enter a custom hostname and port. A custom provider can pick a backbone from the catalog; without one it is a group of its own.
 
@@ -45,7 +45,7 @@ To adjust a provider's tracked usage — for example when adding a block that is
 
 ## Speed test
 
-**Speed test** in a provider's row actions under Settings > Platform > Providers measures that provider in MB/s. 2.4.0 redesigned the test; this section describes the new one.
+**Speed test** in a provider's row actions under Settings > Sources > Providers measures that provider in MB/s. 2.4.0 redesigned the test; this section describes the new one.
 
 The test downloads articles of SABnzbd's public 10 GB test post. It warms up for 2 seconds and measures for 10 seconds. It uses the provider's saved connections and pipeline depth. An enabled provider keeps one or two connections free for playback. When it has only one connection, the test uses that one at depth 1. A disabled provider uses all its connections.
 
@@ -61,7 +61,7 @@ To compare pipeline depths, save a depth, run the test, and repeat with another 
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>
 
-infinidysk can send every Usenet provider connection through one SOCKS5 proxy. It is off by default, and providers are reached directly. Set it up with **Edit proxy** in the **Provider proxy** panel under Settings > Platform > Providers.
+infinidysk can send every Usenet provider connection through one SOCKS5 proxy. It is off by default, and providers are reached directly. Set it up with **Edit proxy** in the **Provider proxy** panel under Settings > Sources > Providers.
 
 | Field | Notes |
 |-------|-------|

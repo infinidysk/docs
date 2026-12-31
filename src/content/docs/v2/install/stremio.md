@@ -17,7 +17,7 @@ The Search Profile and its manifest URL are a [1.x feature](/v1/guides/stremio/)
 You need [Usenet providers](/v2/install/providers/) in infinidysk first. Then copy:
 
 - the **API key** under Settings > Automation > Download client. If your Arrs use the same categories and infinidysk should clean up what you watched, copy the [**Unread cleanup key**](/v2/operate/maintenance/#category-folders-an-arr-uses) instead;
-- the **Username** and **Password** under Settings > Platform > WebDAV > Connection.
+- the **Username** and **Password** under Settings > Delivery > WebDAV > Connection.
 
 ## 2. Add the service in AIOStreams
 
