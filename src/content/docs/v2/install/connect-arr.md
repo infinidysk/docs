@@ -103,7 +103,12 @@ If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup.
 
 Torrent files are not deleted here. infinidysk stops tracking them, and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes them later. When Sonarr or Radarr has a torrent login, infinidysk first [keeps a missing file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed, or until it knows that nothing replaces it.
 
-If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
+A reconciliation run deletes nothing and holds the list under **Library cleanup on hold** on the Health page in two cases:
+
+- It would delete more than 5% of an Arr's owned items.
+- You have set library folders, but infinidysk cannot see part of the Arr's library. The Arr then lists a file that infinidysk has no record of, in a folder that is not mounted or not in your library folders. To let the daily check decide by itself again, mount that folder and add the Arr's root folder to your [library folders](/v2/operate/library-folders/).
+
+Review the listed paths there and choose **Keep all** or **Delete files**. **Delete files** deletes only the files that the Arr still lacks.
 
 ### Very long Arr queues
 
