@@ -23,7 +23,7 @@ The Queue page combines active jobs at the top with finished history below (50 r
 - **Mark all as seen** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>: hides finished imports from the default view in this browser, including failed ones. Search or filter by status to find them again. It deletes nothing.
 - **History** goes back 30 days. infinidysk then forgets the entry and keeps the files; see [what infinidysk deletes](/v2/operate/maintenance/#what-infinidysk-deletes-and-when).
 - **Usenet and Torrents tabs:** with a [debrid account](/v2/torrents/debrid-accounts/), torrents have a tab of their own. It shows running, finished and refused torrents with the reason. See [Add torrents by hand](/v2/torrents/add-by-hand/).
-- **Arr queue alerts:** surfaces finished downloads that need manual intervention in an Arr, plus warnings when an Arr queue exceeds 10,000 entries.
+- **Arr queue alerts:** surfaces finished downloads and failed torrents that need manual intervention in an Arr, plus warnings when an Arr queue exceeds 10,000 entries.
 
 ## Explorer
 

@@ -19,7 +19,7 @@ When every torrent was added, the dialog closes. Otherwise it lists the result o
 | Result | What it means |
 |--------|---------------|
 | **Added** | infinidysk works on it. |
-| **Already in the list** | You added this torrent before. To change the choice, remove it from the list first. |
+| **Already in the list** | You added this torrent before. If it failed, press **Retry** in the list. To change the choice, remove it from the list first. |
 | **Refused** | infinidysk or the service did not take it. The reason is below the name. |
 | **Not added** | infinidysk cannot use this link or file, or the torrent is in the list with another account. The reason is below the name. |
 

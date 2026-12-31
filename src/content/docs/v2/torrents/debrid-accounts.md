@@ -21,7 +21,7 @@ Players never contact the service. All data goes through infinidysk, so your ser
 1. Open Settings > Sources > Debrid and press **Add account**.
 2. Pick the **Service**.
 3. Get the **API token** from your account page at the service. The link below the field opens it: [TorBox](https://torbox.app/settings) or [Real-Debrid](https://real-debrid.com/apitoken).
-4. Paste the token and press **Test connection**. It should say **The token works**.
+4. Paste the token and press **Test connection**. It should say **The token works**. Without a paid plan, the test fails and says so.
 5. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
 
 The account shows **Connected**, with its plan and the date the plan ends.
@@ -43,19 +43,18 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 | **Allowance used up** | An allowance or all download slots are used, or the service starts no new downloads for now. New torrents wait. Files play as long as the service delivers them. | Wait. infinidysk tries again at the time the account shows. |
 | **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
 | **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
-| **Disabled** | You turned the account off. | Turn on **Enabled** in the account. |
+| **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
 
 When an account is disabled, its token is rejected or its plan ended, torrents that were accepted before wait. New ones are refused.
 
 ## Plan limits
 
-The service sets the limits, and your plan decides how high they are.
+The service sets the limits, and your plan decides how high they are. Open the account to see these two:
 
 - **Takes torrents up to …** is the largest torrent your plan allows. The service refuses larger ones.
-- **Download slots** are the downloads that can run at the same time. When all slots are used, a new download waits.
-- **The service starts no new downloads for now** means that you added many torrents in a short time. The account shows when that ends.
+- **The service starts no new downloads for now** means that you added many torrents in a short time. The line says when that ends.
 
-A torrent that TorBox already has uses no download slot.
+A plan also has a number of download slots. That is how many downloads can run at the same time. When all are used, a new download waits. A torrent that TorBox already has uses no slot.
 
 When the traffic allowance of a Real-Debrid account is spent, its files stop until it resets. The account can still show **Connected**. Library scans use this allowance too.
 

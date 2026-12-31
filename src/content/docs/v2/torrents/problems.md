@@ -56,7 +56,7 @@ These are not in the list and not counted. The reason is in the [log](/v2/operat
 - **The debrid service makes no progress with this download. Nobody may be sharing it.** There was no progress for 24 hours. Take another release.
 - **TorBox packed this torrent into an archive, which cannot be played.** or **Real-Debrid packed several files of this torrent into one archive.** Take another release. See [Archives](#archives).
 - **The torrent is no longer in the … account.** Somebody or another program removed it at the service. Press **Retry**.
-- **A wanted file is not selected in the … account.** The torrent was added with other files. If no file in your library plays from it, remove it at the service, then press **Retry**. If it then fails because the torrent is no longer in the account, press **Retry** once more. Otherwise take another release.
+- **A wanted file is not selected in the … account.** or **This torrent has other files selected in the Real-Debrid account.** The torrent was added with other files. If no file in your library plays from it, remove it at the service, then press **Retry**. Otherwise take another release.
 
 ## Account errors
 
@@ -96,10 +96,10 @@ For the same reason, infinidysk refuses an album at Real-Debrid when a part of i
 
 ## The Arr does not import a torrent
 
-First read the warning in the queue of Sonarr or Radarr. Then open the same torrent in Queue > **Torrents** in infinidysk.
+First read the warning in the queue of Sonarr or Radarr. The Queue page in infinidysk has the reason too: open **Downloads** under **… download needs you in the Arr before it can import**. Then find the torrent in Queue > **Torrents**.
 
 - **It shows Failed:** [remove it in the Arr](/v2/torrents/sonarr-radarr/#if-a-download-fails-later).
-- **It shows Completed:** act on the warning. The Queue page in infinidysk has it too: open **Downloads** under **… download needs you in the Arr before it can import**.
+- **It shows Completed:** act on the warning.
   1. If the path does not exist, check that the Arr sees the mount or the STRM folder. See [Common mistakes](/v2/install/paths/#common-mistakes).
   2. For any other reason, import or remove the torrent in the Arr yourself. [Clear stuck imports](/v2/install/connect-arr/#add-the-arr-to-infinidysk) does not act on torrents.
 - **It shows another state:** wait.
@@ -108,7 +108,7 @@ A season pack that still waits for a file can show a warning too. Then wait.
 
 ## The Arr cannot connect
 
-- **The test fails with a wrong username or password:** copy both again from the login in infinidysk. After several wrong passwords, infinidysk blocks that address for some time.
+- **The test fails with a wrong username or password:** copy both again from the login in infinidysk. After several wrong passwords, infinidysk also refuses the right one for some time. The [log](/v2/operate/logs-traces/) then says `too many failed logins`. Wait, then test again.
 - **The test fails with another error:** check **URL Base**. It must be `/qbittorrent`. The field is one of the advanced settings.
 - **The login says that no connected Arr matched it:** add the Arr under Settings > Automation > Arr instances, or check its connection there.
 

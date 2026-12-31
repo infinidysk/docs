@@ -50,7 +50,7 @@ For Arrs with full queue and library support, infinidysk 2.x does the following.
 - runs daily library reconciliation against the Arr to remove items whose library file was deleted;
 - asks the Arr for a replacement when [health checks](/v2/how-it-works/health/) find a broken file.
 
-Clearing stuck entries and automatic replacement are for Usenet. infinidysk only reports a stuck torrent, and [you decide about a lost torrent file](/v2/torrents/health/#when-a-file-is-lost).
+Clearing stuck entries and automatic replacement are for Usenet. infinidysk only reports a stuck or failed torrent, and [you decide about a lost torrent file](/v2/torrents/health/#when-a-file-is-lost).
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
 

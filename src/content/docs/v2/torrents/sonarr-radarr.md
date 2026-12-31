@@ -59,7 +59,7 @@ Real-Debrid does not say what other users cached. If you rely on torrents, choos
 
 ### If a download fails later
 
-An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
+An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. The Overview page then says **… download needs you in the Arr before it can import**. The Queue page has the reason. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
 
 infinidysk gives up on a download that makes no progress for 24 hours. The service can go on with it and use a download slot, so stop it there too.
 
@@ -121,7 +121,7 @@ When you pick a release by hand in the Arr, only that one is tried. The Arr then
 
 Sonarr and Radarr can replace a file with a better one. The Arr changes its own link at once, so you play the new file. When the Arr has a torrent login, infinidysk keeps the old file on the mount until infinidysk confirms the new one. This also covers old files from Usenet.
 
-You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. If it says that infinidysk cannot see the new file, add the folder of that file to your [library folders](/v2/operate/library-folders/).
+You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. If it says that infinidysk cannot see the new file, add the folder of that file to your [library folders](/v2/operate/library-folders/). If it cannot read the new file, check that the library folder is mounted and readable.
 
 To stop waiting before infinidysk confirms the new file:
 
