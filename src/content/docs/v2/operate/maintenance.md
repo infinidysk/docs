@@ -50,9 +50,15 @@ It needs your [library folders](/v2/operate/library-folders/). The job refuses t
 - no library folder is set, or one is missing, unreadable or empty;
 - fewer than 5 pointers are found;
 - a library conversion is running or unfinished;
-- an Arr does not answer, or one of its root folders is outside every library folder. A root folder that is a symlink counts by where it leads, and the report names the folder to add.
+- an Arr does not answer, or one of its root folders is outside every library folder. A root folder that is a symlink counts by where it leads, and the report names the folder to add. See [A root folder behind a link](#a-root-folder-behind-a-link).
 
 Files open in a player are skipped.
+
+### A root folder behind a link
+
+An Arr's root folder can lie behind a symlink to another disk. When infinidysk cannot follow that link, it does not see what is used there. **Remove unlinked files** and **Remove unused torrent files** then delete nothing. The report says **… leads through the link … to a folder that infinidysk does not see. Mount the disk behind the link in this container too**.
+
+Mount that disk in the infinidysk container at the path the link leads to. If the report then asks you to add the folder, add it to your [library folders](/v2/operate/library-folders/).
 
 ### The 20-hour wait
 
@@ -93,7 +99,7 @@ When an Arr deletes a torrent file, infinidysk only stops tracking it. This job 
 
 A file goes only when two runs at least 20 hours apart both found it unused.
 
-The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five symlinks or STRM files in total. A root folder that is a symlink counts by where it leads. Until then every file stays, and the report says which folder to add.
+The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five symlinks or STRM files in total. A root folder that is a symlink counts by where it leads; see [A root folder behind a link](#a-root-folder-behind-a-link). Until then every file stays, and the report says which folder to add.
 
 Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/add-by-hand/), stay until you confirm. Press **Dry run**, read the list and confirm it. Files that have not waited 20 hours yet need another review later.
 

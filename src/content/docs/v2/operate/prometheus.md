@@ -62,6 +62,38 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 | `infinidysk_provider_rescues_total` | counter | `from`, `to`, `reason` | Segments served by a later provider after an earlier one missed or failed. |
 | `infinidysk_download_permits_free` | gauge | — | Download permits not in use on the active priority level (exported when a permit limit is active). |
 
+### Debrid accounts and torrents
+
+**Not in a release yet.** These metrics appear only when a [debrid account](/v2/torrents/debrid-accounts/) is in the settings. `account` is the name of the account in the settings, and `service` is `torbox` or `real_debrid`. Names of torrents and files are never labels.
+
+| Metric | Type | Labels | Description |
+|--------|------|--------|-------------|
+| `infinidysk_debrid_account_ready` | gauge | `account`, `service` | `1` while the account serves files. A disabled account is `0`. |
+| `infinidysk_debrid_received_bytes_total` | counter | `account`, `service` | Bytes received from the service. |
+| `infinidysk_debrid_served_bytes_total` | counter | `account`, `service` | Bytes given to players and checks. |
+| `infinidysk_debrid_unused_bytes_total` | counter | `account`, `service` | Bytes received and then not needed, for example after a seek. |
+| `infinidysk_debrid_requests_total` | counter | `account`, `service`, `kind` (`api`, `file`) | Requests to the API of the service and to its file hosts. |
+| `infinidysk_debrid_waits_total` | counter | `account`, `service` | Reads that had to wait for bytes. Short waits are normal. |
+| `infinidysk_debrid_wait_seconds_total` | counter | `account`, `service` | Time that reads waited for bytes. |
+| `infinidysk_debrid_open_reads` | gauge | `account`, `service` | Files of the account being read right now. |
+| `infinidysk_debrid_files` | gauge | `account`, `service`, `state` (`available`, `unchecked`, `unknown`, `unavailable`, `returned`, `read_failed`, `suspected`, `missing`) | Files of the account by their [state on the Health page](/v2/torrents/health/#what-health-shows). `missing` is **Lost** there. |
+| `infinidysk_torrent_jobs` | gauge | `state` (`submitted`, `adding`, `resolving`, `downloading`, `verifying`, `publishing`, `failed`) | Unfinished torrents, and failed ones in the history. Refused torrents are not counted. |
+
+The counters start at zero again when infinidysk restarts or the token changes.
+
+This example alerts when a service lost files, and when an account has not been ready for ten minutes:
+
+```yaml
+groups:
+  - name: infinidysk-debrid
+    rules:
+      - alert: DebridFilesLost
+        expr: infinidysk_debrid_files{state="missing"} > 0
+      - alert: DebridAccountNotReady
+        expr: infinidysk_debrid_account_ready == 0
+        for: 10m
+```
+
 ### Cache, imports and health
 
 | Metric | Type | Labels | Description |

@@ -40,7 +40,7 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 |-------|---------------|------------|
 | **Connected** | infinidysk can use the account. | Nothing. |
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
-| **Allowance used up** | An allowance or all download slots are used, or the service starts no new downloads for now. New torrents wait. Files play as long as the service delivers them. | Wait. infinidysk tries again at the time the account shows. |
+| **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents wait. Files that already play may go on. Others may fail until the time the account shows. | Wait. infinidysk tries again at the time the account shows. |
 | **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
 | **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
 | **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
@@ -56,7 +56,7 @@ The service sets the limits, and your plan decides how high they are. Open the a
 
 A plan also has a number of download slots. That is how many downloads can run at the same time. When all are used, a new download waits. A torrent that TorBox already has uses no slot.
 
-When the traffic allowance of a Real-Debrid account is spent, its files stop until it resets. The account can still show **Connected**. Library scans use this allowance too.
+When the traffic allowance of a Real-Debrid account is spent, its files stop until it resets. Library scans use this allowance too.
 
 Real-Debrid takes one new torrent every 20 seconds from infinidysk.
 
@@ -88,9 +88,15 @@ To bring the files back, add the same account again. infinidysk knows it from be
 
 ## Usage
 
-Open an account to see its **Usage**: the data received from the service, the data sent to players, and the number of requests. The Stats page shows the same traffic under **Debrid accounts**. These numbers start at zero again when infinidysk restarts or the token changes.
+Open an account to see its **Usage**: the data received from the service, the data sent to players, and the number of requests. These numbers start at zero again when infinidysk restarts or the token changes. The Stats page shows the traffic for the time you choose, under **Debrid accounts**.
 
 Media server scans count too. See [A media server reads files nobody plays](/v2/help/troubleshooting/#a-media-server-reads-files-nobody-plays).
+
+### The first scan of a large library
+
+A scan opens every file, and the service has to make a new link for each one. infinidysk asks Real-Debrid for about 50 links a minute, and TorBox for about 90. When TorBox does not name its limit, it is about 12. So the first scan of a large library can take hours.
+
+Scan the library once. Then turn off frequent full scans, and let Sonarr and Radarr tell your media server about new files.
 
 ## If it does not work
 

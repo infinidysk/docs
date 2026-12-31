@@ -52,7 +52,7 @@ The Stats page breaks down historical performance across `1 h`, `24 h`, `7 d`, `
 - **By workload:** traffic, errors, misses and latency split across Playback, Imports and Health checks.
 - **Fallback rescues:** how many segments fallback providers saved, which provider needed rescuing most, and why primary requests missed.
 - **Most read files & By app:** top files and top clients across FUSE and WebDAV in the chosen window. `All` covers the last 90 days.
-- **Debrid accounts:** data received from each service, data sent to players, requests and waits. It counts since the last start or token change, not for the chosen window.
+- **Debrid accounts:** data received from each service, data sent to players, requests and waits in the chosen window. **Open now** is the current value.
 - **Library & All time:** total playable catalog size and lifetime read totals.
 
 ## Settings
