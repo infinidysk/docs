@@ -95,7 +95,9 @@ When another Arr releases a shared download, infinidysk keeps the file if HolyAr
 
 ### Daily library reconciliation
 
-Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
+Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching webhook deliveries that were missed while infinidysk was down, and those it could not match to a file. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
+
+When an Arr reports a delete or an upgrade, infinidysk acts at once only if the file's number and path in the Arr both fit its own record. Otherwise the daily check decides, up to a day later. Before that check deletes a file, it looks at the links in your [library folders](/v2/operate/library-folders/), and keeps every file that a link still leads to.
 
 If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Run [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) after the old download leaves history. The job skips downloads still in history.
 

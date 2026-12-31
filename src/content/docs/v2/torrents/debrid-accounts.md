@@ -24,7 +24,7 @@ Players never contact the service. All data goes through infinidysk, so your ser
 4. Paste the token and press **Test connection**. It should say **The token works**. Without a paid plan, the test fails and says so.
 5. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
 
-The account shows **Connected**, with its plan and the date the plan ends.
+The account shows **Connected** and its plan. It also shows when the plan ends, if the service says so.
 
 If your accounts come from environment variables, you cannot change them here. See [Debrid accounts](/v2/reference/environment/#debrid-accounts-debrid).
 
