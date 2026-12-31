@@ -43,7 +43,7 @@ const v2Sidebar = [
 			{ label: 'Connect a debrid account', slug: 'v2/torrents/debrid-accounts' },
 			{ label: 'Use torrents with Sonarr and Radarr', slug: 'v2/torrents/sonarr-radarr' },
 			{ label: 'Add torrents by hand', slug: 'v2/torrents/add-by-hand' },
-			{ label: 'How long hosted files stay', slug: 'v2/torrents/hosted-files' },
+			{ label: 'Health of torrent files', slug: 'v2/torrents/health' },
 			{ label: 'Problems with torrents', slug: 'v2/torrents/problems' },
 		],
 	},

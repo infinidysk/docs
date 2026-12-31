@@ -8,7 +8,7 @@ import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import overviewDark from '../../../assets/v2-overview-dark.png';
 import overviewLight from '../../../assets/v2-overview-light.png';
 
-infinidysk 2.x is infinidysk (formerly NzbDAV) rewritten from scratch in Rust. It keeps what Sonarr, Radarr and your media server talk to (the SABnzbd API and the WebDAV paths) and replaces everything behind it with one native binary. It streams from Usenet, from torrents in a TorBox or Real-Debrid account, or from both.
+infinidysk 2.x is infinidysk (formerly NzbDAV) rewritten from scratch in Rust. It keeps what Sonarr, Radarr and your media server talk to (the SABnzbd API and the WebDAV paths) and replaces everything behind it with one native binary. It streams from Usenet, from [torrents in a TorBox or Real-Debrid account](/v2/torrents/debrid-accounts/), or from both.
 
 <div class="screenshot-dark">
 	<Image src={overviewDark} alt="infinidysk 2.x Overview page showing active reads, 24-hour download activity and summary tiles for reads, stalls, provider misses, imports, health checks and cache" class="screenshot" loading="eager" />
@@ -24,8 +24,7 @@ Keep your 1.x install and its config until you are happy with 2.x. 1.x stays sup
 ## Start here
 
 <CardGrid>
-	<LinkCard title="New install" description="Run 2.x with Docker, add providers and connect your Arrs and media server." href="/v2/install/docker/" />
-	<LinkCard title="Torrents and debrid" description="Play torrents from a TorBox or Real-Debrid account, with or without Usenet." href="/v2/torrents/debrid-accounts/" />
+	<LinkCard title="New install" description="Run 2.x with Docker, add Usenet providers or a debrid account, and connect your Arrs and media server." href="/v2/install/docker/" />
 	<LinkCard title="Upgrade from 1.x" description="Import your 1.x config, library and history into 2.x." href="/v2/upgrade/" />
 </CardGrid>
 
@@ -36,7 +35,7 @@ Keep your 1.x install and its config until you are happy with 2.x. 1.x stays sup
 		2.x mounts the library itself over FUSE. No rclone sidecar, no RC notifications, no VFS cache flags.
 	</Card>
 	<Card title="One port">
-		The UI, the SABnzbd API and WebDAV all share port 3000.
+		The UI, the SABnzbd and qBittorrent APIs and WebDAV all share port 3000.
 	</Card>
 	<Card title="Written in Rust">
 		No runtime and no garbage collector. Starts in under 0.2 seconds and uses less than half the CPU per GB streamed. See [why Rust](/v2/whats-new/#why-rust).

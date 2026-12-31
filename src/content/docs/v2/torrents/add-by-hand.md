@@ -1,6 +1,6 @@
 ---
 title: Add torrents by hand
-description: Add magnet links and torrent files on the Queue page of infinidysk 2.x, choose the debrid account, and see what each state means.
+description: Add magnet links and `.torrent` files on the Queue page of infinidysk 2.x, choose the debrid account, and see what each state means.
 ---
 
 You can add a torrent yourself, without Sonarr or Radarr. You need a [debrid account](/v2/torrents/debrid-accounts/) that is enabled.
@@ -9,12 +9,9 @@ You can add a torrent yourself, without Sonarr or Radarr. You need a [debrid acc
 
 1. Open **Queue** and select the **Torrents** tab.
 2. Press **Add torrents**.
-3. Paste **Magnet links**, one on each line. Or press **Choose files** and pick torrent files. You can do both, for up to 50 torrents at once.
+3. Paste **Magnet links**, one on each line. Or press **Choose files** and pick `.torrent` files. You can do both, for up to 50 torrents at once.
 4. Pick the **Debrid account** and the **Category**. The category is the folder under `/content` where the files appear.
-5. Choose what the service may do:
-   - **Cached only** (TorBox) adds a torrent only when TorBox has it ready.
-   - **Already in this account** (Real-Debrid) adds a torrent only when a finished copy is in your account. Nearly every torrent is refused.
-   - **Allow downloads** lets the service download what it does not have. This uses a download slot and can take hours.
+5. Choose [what the service may do](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do): **Cached only** or **Already in this account**, or **Allow downloads**.
 6. Press **Add torrents**.
 
 When every torrent was added, the dialog closes. Otherwise it lists the result of each one:
@@ -22,9 +19,9 @@ When every torrent was added, the dialog closes. Otherwise it lists the result o
 | Result | What it means |
 |--------|---------------|
 | **Added** | infinidysk works on it. |
-| **Already in the list** | You added this torrent before, with the same choice. |
+| **Already in the list** | You added this torrent before. To change the choice, remove it from the list first. |
 | **Refused** | infinidysk or the service did not take it. The reason is below the name. |
-| **Not added** | This is not a magnet link or torrent file that infinidysk can use. |
+| **Not added** | infinidysk cannot use this link or file, or the torrent is in the list with another account. The reason is below the name. |
 
 Press **Add more** to correct the rest.
 
@@ -38,17 +35,15 @@ With Real-Debrid you get only common video files, and MP3, FLAC and M4A audio. [
 
 | State | What happens |
 |-------|--------------|
-| **Waiting to start** | infinidysk has the torrent and has sent nothing yet. |
-| **Adding to the account** | infinidysk adds the torrent at the service. |
 | **Waiting for the service** | The service looks for the file list of the torrent. |
-| **Downloading** | The service downloads it. You see the progress, the speed and the time left. |
 | **Checking files** | infinidysk reads a little of the files to see that the service delivers them. |
-| **Adding to the library** | infinidysk makes the folder and the files. |
-| **Completed** | The files are in the library. |
-| **Waiting** | Something holds it up. The reason is below the name. infinidysk goes on by itself. |
-| **Paused** | You paused it. |
-| **Refused** | Nothing was started. The reason is below the name. |
+| **Waiting** | Something holds it up. The reason is below the name. infinidysk tries again by itself. |
+| **Refused** | infinidysk or the service did not take it. The reason is below the name. |
 | **Failed** | It cannot go on without you. The reason is below the name. |
+
+The other states say what happens now: the torrent waits, downloads, is added to the library, is paused or is done.
+
+If a magnet link was refused with **Allow downloads**, it can [already be in your account](/v2/torrents/problems/#refused-torrents).
 
 Open **Details** from the row to see the files, the folder, the dates and the full reason.
 
@@ -68,4 +63,4 @@ Open **Explorer** and look in the category folder. A torrent file has a cloud ic
 
 No cleanup removes these files unless you confirm it. To remove them, use **Remove** in Explorer. Nothing is deleted at the service.
 
-[How long hosted files stay](/v2/torrents/hosted-files/) explains why a file can stop playing later.
+[Health of torrent files](/v2/torrents/health/) explains why a file can stop playing later.

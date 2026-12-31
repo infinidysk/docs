@@ -50,7 +50,7 @@ For Arrs with full queue and library support, infinidysk 2.x does the following.
 - runs daily library reconciliation against the Arr to remove items whose library file was deleted;
 - asks the Arr for a replacement when [health checks](/v2/how-it-works/health/) find a broken file.
 
-Clearing stuck entries and automatic replacement are for Usenet. infinidysk only reports a stuck torrent, and [you decide about a lost torrent file](/v2/torrents/hosted-files/#when-a-file-is-lost).
+Clearing stuck entries and automatic replacement are for Usenet. infinidysk only reports a stuck torrent, and [you decide about a lost torrent file](/v2/torrents/health/#when-a-file-is-lost).
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
 
@@ -99,7 +99,7 @@ Once a day, infinidysk reads each enabled Arr's library inventory and deletes vi
 
 If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Run [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) after the old download leaves history. The job skips downloads still in history.
 
-Torrent files are not deleted here. infinidysk lets go of them, and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes them later. When Sonarr or Radarr has a torrent login, infinidysk first [keeps a missing file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until it knows that nothing replaces it, or that the new file is there.
+Torrent files are not deleted here. infinidysk stops tracking them, and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes them later. When Sonarr or Radarr has a torrent login, infinidysk first [keeps a missing file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed, or until it knows that nothing replaces it.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 

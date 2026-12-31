@@ -84,7 +84,7 @@ You can confirm a held report or a dry run. Files a run found unlinked at least 
 
 Removes files of [debrid accounts](/v2/torrents/debrid-accounts/) that nothing needs any more. It removes them from infinidysk only. **Nothing at the debrid service is deleted.** The job runs in every window when there are torrent files.
 
-An Arr that deletes a torrent file only lets it go. This job removes the file later. A file is unused when all of these are true:
+When an Arr deletes a torrent file, infinidysk only stops tracking it. This job removes the file later. A file is unused when all of these are true:
 
 - no Arr has it or waits for it;
 - no symlink or STRM file in your library folders points to it;
@@ -93,13 +93,13 @@ An Arr that deletes a torrent file only lets it go. This job removes the file la
 
 A file goes only when two runs at least 20 hours apart both found it unused.
 
-The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr. Until then every file stays, and the report says what is missing.
+The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five links or STRM files together. Until then every file stays, and the report says what is missing.
 
 Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/add-by-hand/), stay until you confirm. Press **Dry run**, read the list and confirm it. Files that have not waited 20 hours yet need another review later.
 
-The job also waits for your review when a library folder left the settings or lost most of its links since the last run, or when too many files are unused at once.
+The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once.
 
-The other jobs on this page do not remove torrent files. A library link to a torrent file that is gone waits for your review in **Remove dead links**.
+The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them.
 
 ## Remove unread downloads
 

@@ -56,10 +56,10 @@ Without `/dev/fuse`, leave out `devices`, `cap_add`, `security_opt` and the last
 
 1. Run `docker compose up -d`.
 2. Open `http://<host>:3000` and create the admin account.
-3. Add your providers. See [Providers](/v2/install/providers/).
+3. Add your [Usenet providers](/v2/install/providers/) or connect a [debrid account](/v2/torrents/debrid-accounts/).
 4. Choose between symlinks and STRM files. See [Choose an import strategy](/v2/install/import-strategy/).
 5. Plan your folders. See [Which path goes where](/v2/install/paths/).
-6. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/).
+6. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/), and for torrents [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). With only a debrid account, skip the SABnzbd part.
 7. Share the mount or public URL with your media server. See [Connect your media server](/v2/install/media-servers/).
 
 :::caution

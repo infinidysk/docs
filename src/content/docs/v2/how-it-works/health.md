@@ -5,7 +5,7 @@ description: How 2.x finds missing articles, when it asks an Arr for a replaceme
 
 Health checks look for files whose articles have gone missing from your providers, ideally before you press play. A file that cannot be fixed is replaced through its Arr.
 
-This page is about files from Usenet. Files from TorBox and Real-Debrid have other checks and other states. See [How long hosted files stay](/v2/torrents/hosted-files/).
+This page is about files from Usenet. Files from TorBox and Real-Debrid have other checks and other states. See [Health of torrent files](/v2/torrents/health/).
 
 ## Principles
 

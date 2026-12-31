@@ -1,9 +1,9 @@
 ---
-title: How long hosted files stay
+title: Health of torrent files
 description: Why files at TorBox and Real-Debrid can disappear, what the Health page of infinidysk 2.x shows then, and what to do.
 ---
 
-A torrent file in your library is not on your disk. The debrid service has it, and the service decides how long it stays. Your library link can be fine while the file behind it is gone.
+A torrent file is a file in your library that comes from a debrid service. It is not on your disk, and the service decides how long it stays. Your library link can be fine while the file behind it is gone.
 
 ## What the services do
 
@@ -12,7 +12,7 @@ A torrent file in your library is not on your disk. The debrid service has it, a
 | TorBox | Removes the files of a torrent 30 days after anybody at TorBox last downloaded them. |
 | Real-Debrid | Links to the files stop working after some months, even when the torrent still shows as finished in your account. |
 
-These are rules of the services, and they can change. infinidysk does not read or add files only to keep them there.
+These are rules of the services, and they can change. infinidysk does not read files only to keep them there.
 
 :::caution[This is not a backup]
 Do not use a debrid account as the only place for a file that you cannot get again.
@@ -36,12 +36,12 @@ Open **Health** and look at **Torrent files**. It has one part for each account 
 
 | State | What it means | What to do |
 |-------|---------------|------------|
-| **Available** | Nothing speaks against this file. | Nothing. |
+| **Available** | The last check found no problem. | Nothing. |
 | **Unchecked** | Nobody has checked this file yet. | Nothing, or press **Check access**. |
 | **Not confirmed** | The last check got no clear answer. | Wait. infinidysk checks again. |
 | **Unavailable** | The service says that it cannot serve the file now. | Wait. This can pass. |
 | **Maybe lost** | The service said once that it does not have the file. | Wait. A second check decides. |
-| **Lost** | The service no longer has the file, or could not serve it for a day. | [Replace or remove it](#when-a-file-is-lost). |
+| **Lost** | The service no longer has the file, or could not serve it for a day. | [Replace or remove it](#when-a-file-is-lost). At Real-Debrid, first press **Check access**: infinidysk checks a lost file there again only when somebody plays it. |
 | **Read failed** | A player or a check asked for data and did not get it. | Press **Check access**. |
 | **Back again** | The service has a lost file again. | Press **Check access** to prove that it can be read. |
 | **Account down** | The account serves nothing now. | [Look at the account](/v2/torrents/debrid-accounts/#what-the-states-mean). |
@@ -62,20 +62,22 @@ If parts of the file failed before, the check reads those first. When there is m
 
 1. Open the episode or movie in Sonarr or Radarr.
 2. Start an interactive search and pick another release.
-3. If the Arr rejects the release because it already has a file, delete the file in the Arr first. Then search again.
 
-The Arr can pick a torrent or a Usenet release. infinidysk [keeps the old file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is proved to be there.
+The Arr can pick a torrent or a Usenet release. infinidysk [keeps the old file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed.
 
 **No Arr has the file.** Health says **No Arr has this file. Open it to remove it from infinidysk.** Open the file and press **Remove**.
 
 ## When many files stop at once
 
-This is almost always the account, not the files. Open Settings > Sources > Debrid. If the account is disabled, removed, without a plan or has a rejected token, fix that first. The files play again when the service confirms the account. Do not delete files in the Arr because of this.
+This is almost always the account, not the files. Open Settings > Sources > Debrid. If the account is disabled, removed, without a plan or has a rejected token, fix that. The files play again when the service confirms the account.
+
+:::caution
+Do not delete files in the Arr because of an account problem.
+:::
 
 ## What infinidysk never does
 
 - It does not delete anything at the service.
-- It does not count a file as lost because the service was offline.
 - It does not switch a file to another account or another release.
 
-When an Arr deletes a torrent file, infinidysk lets go of it. The job [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes it from infinidysk later. The copy at the service stays until you or the service remove it.
+When an Arr deletes a torrent file, infinidysk stops tracking it. The job [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes it from infinidysk later. The copy at the service stays until you or the service remove it.

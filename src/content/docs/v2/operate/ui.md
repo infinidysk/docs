@@ -33,7 +33,7 @@ Explorer lets you browse, filter, inspect and manage every virtual file in your 
 - **Filters:** filter by filename, health state, item kind (plain file, archive/multipart, folder), repair state, encryption, category, minimum size (GB) and age (`24 h`, `7 d`, `30 d`).
 - **File details drawer:** click any file to view its segments, encryption status, `ffprobe` media codecs (video, audio, subtitles, HDR), 90-day read history, mount paths and health history. From here you can **Play**, **Download**, **Copy stream link** (a signed 6-hour `/view` URL), **Export NZB**, **Re-check**, **Repair via Arr**, **Analyze**, or run [PAR2 availability and repair](/v2/how-it-works/health/#par2-repair).
 - **Remove files or folders** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>: remove a single file or a whole release folder straight from the row menu or details drawer, with a live preview of affected items and an option to remove the matching history entry too. Deleting in Explorer does not notify an Arr; if an Arr imported the file, remove it in the Arr instead.
-- **Torrent files:** the details show the debrid account and offer [**Check access**](/v2/torrents/hosted-files/#check-access). To list them, set the **Kind** filter to **Torrent file**.
+- **Torrent files:** the details show the debrid account and offer [**Check access**](/v2/torrents/health/#check-access). To list them, set the **Kind** filter to **Torrent file**.
 
 ## Playback tester
 
