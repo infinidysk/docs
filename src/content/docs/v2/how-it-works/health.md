@@ -60,7 +60,7 @@ A broken file no Arr imported (unowned) is deleted by default. Installs upgraded
 ## Using the Health page
 
 - **Needs action:** Select files on the current page or across all pages to run bulk **Re-check**, **Try another replacement**, or **Remove** actions.
-- **Library cleanup on hold:** Appears when [daily Arr library reconciliation](/v2/install/connect-arr/#daily-library-reconciliation) finds more than 5% of an Arr's files missing, or finds files missing while it cannot see part of the Arr's library. You can **Keep all** or **Delete files**.
+- **Library cleanup on hold:** Appears when [daily Arr library reconciliation](/v2/install/connect-arr/#daily-library-reconciliation) finds more than 5% of an Arr's files missing. For an Arr with a torrent login it also appears when files are missing while infinidysk cannot see part of the Arr's library. You can **Keep all** or **Delete files**.
 - **Rejected releases:** Lists releases currently blocklisted for 14 days after replacement requests.
 - **History:** Searchable 30-day log of health check results, filterable by outcome.
 

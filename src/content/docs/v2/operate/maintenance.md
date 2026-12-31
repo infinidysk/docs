@@ -11,7 +11,7 @@ Maintenance jobs are housekeeping tasks. Each one can run by hand or once in eve
 |------|------|---------------|
 | Download history entries | 30 days after the download finished. The files stay. | Always |
 | Unused NZBs | After **Keep unused NZBs**, 30 days by default | Yes |
-| Files whose copy in the Arr is gone | When the Arr reports it, or at the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) | Yes, with an Arr connected |
+| Files that the Arr no longer has and no library link leads to | When the Arr reports it, or at the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) | Yes, with an Arr connected |
 | Broken files no Arr imported | When a [health check](/v2/how-it-works/health/#settings) confirms the damage | Yes on a new install. After an upgrade from 1.x or a migration, they stay in **Needs action**. |
 | STRM files no Arr imported | Once a day, when the download or its history entry is gone | Always |
 | Unused torrent files | [Remove unused torrent files](#remove-unused-torrent-files) | Always, when there are torrent files |

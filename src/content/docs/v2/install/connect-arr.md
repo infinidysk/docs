@@ -97,18 +97,17 @@ When another Arr releases a shared download, infinidysk keeps the file if HolyAr
 
 Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching webhook deliveries that were missed while infinidysk was down, and those it could not match to a file. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
 
-When an Arr reports a delete or an upgrade, infinidysk acts at once only if the file's number and path in the Arr both fit its own record. Otherwise the daily check decides, up to a day later. Before that check deletes a file, it looks at the links in your [library folders](/v2/operate/library-folders/), and keeps every file that a link still leads to.
+If you remove a title from the Arr and keep its files, infinidysk keeps them too, as long as their links stay in one of your [library folders](/v2/operate/library-folders/).
+
+When an Arr reports a delete or an upgrade, infinidysk acts at once only if the file's number and path in the Arr both fit its own record. Otherwise the daily check decides, up to a day later. Before that check deletes a file, it looks at the links in your library folders, and keeps every file that a link still leads to.
 
 If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Run [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) after the old download leaves history. The job skips downloads still in history.
 
 Torrent files are not deleted here. infinidysk stops tracking them, and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes them later. When Sonarr or Radarr has a torrent login, infinidysk first [keeps a missing file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until the new one is confirmed, or until it knows that nothing replaces it.
 
-A reconciliation run deletes nothing and holds the list under **Library cleanup on hold** on the Health page in two cases:
+A run that would delete more than 5% of an Arr's owned items deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**. **Delete files** deletes only the files that the Arr still lacks and that no link leads to.
 
-- It would delete more than 5% of an Arr's owned items.
-- You have set library folders, but infinidysk cannot see part of the Arr's library. The Arr then lists a file that infinidysk has no record of, in a folder that is not mounted or not in your library folders. To let the daily check decide by itself again, mount that folder and add the Arr's root folder to your [library folders](/v2/operate/library-folders/).
-
-Review the listed paths there and choose **Keep all** or **Delete files**. **Delete files** deletes only the files that the Arr still lacks.
+A run also deletes nothing for an Arr while you have set library folders, but infinidysk cannot see part of that Arr's library: a link or a library folder cannot be read, or the Arr lists a file that infinidysk has no record of and that is missing in your library folders. The log names it, and infinidysk tries again later. Mount that folder to let the daily check decide again. For an Arr with a torrent login, infinidysk holds the list in this case too, also when that file is outside your library folders. Then add the Arr's root folder to them.
 
 ### Very long Arr queues
 
