@@ -105,7 +105,7 @@ Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/ad
 
 The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once. It keeps waiting for your review until you confirm a report that names that folder.
 
-The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them.
+The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them. Delete them yourself if you do not need them.
 
 ## Remove unread downloads
 
