@@ -92,7 +92,7 @@ The host under **qBittorrent connection** is the one your browser uses. The Arr 
 It refuses torrents from an indexer that has a seed ratio or a seed time. Do not use a private tracker, or an indexer that requires you to seed.
 :::
 
-The Arr must see the mount or the STRM folder, the same as for Usenet. See [Which path goes where](/v2/install/paths/). Without FUSE, see [Without FUSE](/v2/operate/webdav/#without-fuse).
+The Arr must see the mount or the STRM folder, the same as for Usenet. See [Which path goes where](/v2/install/paths/) and [Without FUSE](/v2/operate/webdav/#without-fuse).
 
 ## 5. Check that it works
 

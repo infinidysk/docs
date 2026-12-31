@@ -32,7 +32,7 @@ To change a login, open Settings > Automation > Download client and edit it.
 - **Full disc releases are not supported.** The torrent is a Blu-ray or DVD folder. Take another release.
 - **No importable files found.** or **No video files found.** The torrent has nothing that this Arr can import. Take another release.
 - **Real-Debrid refused this torrent.** Real-Debrid blocks this torrent for good, or it paused your account after many adds. Real-Debrid sends the same error for both. Wait a few minutes. If it happens again, take another release.
-- **… none of its trackers is a plain public announce address.** The service does not have the torrent ready, and infinidysk does not let it download this one. See [Private torrents](#private-torrents).
+- **… none of its trackers is a plain public announce address, so they are not passed on.** The service does not have the torrent ready, and infinidysk does not let it download this one. See [Private torrents](#private-torrents).
 - **This torrent is already in another category or has failed. Remove it there first.** The Arr sent this torrent before. Remove it under Queue > **Torrents**.
 - **This torrent is in the Real-Debrid account already, with other files selected. If no file in your library plays from it, remove it there and try again. Otherwise take another release.** You, another program or an earlier import added it.
 
@@ -76,14 +76,13 @@ infinidysk also never sends a tracker address with a personal key to the service
 
 infinidysk refuses a torrent when the Arr asks to seed it. In Sonarr and Radarr, each indexer has seed fields, such as **Seed Ratio** and **Seed Time**. All of them must be empty, also the one for season packs.
 
-If an indexer requires you to seed, do not use it with infinidysk. In the Arr, set the download client of that indexer to a real torrent client.
+For an indexer that requires you to seed, set a real torrent client as its download client in the Arr.
 
 ## Archives
 
 infinidysk cannot play files that are packed in an archive at a debrid service. This also applies to stored archives, which it can play from Usenet.
 
-- **Before the download:** infinidysk refuses a torrent when it can see that it holds only archives.
-- **After the download:** a service can pack files into an archive by itself. The torrent then fails. Take another release.
+infinidysk refuses a torrent when it can see that it holds only archives. A service can also pack the files after the download. The torrent then fails.
 
 ## Subtitles are missing with Real-Debrid
 
@@ -105,7 +104,7 @@ First read the warning in the queue of Sonarr or Radarr. Then open the same torr
   2. For any other reason, import or remove the torrent in the Arr yourself. [Clear stuck imports](/v2/install/connect-arr/#add-the-arr-to-infinidysk) does not act on torrents.
 - **It shows another state:** wait.
 
-A season pack that still waits for a file can show a warning too. Wait in that case.
+A season pack that still waits for a file can show a warning too. Then wait.
 
 ## The Arr cannot connect
 
@@ -119,8 +118,6 @@ A season pack that still waits for a file can show a warning too. Wait in that c
 2. Press **Check access**.
 3. If the check works, the service delivers the file. The cause is then the player, the mount or the network. Follow [Playback buffers or stops](/v2/help/troubleshooting/#playback-buffers-or-stops).
 4. If the check fails, read the state. [What Health shows](/v2/torrents/health/#what-health-shows) says what to do.
-
-A player that waits for a file when the account stops can hang for up to a minute.
 
 ## Still stuck?
 
