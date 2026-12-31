@@ -40,7 +40,7 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 |-------|---------------|------------|
 | **Connected** | infinidysk can use the account. | Nothing. |
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
-| **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents may have to wait. Files that already play may go on, and others may fail. | Wait. The account shows when infinidysk tries again. The service does not say when the account recovers. |
+| **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents may have to wait. Files that already play may go on, and others may fail. | Wait. The account shows when infinidysk tries again. The account may need longer than that. |
 | **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
 | **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
 | **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
@@ -88,7 +88,7 @@ To bring the files back, add the same account again. infinidysk knows it from be
 
 ## Usage
 
-Open an account to see its **Usage**: the data **Received** from the service, the data **Used** by players and checks, and the number of requests. These numbers start at zero again when infinidysk restarts or the token changes. The Stats page shows the traffic for the time you choose, under **Debrid accounts**.
+Open an account to see its **Usage**: the data **Received from the service**, the data **Used** by players and checks, and the number of requests. These numbers start at zero again when infinidysk restarts or the token changes. The Stats page shows the traffic for the time you choose, under **Debrid accounts**.
 
 Media server scans count too. See [A media server reads files nobody plays](/v2/help/troubleshooting/#a-media-server-reads-files-nobody-plays).
 
