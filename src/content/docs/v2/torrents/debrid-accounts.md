@@ -1,0 +1,92 @@
+---
+title: Connect a debrid account
+description: Add a TorBox or Real-Debrid account to infinidysk 2.x, find its API token, and see what happens when you disable, remove or replace it.
+---
+
+A debrid service downloads torrents to its own servers. infinidysk adds the finished files to your library and streams them from your account when something reads them. It works with **TorBox** and **Real-Debrid**.
+
+infinidysk does not connect to other torrent users, and it does not seed. You do not need a Usenet provider for this. You can also use both.
+
+## Before you start
+
+- You need a TorBox or Real-Debrid account with a plan that allows access through the API.
+- Read the terms of the service. They decide what you may do with the account.
+- Use the account from one place. The service sees the IP address of the server that runs infinidysk. A service can warn or lock an account that is used from several addresses.
+- The [provider proxy](/v2/install/providers/#provider-proxy) is for Usenet only. infinidysk does not send debrid traffic through it.
+
+Players never contact the service. All data goes through infinidysk, so your server downloads every byte that a player reads.
+
+## Add the account
+
+1. Open Settings > Sources > Debrid and press **Add account**.
+2. Pick the **Service**.
+3. Get the **API token** from your account page at the service. The link below the field opens it: [TorBox](https://torbox.app/settings) or [Real-Debrid](https://real-debrid.com/apitoken).
+4. Paste the token and press **Test connection**. It should say **The token works**.
+5. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
+
+The account shows **Connected**, with its plan and the date the plan ends.
+
+:::caution
+The token gives full access to your account at the service. Do not share it. infinidysk never shows or logs it, but [database backups](/v2/operate/backups/) contain it.
+:::
+
+You can add up to 16 accounts. Each one must belong to another user at the service. To use an account from Sonarr or Radarr, go on with [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/).
+
+## What the states mean
+
+| State | What it means | What to do |
+|-------|---------------|------------|
+| **Connected** | infinidysk can use the account. | Nothing. |
+| **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
+| **Allowance used up** | The service takes no new torrents for now. New torrents wait. infinidysk does not stop playback. | Wait. The account shows when new torrents resume, if the service says so. |
+| **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
+| **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
+| **Disabled** | You turned the account off. | Turn on **Enabled** in the account. |
+
+## Plan limits
+
+The service sets the limits, and your plan decides how high they are. infinidysk shows what the service tells it.
+
+- **Takes torrents up to …** is the largest torrent your plan allows. The service refuses larger ones.
+- **Download slots** are the downloads that can run at the same time. When all slots are used, a new download waits. It goes on when a slot is free.
+- **The service starts no new downloads for now** means that you added many torrents in a short time. The line says when that ends.
+
+A torrent that TorBox already has uses no download slot.
+
+Real-Debrid takes one new torrent every 20 seconds from infinidysk. A large batch takes some time.
+
+## Disable an account
+
+Open the account, turn off **Enabled** and save.
+
+- Its files stop playing at once, also those that are open in a player.
+- Its torrents wait.
+- Nothing is removed, here or at the service. Your library links stay.
+
+Turn **Enabled** on again to go on. The files play as soon as the service confirms the account.
+
+## Remove an account
+
+Press the remove button beside the account. The dialog says how many files and logins use it.
+
+- Its files stop working at once. They stay in your library.
+- Each [torrent login](/v2/torrents/sonarr-radarr/) that used the account refuses torrents until you pick another account.
+- Nothing is deleted at the service.
+
+To bring the files back, add the same account again. infinidysk knows it from before, and its files work again when you save. Then open each torrent login, pick the account and choose again what the service may do.
+
+## Change the token or the account
+
+**A new token for the same user:** open the account, enter the new token and save. The files go on working.
+
+**Another user:** add it as a new account. infinidysk refuses a token of another user in an existing account and says **This token belongs to a different account. Add it as a new account.** Files of the old account do not move to the new one.
+
+## Usage
+
+Open an account to see its **Usage**: the data received from the service, the data sent to players, and the number of requests. The Stats page shows the same traffic under **Debrid accounts**. These numbers start again when infinidysk restarts or the token changes.
+
+The service can receive more requests than you expect. A media server that scans a file also reads it. See [A media server reads files nobody plays](/v2/help/troubleshooting/#a-media-server-reads-files-nobody-plays).
+
+## If it does not work
+
+See [Problems with torrents](/v2/torrents/problems/#accounts).

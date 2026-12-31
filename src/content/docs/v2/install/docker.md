@@ -12,8 +12,8 @@ You need:
 
 - A Linux host on x64 or arm64, with Docker Compose.
 - `/dev/fuse` on that host, for the mount. Without it, infinidysk serves [WebDAV](/v2/operate/webdav/) only.
-- An account at a Usenet provider.
-- Something that sends NZBs: an Arr with an indexer, [AIOStreams](/v2/install/stremio/), or NZB files that you upload yourself.
+- An account at a Usenet provider, or a TorBox or Real-Debrid account for [torrents](/v2/torrents/debrid-accounts/). One of them is enough.
+- Something that sends NZBs or torrents: an Arr with an indexer, [AIOStreams](/v2/install/stremio/) for NZBs, or files that you add yourself.
 
 ## Compose file
 
@@ -83,7 +83,7 @@ A container never updates itself. The System page shows **Container image** on i
 
 ## Where things are
 
-- **Port 3000** serves the UI, the SABnzbd API and WebDAV.
+- **Port 3000** serves the UI, the SABnzbd API, the qBittorrent API for torrents and WebDAV.
 - **The mount** is at `/mnt/infinidysk` by default. Change it under Settings > Platform > Mount, or with `INFINIDYSK__MOUNT__DIR`. It is not your library: your Arrs and media server use normal folders. See [Which path goes where](/v2/install/paths/).
 - **The database** is `/config/infinidysk.sqlite`. To use PostgreSQL instead, see [Move to PostgreSQL](/v2/operate/postgresql/).
 - **Logs** go to `/config/logs/infinidysk.log` and the System page.

@@ -3,6 +3,8 @@ title: Providers
 description: Add Usenet providers in infinidysk 2.x from the catalog, set priority levels and download caps, and send provider connections through a SOCKS5 proxy.
 ---
 
+This page is about Usenet. To play torrents from TorBox or Real-Debrid, see [Connect a debrid account](/v2/torrents/debrid-accounts/). That works without a Usenet provider.
+
 ## Add a provider
 
 Pick your provider from the catalog under Settings > Platform > Providers. The profile fills in the hostname, port and **backbone**, so you only enter your username, password and connection count.
@@ -70,7 +72,7 @@ infinidysk can send every Usenet provider connection through one SOCKS5 proxy. I
 
 What goes through the proxy:
 
-- Every provider connection, at every priority level, uses the proxy. Arr, webhook and other HTTP traffic do not.
+- Every provider connection, at every priority level, uses the proxy. Arr, webhook, debrid and other HTTP traffic do not. Debrid services see the IP address of your server.
 - The proxy looks up provider names. infinidysk sends it the provider's hostname, not an address.
 - With TLS on, the provider's certificate and name are still checked through the tunnel.
 

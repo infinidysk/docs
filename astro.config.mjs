@@ -38,6 +38,16 @@ const v2Sidebar = [
 		],
 	},
 	{
+		label: 'Torrents and debrid',
+		items: [
+			{ label: 'Connect a debrid account', slug: 'v2/torrents/debrid-accounts' },
+			{ label: 'Use torrents with Sonarr and Radarr', slug: 'v2/torrents/sonarr-radarr' },
+			{ label: 'Add torrents by hand', slug: 'v2/torrents/add-by-hand' },
+			{ label: 'How long hosted files stay', slug: 'v2/torrents/hosted-files' },
+			{ label: 'Problems with torrents', slug: 'v2/torrents/problems' },
+		],
+	},
+	{
 		label: 'Upgrade and migrate',
 		items: [
 			{ label: 'Before you upgrade', slug: 'v2/upgrade' },
@@ -106,7 +116,7 @@ export default defineConfig({
 		starlight({
 			title: 'infinidysk',
 			description:
-				'infinidysk (formerly NzbDAV) mounts NZBs as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr.',
+				'infinidysk (formerly NzbDAV) mounts NZBs as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr. 2.x also plays torrents from a TorBox or Real-Debrid account.',
 			logo: { src: './src/assets/logo.svg' },
 			favicon: '/favicon.svg',
 			customCss: [

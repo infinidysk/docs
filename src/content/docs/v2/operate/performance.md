@@ -15,6 +15,8 @@ Pick a preset first, then override individual controls only if you need to. Ever
 | **Max playback** | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 |
 | **Low resources** | Memory-constrained containers, small VPSes or single-stream setups. | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 |
 
+The preset also decides how far infinidysk reads ahead in [torrent files](/v2/torrents/debrid-accounts/). They have their own memory limit and do not use the memory cache or the disk cache.
+
 Changes to **Read-ahead memory, all files**, **Mount read-ahead** and **Mount background requests** apply after a restart. Everything else applies immediately.
 
 ## Read-ahead and memory cache
@@ -69,6 +71,7 @@ Turn on **Limit download speed** (`network.download_limit_mb_per_s`) under Setti
 
 - The UI slider offers common stops (`31`, `63`, `94`, `125`, `250` MB/s); the API and environment variable accept any value from `1` to `12,500` MB/s.
 - Serving already-cached bytes to players is not throttled.
+- Traffic from [debrid accounts](/v2/torrents/debrid-accounts/) is not limited.
 
 ## Memory-constrained hosts
 

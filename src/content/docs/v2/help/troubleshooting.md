@@ -72,7 +72,7 @@ Without `CAP_SYS_ADMIN`, the kernel caps both limits at the `max_user_bgreq` and
 These steps rule out one part at a time, from your provider to the player.
 
 1. **Play the file without your media server.** Press **Play** on it in Explorer. The [playback tester](/v2/operate/ui/#playback-tester) uses neither the media server nor the mount, and it warns when your browser cannot play the format. If the file plays well there, go to step 5.
-2. **Check whether it is only this file.** Open its details in Explorer and press **Check availability**. When articles are missing, see [Health checks and repair](/v2/how-it-works/health/).
+2. **Check whether it is only this file.** Open its details in Explorer and press **Check availability**. When articles are missing, see [Health checks and repair](/v2/how-it-works/health/). For a torrent file, press **Check access** instead; see [A file does not play](/v2/torrents/problems/#a-file-does-not-play).
 3. **Check your providers.** Under Settings > Platform > Providers, none should show [Login rejected or Paused](#provider-shows-login-rejected-or-paused). Run the [speed test](/v2/install/providers/#speed-test) for each one. If you use a [download speed limit](/v2/operate/performance/#download-speed-limit), check that it is not too low.
 4. **Check the performance preset.** The preset **Max playback** reads further ahead, for high-bitrate files or several streams at once. It needs more memory. See [Presets](/v2/operate/performance/#presets).
 5. **Check the mount.** Look in the log for a warning about [readahead](#warning-fuse-readahead-stays-at-the-kernel-default) or [background limits](#warning-fuse-background-limits-are-not-the-configured-ones). Both can slow playback.
@@ -82,7 +82,7 @@ If it still happens, record a [read trace](/v2/operate/logs-traces/#read-traces)
 
 ### A media server reads files nobody plays
 
-Media servers also read files in the background, for example to analyze media, make preview thumbnails or detect intros and credits. What is not in the cache is downloaded from your providers, and some of these tasks read most of the file.
+Media servers also read files in the background, for example to analyze media, make preview thumbnails or detect intros and credits. What is not in the cache is downloaded from your providers or debrid accounts, and some of these tasks read most of the file.
 
 1. Open **Stats** and look at **Most read files** and **By app** to see which files are read, and by which client. [Who is reading](/v2/operate/logs-traces/#who-is-reading) explains the names.
 2. Turn off the background tasks you do not need in your media server, or run them only for new items.
@@ -92,6 +92,10 @@ Media servers also read files in the background, for example to analyze media, m
 See [Who is reading](/v2/operate/logs-traces/#who-is-reading).
 
 ## Downloads and imports
+
+### A torrent is refused, waits or fails
+
+Sonarr and Radarr do not show the reason. Open Queue > **Torrents** in infinidysk, then see [Problems with torrents](/v2/torrents/problems/).
 
 ### The Arr cannot import a completed download
 

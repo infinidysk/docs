@@ -67,6 +67,17 @@ infinidysk groups completed and failed imports separately for up to 30 seconds. 
 
 An empty selection sends no events.
 
+With a [debrid account](/v2/torrents/debrid-accounts/), four of these events cover more:
+
+| Event | Also fires when |
+| --- | --- |
+| File needs action | A debrid service no longer has a torrent file. Files that are lost within an hour arrive as one message. |
+| File recovered | A debrid service has a lost torrent file again. |
+| Provider unavailable | A debrid account cannot be used. |
+| Provider recovered | A debrid account works again. |
+
+There is no event for a refused or failed torrent. Look at Queue > **Torrents** for those.
+
 ## Check delivery
 
 Open a destination to see its last result. **Accepted** means the service acknowledged the request. **Failed** shows the reason and, when a retry is scheduled, the next attempt. If the service answered successfully but the receipt was unreadable, the message may have arrived. infinidysk skips the retry to avoid sending a duplicate.

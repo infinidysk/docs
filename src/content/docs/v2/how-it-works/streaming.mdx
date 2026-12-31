@@ -7,6 +7,8 @@ import HowItWorks from '../../../../components/HowItWorks.astro';
 
 infinidysk never downloads a full release to disk. When a player opens a file over FUSE, WebDAV or a `.strm` playback URL, infinidysk maps the requested byte range to the exact Usenet articles that hold those bytes and streams them on demand.
 
+This page describes files from Usenet. A [torrent file](/v2/torrents/debrid-accounts/) comes from the servers of your debrid service instead. infinidysk asks for the byte range the player needs and reads some of the file ahead. It does not use the segment cache for these files, so reading the same part again downloads it again.
+
 ## From NZB to player
 
 <HowItWorks />

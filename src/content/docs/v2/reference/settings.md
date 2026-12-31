@@ -41,12 +41,14 @@ The fields of a provider, an Arr instance or a notification are not separate res
 | Performance preset<br/>`performance.preset` | Balanced | Settings > Platform > Performance. Read-ahead, memory cache and optional disk cache; see [Performance and caching](/v2/operate/performance/). |
 | Download speed limit<br/>`network.download_limit_mb_per_s` | No limit | Settings > Platform > Performance. One cap on the combined download speed from all providers, in MB/s. Serving files to players is not limited. See [Performance and caching](/v2/operate/performance/#download-speed-limit). |
 | Provider proxy<br/>`network.provider_proxy` | Off | Settings > Platform > Providers. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| Debrid accounts<br/>`debrid.accounts` | None | Settings > Sources > Debrid. TorBox and Real-Debrid accounts; see [Connect a debrid account](/v2/torrents/debrid-accounts/). |
 
 ### Automation
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | Import strategy<br/>`imports.strategy` | Symlinks | Settings > Automation > Library. `symlinks` or `strm`; see [Choose an import strategy](/v2/install/import-strategy/). |
+| Torrent logins<br/>`torrents.clients` | None | Settings > Automation > Download client. One login for each Arr that sends torrents; see [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). |
 | Library folders<br/>`imports.library_dirs` | None | Settings > Automation > Library. See [Library folders](/v2/operate/library-folders/). |
 | Notifications<br/>`notification_destinations` | None | Settings > Automation > Notifications. Choose where to send import, file health and provider alerts. See [Notifications](/v2/operate/notifications/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |
 | Imports at once<br/>`queue.concurrency` | 2 | Settings > Automation > Imports. 1–10. |

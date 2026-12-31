@@ -30,7 +30,7 @@ Download the raw trace as **JSON lines** (`.jsonl`) for your own inspection, or 
 
 **Download support pack** on the System page builds a ZIP file for a bug report. You can add a short note (saved as `NOTE.txt`, up to 10,000 characters) and choose whether to include read traces. The pack holds recent log events, warnings and errors from the log files, your settings with secrets masked, system status, and optionally read traces.
 
-Passwords, API keys, provider usernames, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
+Passwords, API keys, debrid tokens, the usernames of providers and torrent logins, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
 
 ## Who is reading
 

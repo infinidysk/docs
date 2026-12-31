@@ -225,6 +225,31 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `quota` | none | `{"gb": 500, "period": "monthly", "reset_day": 1}` or `{"gb": 500, "period": "block"}`. Decimal GB. |
 | `enabled` | `true` | `true` or `false`. |
 
+### Debrid accounts (`debrid`)
+
+`INFINIDYSK__DEBRID__ACCOUNTS` is a JSON list of at most 16 accounts. See [Connect a debrid account](/v2/torrents/debrid-accounts/). Each account takes these fields:
+
+| Field | Default | Values |
+|-------|---------|--------|
+| `id` | from the name | A UUID. The files of an account belong to its ID. Without one, the ID comes from `name`. To rename an account, first set `id` to its current ID from `GET /api/v1/settings`, then change `name`. When you move accounts from the UI to this variable, set the `id` they have, or their files do not play. |
+| `name` | required | Text, at most 100 characters. |
+| `service` | required | `torbox` or `real_debrid`. |
+| `token` | required | Text. The API token. |
+| `enabled` | `true` | `true` or `false`. |
+
+### Torrent logins (`torrents`)
+
+`INFINIDYSK__TORRENTS__CLIENTS` is a JSON list of at most 64 logins, one for each Arr. See [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). Each login takes these fields:
+
+| Field | Default | Values |
+|-------|---------|--------|
+| `id` | from the username | A UUID. |
+| `name` | required | Text, at most 100 characters. |
+| `username` | required | Text, at most 100 characters. Must be unique; case does not matter. |
+| `password` | required | Text, at most 100 characters. infinidysk does not make one for a variable. |
+| `account` | none | The `id` of a debrid account. Set an `id` on the account to use it here. Without an account, every torrent is refused. |
+| `downloads` | none | `false` takes only what the service has ready. `true` also lets it download. Without a value, every torrent is refused. |
+
 ### Arr instances (`arr_instances`, `arr`)
 
 `INFINIDYSK__ARR_INSTANCES` is a JSON list. Each instance takes these fields:
@@ -333,7 +358,7 @@ See [Maintenance](/v2/operate/maintenance/).
 |---------|---------|--------|
 | `maintenance.window.start` | `03:00` | `HH:MM` in `TZ`. |
 | `maintenance.window.end` | `06:00` | `HH:MM` in `TZ`. An end before the start ends the next day. Start and end must differ. |
-| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `backup-database`, `remove-unread-downloads` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>) and `fetch-recovery-data` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>). Database compaction always runs. |
+| `maintenance.scheduled` | `["remove-dead-links"]` | JSON list of `remove-dead-links`, `remove-unlinked`, `backup-database`, `remove-unread-downloads` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>) and `fetch-recovery-data` (<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>). Database compaction and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) always run. |
 | `maintenance.backup.dir` | `backups` beside the database (`/config/backups`) | Absolute path outside the mount. It must not be the database's own folder. See [Backups and restore](/v2/operate/backups/). |
 | `maintenance.backup.keep` | `3` | 1–100. Scheduled and manual backups kept; pinned, uploaded and added backups do not count. |
 | `maintenance.recovery_download_mb` | `0` | `0`, or 36 or more. Usenet budget in MB for one run of [Fetch recovery data](/v2/operate/maintenance/#fetch-recovery-data). `0` turns the job off. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a> |

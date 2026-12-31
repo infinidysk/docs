@@ -3,7 +3,9 @@ title: Connect Arr instances
 description: Add infinidysk 2.x as a SABnzbd download client in Sonarr, Radarr and other Arrs, and add the Arrs to infinidysk.
 ---
 
-infinidysk speaks the SABnzbd API, so every Arr adds it as a SABnzbd download client.
+infinidysk speaks the SABnzbd API, so every Arr adds it as a SABnzbd download client for Usenet.
+
+Sonarr and Radarr can also send torrents, when you have a TorBox or Real-Debrid account. For that they add infinidysk a second time, as a qBittorrent client. See [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/).
 
 ## Add the download client
 
@@ -47,6 +49,8 @@ For Arrs with full queue and library support, infinidysk 2.x does the following.
 - clears stuck queue entries the Arr cannot import (already imported, not an upgrade, sample, needs extraction) and, where it helps, blocklists the release and searches again;
 - runs daily library reconciliation against the Arr to remove items whose library file was deleted;
 - asks the Arr for a replacement when [health checks](/v2/how-it-works/health/) find a broken file.
+
+Clearing stuck entries and automatic replacement are for Usenet. infinidysk only reports a stuck torrent, and [you decide about a lost torrent file](/v2/torrents/hosted-files/#when-a-file-is-lost).
 
 Queue clearing is on by default. To handle stuck entries yourself, turn off **Clear stuck imports** under Settings > Automation > Imports > Arr queue.
 
@@ -94,6 +98,8 @@ When another Arr releases a shared download, infinidysk keeps the file if HolyAr
 Once a day, infinidysk reads each enabled Arr's library inventory and deletes virtual items whose Arr file no longer exists, catching any webhook deliveries that were missed while infinidysk was down. For [Sportarr](#sportarr) and [HolyArrs](#holyarrs) this scan only updates ownership. It never deletes files.
 
 If infinidysk cannot identify a Sonarr or Radarr instance, it postpones cleanup. If an upgrade reuses the same library path during that time, the previous download can remain after the connection recovers. Run [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) after the old download leaves history. The job skips downloads still in history.
+
+Torrent files are not deleted here. infinidysk lets go of them, and [Remove unused torrent files](/v2/operate/maintenance/#remove-unused-torrent-files) removes them later. When Sonarr or Radarr has a torrent login, infinidysk first [keeps a missing file](/v2/torrents/sonarr-radarr/#when-the-arr-replaces-a-file) until it knows that nothing replaces it, or that the new file is there.
 
 If a reconciliation run would delete more than 5% of an Arr's owned items, it deletes nothing and holds the list under **Library cleanup on hold** on the Health page. Review the listed paths there and choose **Keep all** or **Delete files**.
 
