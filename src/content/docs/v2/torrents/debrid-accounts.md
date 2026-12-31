@@ -56,7 +56,7 @@ The service sets the limits, and your plan decides how high they are. Open the a
 
 A plan also has a number of download slots. That is how many downloads can run at the same time. When all are used, a new download waits. A torrent that TorBox already has uses no slot.
 
-When the traffic allowance of a Real-Debrid account is spent, its files stop until it resets. Library scans use this allowance too.
+Library scans use the traffic allowance of a Real-Debrid account too. When it is spent, files can stop playing until it resets.
 
 Real-Debrid takes one new torrent every 20 seconds from infinidysk.
 
