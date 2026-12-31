@@ -13,20 +13,20 @@ Run the report below with the same image you plan to deploy.
 
 - Completed Usenet files with usable metadata, including plain files and supported stored archive members.
 - Providers, categories and supported Arr connections from `config.json`. Check any settings supplied only through Decypharr's environment variables. They are absent from the snapshot.
-- Completed files at TorBox and Real-Debrid, with their accounts. See [Debrid files](#debrid-files).
+- Completed files at TorBox and Real-Debrid, with their accounts. See [Files at TorBox and Real-Debrid](#files-at-torbox-and-real-debrid).
 
 The importer skips local downloads, compressed archive members, pending jobs and SAB history. This procedure covers symlinks, and [signed STRM links](#signed-strm-links) with a few more steps. Encrypted stored RAR5 files are supported too.
 
 Imported Usenet files have no original NZB for export, reprocessing or PAR2 repair. They start due for a health check. Arr ownership is matched again after the import.
 
-### Debrid files
+### Files at TorBox and Real-Debrid
 
-The import uses only what Decypharr saved. It does not ask the debrid service. Nothing is added, selected or deleted there.
+The import uses only what Decypharr saved. Nothing is added, selected or deleted at the service.
 
 - **Accounts.** TorBox and Real-Debrid accounts come along with their main token. Extra download tokens and account proxies do not.
 - **Other debrid services** are not supported. Their files stay in Decypharr, and the report counts them.
 - **Logins.** Each Arr or category that sent torrents to Decypharr through a supported account gets a new [torrent login](/v2/torrents/sonarr-radarr/). It refuses every torrent until you choose what the service may do. So the move starts no downloads.
-- **State.** The files start as **Unchecked**. The first daily look at the account confirms them. Files that the account no longer has then show as [**Lost**](/v2/torrents/hosted-files/#when-a-file-is-lost). That includes jobs that Decypharr marked as bad.
+- **State.** The files start as **Unchecked**. infinidysk confirms TorBox files with the first daily check. Real-Debrid files are checked one by one, which takes about a week. A file that is gone shows as [**Lost**](/v2/torrents/health/#when-a-file-is-lost) after a second check, or after a day of refusals. That includes jobs that Decypharr marked as bad.
 - **Archives.** Files inside an archive at the debrid service are not imported.
 - **Running torrents** are not imported. Let the Arrs import them before you switch.
 
@@ -62,7 +62,7 @@ For additional library roots, add a read-only volume and repeat `--library-dir` 
 | Your Decypharr library | Mount for infinidysk |
 | --- | --- |
 | Everything can be imported | infinidysk reuses the old mount path from the snapshot when it is valid. Check that the report shows the path your `__all__` symlinks use. If you need to override the mount, set `INFINIDYSK__MOUNT__DIR` to that exact path. Keep Decypharr stopped. |
-| The report says that some debrid files stay with Decypharr, or that its mount is still needed | Use a separate path such as `/mnt/infinidysk`. The old mount stays reserved for Decypharr. Neither path may contain the other, including through a symlink. Expect old links to be unavailable until they are rewritten or Decypharr is back online. |
+| The report says that some files stay with Decypharr, or that its mount is still needed | Use a separate path such as `/mnt/infinidysk`. The old mount stays reserved for Decypharr. Neither path may contain the other, including through a symlink. Expect old links to be unavailable until they are rewritten or Decypharr is back online. |
 
 Start with the [Docker Compose file](/v2/install/docker/#compose-file). Keep its FUSE device, permissions and shared mount. Add the import variable and the two extra volumes below. Use a new, empty directory for `/config`. The example assumes Decypharr used `/mnt/decypharr`. Leave both mount overrides commented out to use the imported settings, or uncomment only the one for your setup.
 
@@ -100,10 +100,10 @@ Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url
 ## 4. Verify playback and finish the switch
 
 1. Create the admin account and review the import report on **System**. Check providers, categories, WebDAV credentials and any URL prefix. Update the [SABnzbd connection](/v2/install/connect-arr/) in each Arr with the new address and API key.
-2. For torrents, open Settings > Sources > Debrid and check that each account shows **Connected**. Then open each [torrent login](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do) and choose what the service may do. In each Arr, change the qBittorrent client: enter the new address, the URL base `/qbittorrent`, and the username and password of its login.
+2. For torrents, open Settings > Sources > Debrid and check that each account shows **Connected**. Then open each torrent login, pick the **Debrid account** if it is empty, and choose [what the service may do](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do). Every Arr needs [a login of its own](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr). In each Arr, change the qBittorrent client to [these values](/v2/torrents/sonarr-radarr/#4-add-the-download-client-in-the-arr).
 3. Add all [library folders](/v2/operate/library-folders/) in settings. The background scan rewrites matching symlinks to `.ids` links. It recognizes old `nzbs/` links under the Decypharr mount. The new mount keeps its own `/nzbs`.
-4. Check the scan progress and any skipped links. Play an existing file, seek within a stored archive, verify an existing Arr item and test one new grab. If some debrid files stay with Decypharr, wait for the rewrite to finish, then restart Decypharr for those files only and test their links too.
-5. Remove `INFINIDYSK_IMPORT_FROM` and the read-only `/source` volume from Compose. Keep the backup, library volumes and mount settings. Recreate the service with `docker compose up -d infinidysk`. Resume automation and trash removal only after checking the library.
+4. Check the scan progress and any skipped links. Play one file from Usenet and one from each debrid account, seek within a stored archive, verify an existing Arr item and test one new grab. If some files stay with Decypharr, wait for the rewrite to finish, then restart Decypharr for those files only and test their links too.
+5. Remove `INFINIDYSK_IMPORT_FROM` and the read-only `/source` volume from Compose. Keep the backup, library volumes and mount settings. Recreate the service with `docker compose up -d infinidysk`. Resume automation and trash removal only after checking the library. For a trial, leave automation paused.
 
 :::caution[Rollback has a deadline]
 Compatibility retires after a complete clean scan and seven days without use of the old links. Choosing **Stop accepting now** ends compatibility immediately. Symlinks and signed STRM links retire separately, and automatic rollback ends for each one when it retires. Keep your backup for exact restoration.
@@ -128,4 +128,4 @@ docker compose run --rm --no-deps infinidysk \
   import-rollback --to decypharr
 ```
 
-Rollback restores matching links as absolute `<old mount>/__all__/<folder>/<file>` symlinks, including links that previously used a relative path or `nzbs/`. This includes links to debrid files. It does not transfer new grabs back to Decypharr. Restore the original Arr client settings, start Decypharr and verify playback before resuming automation.
+Rollback restores matching links as absolute `<old mount>/__all__/<folder>/<file>` symlinks, including links that previously used a relative path or `nzbs/`. This includes links to files at TorBox and Real-Debrid. It cannot bring back links that an Arr deleted or replaced after the switch, and it does not transfer new grabs back to Decypharr. Restore the original Arr client settings, start Decypharr and verify playback before resuming automation.
