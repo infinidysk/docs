@@ -5,9 +5,7 @@ description: Check a Decypharr library, import completed Usenet, TorBox and Real
 
 Use this one-time import to move a **Decypharr 2.5–2.7.2 library that uses symlinks** to a fresh infinidysk 2.x install. It covers files from Usenet, TorBox and Real-Debrid. Your Arr library stays in place. infinidysk reads the saved metadata and rewrites matching symlinks without downloading the whole library.
 
-<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>
-
-Run the report below with the same image you plan to deploy.
+The import of Usenet files works <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>. Run the report of [step 2](#2-check-the-library-without-making-changes) with the image you will use. Go on with the debrid part only if the report lists your TorBox or Real-Debrid files.
 
 ## What carries over
 
@@ -100,7 +98,7 @@ Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url
 ## 4. Verify playback and finish the switch
 
 1. Create the admin account and review the import report on **System**. Check providers, categories, WebDAV credentials and any URL prefix. Update the [SABnzbd connection](/v2/install/connect-arr/) in each Arr with the new address and API key.
-2. For torrents, open Settings > Sources > Debrid and check that each account shows **Connected**. Then open each torrent login, pick the **Debrid account** if it is empty, and choose [what the service may do](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do). Every Arr needs [a login of its own](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr). In each Arr, change the qBittorrent client to [these values](/v2/torrents/sonarr-radarr/#4-add-the-download-client-in-the-arr).
+2. For torrents, open Settings > Sources > Debrid and check that each account shows **Connected**. Then open Settings > Automation > Download client, open each torrent login, pick the **Debrid account** if it is empty, and choose [what the service may do](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do). Every Arr needs [a login of its own](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr). In each Arr, change the qBittorrent client to [these values](/v2/torrents/sonarr-radarr/#4-add-the-download-client-in-the-arr).
 3. Add all [library folders](/v2/operate/library-folders/) in settings. The background scan rewrites matching symlinks to `.ids` links. It recognizes old `nzbs/` links under the Decypharr mount. The new mount keeps its own `/nzbs`.
 4. Check the scan progress and any skipped links. Play one file from Usenet and one from each debrid account, seek within a stored archive, verify an existing Arr item and test one new grab. If some files stay with Decypharr, wait for the rewrite to finish, then restart Decypharr for those files only and test their links too.
 5. Remove `INFINIDYSK_IMPORT_FROM` and the read-only `/source` volume from Compose. Keep the backup, library volumes and mount settings. Recreate the service with `docker compose up -d infinidysk`. Resume automation and trash removal only after checking the library. For a trial, leave automation paused.
@@ -128,4 +126,4 @@ docker compose run --rm --no-deps infinidysk \
   import-rollback --to decypharr
 ```
 
-Rollback restores matching links as absolute `<old mount>/__all__/<folder>/<file>` symlinks, including links that previously used a relative path or `nzbs/`. This includes links to files at TorBox and Real-Debrid. It cannot bring back links that an Arr deleted or replaced after the switch, and it does not transfer new grabs back to Decypharr. Restore the original Arr client settings, start Decypharr and verify playback before resuming automation.
+Rollback restores matching links as absolute `<old mount>/__all__/<folder>/<file>` symlinks, including links that previously used a relative path or `nzbs/`. This includes links to files at TorBox and Real-Debrid. It cannot bring back links that an Arr deleted or replaced after the switch, and it does not transfer new grabs back to Decypharr. Keep infinidysk stopped from now on, and take it out of your Compose file. If it starts again with this configuration, it changes the links again. Restore the original Arr client settings, start Decypharr and verify playback before resuming automation.
