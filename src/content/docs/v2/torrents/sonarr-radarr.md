@@ -13,6 +13,8 @@ Add Sonarr and Radarr under Settings > Automation > Arr instances, if they are n
 
 infinidysk needs this to follow which files the Arr imports, replaces and deletes. Set your [library folders](/v2/operate/library-folders/) too. The [cleanup](/v2/operate/maintenance/#remove-unused-torrent-files) and some checks need them.
 
+If your settings come from environment variables, set [`INFINIDYSK__ARR_INSTANCES`](/v2/reference/environment/#arr-instances-arr_instances-arr) and [`INFINIDYSK__IMPORTS__LIBRARY_DIRS`](/v2/reference/environment/#imports-imports) first.
+
 ## 2. Make one login for each Arr
 
 1. Open Settings > Automation > Download client.
@@ -59,7 +61,7 @@ Real-Debrid does not say what other users cached. If you rely on torrents, choos
 
 An accepted torrent can still fail, for example when nobody shares it. Then the Arr keeps it in its queue and does not try another release. **You have to remove it in the Arr.** In the Arr's queue, remove the torrent and choose to blocklist the release and search again.
 
-infinidysk gives up on a download that makes no progress for 24 hours. The service can go on with it and use a download slot, so remove it there too.
+infinidysk gives up on a download that makes no progress for 24 hours. The service can go on with it and use a download slot, so stop it there too.
 
 ## 4. Add the download client in the Arr
 
@@ -90,7 +92,7 @@ The host under **qBittorrent connection** is the one your browser uses. The Arr 
 It refuses torrents from an indexer that has a seed ratio or a seed time. Do not use a private tracker, or an indexer that requires you to seed.
 :::
 
-The Arr must see the mount or the STRM folder, the same as for Usenet. See [Which path goes where](/v2/install/paths/).
+The Arr must see the mount or the STRM folder, the same as for Usenet. See [Which path goes where](/v2/install/paths/). Without FUSE, see [Without FUSE](/v2/operate/webdav/#without-fuse).
 
 ## 5. Check that it works
 
@@ -106,7 +108,7 @@ If the login says **No Arr uses it yet**, press **Test** in the Arr's download c
 
 Sonarr and Radarr show **no reason** for a refused torrent, and no entry in their queue, history or blocklist. Look in infinidysk:
 
-1. Open Queue > **Torrents** and set the status filter to **Refused**. The reason is below the name. When the Arr tries the same torrent again, the entry shows the last try.
+1. Open Queue > **Torrents** and set the status filter to **Refused**. The reason is below the name. When the Arr tries the same torrent again, the entry shows the latest try.
 2. If the torrent is not there, look in the [log](/v2/operate/logs-traces/). Private torrents and unreadable `.torrent` files are only there.
 
 The Arr tries the next release within seconds. That can be another torrent or a Usenet release. When no release is left, the item stays missing until the Arr's feed or a new search finds one.
@@ -121,9 +123,9 @@ Sonarr and Radarr can replace a file with a better one. The Arr changes its own 
 
 You do not have to do anything. After more than a day without confirmation, the Health page lists the old file under **… file still waits for its replacement**. If it says that infinidysk cannot see the new file, add the folder of that file to your [library folders](/v2/operate/library-folders/).
 
-To stop waiting without that:
+To stop waiting before infinidysk confirms the new file:
 
-1. Check in the Arr that the new file plays.
+1. Play the new file in your media server.
 2. Open the old file from the Health page.
 3. Press **Stop keeping it**.
 
@@ -134,4 +136,4 @@ Then infinidysk deletes a Usenet file at once if no Arr uses it any more. A torr
 - **Another account or choice:** edit the login in infinidysk. It applies to new torrents only. After you pick another account, choose again what the service may do.
 - **A new password:** press **Generate** in the login and save. Then enter the new password in the Arr.
 - **Remove a login:** the Arr can no longer send torrents or see running ones. Files in your library stay.
-- **Remove an Arr and add it again:** infinidysk treats it as a new Arr. It follows the torrents that this Arr got before only after the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) finds their links in your library folders. To change the address or API key of an Arr, edit it. Do not remove it.
+- **Remove an Arr and add it again:** infinidysk treats it as a new Arr. It follows the Arr's earlier torrents again only after the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) finds their links in your library folders. To change the address or API key of an Arr, edit it. Do not remove it.

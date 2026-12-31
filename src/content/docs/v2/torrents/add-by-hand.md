@@ -29,7 +29,7 @@ Press **Add more** to correct the rest.
 
 The same rules apply as for an NZB. infinidysk leaves out samples, programs and other [blocked files](/v2/how-it-works/import-pipeline/#filtering-and-samples). It cannot use archives.
 
-With Real-Debrid you get only common video files, and MP3, FLAC and M4A audio. [Subtitles are missing](/v2/torrents/problems/#subtitles-are-missing-with-real-debrid).
+With Real-Debrid you get only common video files, and MP3, FLAC and M4A audio. Separate subtitle files are left out; see [Subtitles are missing with Real-Debrid](/v2/torrents/problems/#subtitles-are-missing-with-real-debrid).
 
 ## What each state means
 
@@ -51,7 +51,7 @@ Press the info icon (**Details**) in the row to see the files, the folder, the d
 
 - **Pause** stops the work of infinidysk on one torrent. **Pause torrents** at the top does that for all of them. A download that already runs at the service goes on there. Usenet imports are not affected.
 - **Retry** tries a failed torrent again, or one that you added by hand and that was refused.
-- **Remove** takes the torrent off the list. Files in your library stay. A download that runs at the service goes on there until you remove it at the service.
+- **Remove** takes the torrent off the list. Files in your library stay. A download that runs at the service goes on there until you stop it at the service.
 
 :::note[Torrents from an Arr]
 Sonarr and Radarr do not see torrents that you add by hand. A torrent that an Arr sent also shows here. When you remove it here, the Arr does not see it any more.

@@ -71,11 +71,11 @@ You can pick a torrent or a Usenet release. infinidysk [keeps the old file](/v2/
 
 This is almost always the account, not the files.
 
-1. On the Health page, look at the box of the account. If it names a problem with the account, [fix that](/v2/torrents/debrid-accounts/#what-the-states-mean) first. The files then play again.
-2. If the account is connected and the files say **Lost**, open one of them and press **Check access**.
-3. If it is still lost, [replace or remove](#when-a-file-is-lost) the files one by one. Start with those you want to play.
+1. On the Health page, look at the box of the account. If it names a problem with the account, [fix that](/v2/torrents/debrid-accounts/#what-the-states-mean) first. Files that the service still has then play again.
+2. If the account is connected, open each **Lost** file that you want to replace or remove and press **Check access** first.
+3. [Replace or remove](#when-a-file-is-lost) only files that still show **Lost**.
 
-After a move from Decypharr, files that it had marked as bad are among them.
+After a move from Decypharr, files that Decypharr had marked as bad can be among the lost files.
 
 :::caution
 Do not delete files in the Arr because of an account problem.

@@ -13,24 +13,28 @@ Sonarr and Radarr do not show the reason. Look in infinidysk:
 
 Sonarr and Radarr try the next release after a refusal.
 
-A refused torrent can still be in your account. **Details** then says so. Remove it there if you do not need it. After a magnet link with **Allow downloads** it can also use a download slot.
+A refused torrent can still be in your account. **Details** then says so. Remove it there only if no file in your library plays from it. After a magnet link with **Allow downloads** it can also use a download slot.
+
+:::caution[Files in your library play from the torrents in your account]
+If you delete a finished torrent at the service, its files in your library stop working. Before you remove one there, search for its files in Explorer.
+:::
 
 To change a login, open Settings > Automation > Download client and edit it.
 
 - **TorBox does not have this torrent ready, and this download client may not start downloads.** This is normal with **Cached only**. To let TorBox download, choose [**Allow downloads**](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do).
 - **This torrent is not finished in the Real-Debrid account, and this download client may not start downloads.** This is normal with **Already in this account**, which refuses nearly every torrent. To let Real-Debrid download, choose [**Allow downloads**](/v2/torrents/sonarr-radarr/#real-debrid).
 - **No debrid account is chosen for this download client. Choose one in the settings.** The login has no account, for example because the account was removed. Pick a **Debrid account** in the login.
-- **Choose in the settings whether this download client may start downloads at the debrid service.** … Nobody has chosen yet, or you picked another account. The login says **Refuses every torrent: choose whether the service may download**. Choose in the login.
-- **… use the same login, so each would take the downloads of the others.** … Make [a login for each Arr](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr).
-- **The app asks to seed this torrent, and infinidysk never seeds.** … The indexer in the Arr has a seed setting. See [Seeding](#seeding).
-- **The app asks to add torrents stopped.** … In the Arr's download client, set **Initial State** to **Start**.
+- **Choose in the settings whether this download client may start downloads at the debrid service.** Nobody has chosen yet, or you picked another account. The login says **Refuses every torrent: choose whether the service may download**. Choose in the login.
+- **… use the same login, so each would take the downloads of the others.** Make [a login for each Arr](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr).
+- **The app asks to seed this torrent, and infinidysk never seeds.** The indexer in the Arr has a seed setting. See [Seeding](#seeding).
+- **The app asks to add torrents stopped.** In the Arr's download client, set **Initial State** to **Start**.
 - **This torrent holds its files in archives, which cannot be streamed.** Take another release. See [Archives](#archives).
 - **Full disc releases are not supported.** The torrent is a Blu-ray or DVD folder. Take another release.
 - **No importable files found.** or **No video files found.** The torrent has nothing that this Arr can import. Take another release.
-- **Real-Debrid refused this torrent.** … Real-Debrid blocks this torrent for good, or it paused your account after many adds. The answer is the same. Wait a few minutes. If it happens again, take another release.
-- **… none of its trackers is a plain public announce address …** The service does not have the torrent ready, and infinidysk does not let it download this one. See [Private torrents](#private-torrents).
+- **Real-Debrid refused this torrent.** Real-Debrid blocks this torrent for good, or it paused your account after many adds. Real-Debrid sends the same error for both. Wait a few minutes. If it happens again, take another release.
+- **… none of its trackers is a plain public announce address.** The service does not have the torrent ready, and infinidysk does not let it download this one. See [Private torrents](#private-torrents).
 - **This torrent is already in another category or has failed. Remove it there first.** The Arr sent this torrent before. Remove it under Queue > **Torrents**.
-- **This torrent is in the Real-Debrid account already, with other files selected. Remove it there, then try again.** You or another program added it. Remove it in your Real-Debrid account, if you do not need it there.
+- **This torrent is in the Real-Debrid account already, with other files selected. If no file in your library plays from it, remove it there and try again. Otherwise take another release.** You, another program or an earlier import added it.
 
 ## Torrents that infinidysk cannot use
 
@@ -43,16 +47,16 @@ These are not in the list and not counted. The reason is in the [log](/v2/operat
 
 ## Torrents that wait or fail
 
-**Waiting** is not an error. infinidysk tries again by itself. **Failed** needs you. Remove the download at the service if it still runs there. For a torrent from an Arr, also [remove it in the Arr](/v2/torrents/sonarr-radarr/#if-a-download-fails-later).
+**Waiting** is not an error. infinidysk tries again by itself. **Failed** needs you. Stop the download at the service if it still runs there. For a torrent from an Arr, also [remove it in the Arr](/v2/torrents/sonarr-radarr/#if-a-download-fails-later).
 
 - **Real-Debrid takes a new torrent every 20 seconds. Waiting for its turn.** Several torrents were added at once, or infinidysk has just started. Wait.
-- **The debrid account has no free download slot.** Wait, or remove downloads at the service that you do not need.
+- **The debrid account has no free download slot.** Wait, or stop a **running** download at the service that you do not need.
 - **The debrid account has used up its allowance.** Wait until the service resets it.
 - **The debrid service finds no details of this torrent. Nobody may be sharing it.** or **Real-Debrid could not read the magnet link.** The service did not get the file list. TorBox tries for 24 hours, and Real-Debrid gives up after a few minutes. Take another release.
-- **The debrid service makes no progress with this download. Nobody may be sharing it.** … There was no progress for 24 hours. Take another release.
+- **The debrid service makes no progress with this download. Nobody may be sharing it.** There was no progress for 24 hours. Take another release.
 - **TorBox packed this torrent into an archive, which cannot be played.** or **Real-Debrid packed several files of this torrent into one archive.** Take another release. See [Archives](#archives).
 - **The torrent is no longer in the … account.** Somebody or another program removed it at the service. Press **Retry**.
-- **A wanted file is not selected in the … account.** … The torrent was added with other files. Remove it at the service, then press **Retry**.
+- **A wanted file is not selected in the … account.** The torrent was added with other files. If no file in your library plays from it, remove it at the service, then press **Retry**. If it then fails because the torrent is no longer in the account, press **Retry** once more. Otherwise take another release.
 
 ## Account errors
 
@@ -93,10 +97,10 @@ For the same reason, infinidysk refuses an album at Real-Debrid when a part of i
 
 ## The Arr does not import a torrent
 
-The Arr's queue shows a warning. Open the same torrent in Queue > **Torrents** in infinidysk.
+First read the warning in the queue of Sonarr or Radarr. Then open the same torrent in Queue > **Torrents** in infinidysk.
 
 - **It shows Failed:** [remove it in the Arr](/v2/torrents/sonarr-radarr/#if-a-download-fails-later).
-- **It shows Completed:** read the message in the Arr. infinidysk shows it too, on the Queue page, under **… download needs you in the Arr before it can import**.
+- **It shows Completed:** act on the warning. The Queue page in infinidysk has it too: open **Downloads** under **… download needs you in the Arr before it can import**.
   1. If the path does not exist, check that the Arr sees the mount or the STRM folder. See [Common mistakes](/v2/install/paths/#common-mistakes).
   2. For any other reason, import or remove the torrent in the Arr yourself. [Clear stuck imports](/v2/install/connect-arr/#add-the-arr-to-infinidysk) does not act on torrents.
 - **It shows another state:** wait.
