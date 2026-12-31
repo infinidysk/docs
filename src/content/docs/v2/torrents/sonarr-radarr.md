@@ -123,7 +123,7 @@ You do not have to do anything. After more than a day without confirmation, the 
 2. Open the old file from the Health page.
 3. Press **Stop keeping it**.
 
-The file is not deleted at that moment. A [cleanup](/v2/operate/maintenance/#remove-unused-torrent-files) can remove it later, when nothing uses it any more.
+infinidysk deletes a Usenet file at once if no Arr uses it any more. A torrent file stays until the [cleanup](/v2/operate/maintenance/#remove-unused-torrent-files) finds that nothing uses it.
 
 ## Change something later
 

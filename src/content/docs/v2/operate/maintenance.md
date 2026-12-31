@@ -93,11 +93,11 @@ When an Arr deletes a torrent file, infinidysk only stops tracking it. This job 
 
 A file goes only when two runs at least 20 hours apart both found it unused.
 
-The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five links or STRM files together. Until then every file stays, and the report says what is missing.
+The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five links or STRM files together. A root folder that is a symlink counts by where it leads. Until then every file stays, and the report says which folder to add.
 
 Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/add-by-hand/), stay until you confirm. Press **Dry run**, read the list and confirm it. Files that have not waited 20 hours yet need another review later.
 
-The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once.
+The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once. It remembers such a folder until you confirm a report that names it.
 
 The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them.
 

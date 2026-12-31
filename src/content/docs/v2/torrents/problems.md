@@ -13,7 +13,7 @@ Sonarr and Radarr do not show the reason. Look in infinidysk:
 
 Sonarr and Radarr try the next release after a refusal. With a `.torrent` file, or without **Allow downloads**, nothing was started at the service.
 
-A magnet link with **Allow downloads** can already be in your account when infinidysk refuses it. Remove it there, or it can use a download slot.
+A magnet link with **Allow downloads** can already be in your account when infinidysk refuses it. **Details** then says so. Remove it there, or it can use a download slot.
 
 | Message | Cause | Fix |
 |---------|-------|-----|
@@ -23,11 +23,12 @@ A magnet link with **Allow downloads** can already be in your account when infin
 | **Choose in the settings whether this download client may start downloads at the debrid service.** … | Nobody has chosen yet what the service may do. This also happens after you pick another account. | Edit the login and choose. |
 | **… use the same login, so each would take the downloads of the others.** … | Two Arrs have the same username. | Make [a login for each Arr](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr). |
 | **The app asks to seed this torrent, and infinidysk never seeds.** … | The indexer in the Arr has a seed ratio or a seed time. | See [Seeding](#seeding). |
-| **The app asks to add torrents stopped.** … | **Initial State** in the Arr's download client is not **Start**. | Set it to **Start**. |
+| **The app asks to add torrents stopped.** … | **Initial State** in the Arr's download client adds torrents stopped. | Set it to **Start**. |
 | **This torrent holds its files in archives, which cannot be streamed.** | The files are packed, for example as RAR. | None. See [Archives](#archives). |
 | **Full disc releases are not supported.** | The torrent is a Blu-ray or DVD folder. | Take another release. |
 | **No importable files found.** or **No video files found.** | The torrent has nothing that this Arr can import. | Take another release. |
 | **Real-Debrid refused this torrent.** … | It blocks this torrent for good, or it paused your account after many adds. The answer is the same. | Wait a few minutes. If it happens again with the same torrent, take another release. |
+| **This torrent is already in another category or has failed. Remove it there first.** | The Arr sent this torrent before. | Remove it under Queue > **Torrents**. |
 | **This torrent is in the Real-Debrid account already, with other files selected. Remove it there, then try again.** | You or another program added it with other files. | Remove it in your Real-Debrid account, if you do not need it there. |
 
 ## Torrents that infinidysk cannot use
@@ -47,7 +48,7 @@ These are not in the list and not counted. The reason is in the [log](/v2/operat
 
 | Message | Cause | Fix |
 |---------|-------|-----|
-| **Real-Debrid takes a new torrent every 20 seconds. Waiting for its turn.** | Several torrents were added at once. | Wait. |
+| **Real-Debrid takes a new torrent every 20 seconds. Waiting for its turn.** | Several torrents were added at once, or infinidysk has just started. | Wait. |
 | **The debrid account has no free download slot.** | Your plan runs no more downloads at once. | Wait, or remove downloads at the service that you do not need. |
 | **The debrid account has used up its allowance.** | A limit of your plan is reached. | Wait until the service resets it. |
 | **The debrid service finds no details of this torrent. Nobody may be sharing it.** | The service could not get the file list for 24 hours. | Take another release. |
@@ -106,7 +107,7 @@ The torrent shows **Completed** in infinidysk, but it stays in the Arr's queue.
 
 - **The test fails with a wrong username or password:** copy both again from the login in infinidysk. After several wrong passwords, infinidysk blocks that address for some time.
 - **The test fails with another error:** check **URL Base**. It must be `/qbittorrent`. The field is one of the advanced settings.
-- **The login says that an app uses it, but none of the Arr instances in the settings does:** add that Arr under Settings > Automation > Arr instances.
+- **The login says that no connected Arr matched it:** add the Arr under Settings > Automation > Arr instances, or check its connection there.
 
 ## A file does not play
 

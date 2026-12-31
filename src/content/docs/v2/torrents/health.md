@@ -52,7 +52,7 @@ The Overview page also shows these problems. You can get a message with the even
 
 **Check access** is on the Health page and in the details of a file in Explorer. It asks the service about the file and then reads up to 8 MB of it. That counts as traffic of your account. It can take up to 45 seconds.
 
-If parts of the file failed before, the check reads those first. When there is more to read, press it again to go on.
+If parts of the file failed before, the check reads those first. When there is more to read, press it again to go on. When the service does not answer, nothing changes. Try again later.
 
 ## When a file is lost
 
