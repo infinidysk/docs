@@ -75,8 +75,6 @@ This is almost always the account, not the files.
 2. If the account is connected, open each **Lost** file that you want to replace or remove and press **Check access** first.
 3. [Replace or remove](#when-a-file-is-lost) only files that still show **Lost**.
 
-After a move from Decypharr, files that Decypharr had marked as bad can be among the lost files.
-
 :::caution
 Do not delete files in the Arr because of an account problem.
 :::
