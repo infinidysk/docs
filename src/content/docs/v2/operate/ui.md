@@ -52,6 +52,10 @@ The Stats page breaks down historical performance across `1 h`, `24 h`, `7 d`, `
 - **Most read files & By app:** top files and top clients across FUSE and WebDAV in the chosen window. `All` covers the last 90 days.
 - **Library & All time:** total playable catalog size and lifetime read totals.
 
+## Settings
+
+Settings are grouped into categories. **Search settings** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">since 2.5.0</a> finds any setting and takes you to it; see [Find a setting](/v2/reference/settings/#find-a-setting).
+
 ## What's new
 
 <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.2.0">since 2.2.0</a>
