@@ -66,8 +66,8 @@ INFINIDYSK__… environment variables
 ```
 
 - A forced setting shows in the UI as **Set by environment** and cannot be changed there.
-- Forced values are never written to the database. Remove the variable and restart, and the saved value (or the default) comes back.
-- Changing a variable needs a container restart or recreate.
+- Forced values are never written to the database. Remove the variable to use the saved value or the default again.
+- After you change a variable or secret file, [recreate the container](/v2/install/unattended/#what-needs-a-restart) if you use Docker Compose. If you run the binary directly, restart it with the updated environment.
 
 ### `_FILE` variables
 
@@ -233,8 +233,8 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 |-------|---------|--------|
 | `id` | from the name | A UUID. Without one, the ID comes from `name` and stays the same across restarts. To rename an instance and keep its webhook URL, first set `id` to its current ID from `GET /api/v1/settings`, then change `name`. |
 | `name` | required | Text, not empty. |
-| `profile` | required | `sonarr`, `radarr`, `lidarr`, `chaptarr`, `whisparr` or `sportarr`. |
-| `url` | required | `http://` or `https://` address. |
+| `profile` | required | `sonarr`, `radarr`, `lidarr`, `chaptarr`, `whisparr`, `sportarr` or `holyarrs`. |
+| `url` | required | `http://` or `https://` address. For [HolyArrs](/v2/install/connect-arr/#holyarrs), end the URL with `/radarr` for movies or `/sonarr` for shows. |
 | `api_key` | required | Text. |
 | `enabled` | `true` | `true` or `false`. |
 
