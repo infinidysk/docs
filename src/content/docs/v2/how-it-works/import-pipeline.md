@@ -20,7 +20,7 @@ A confirmed missing article in a media file, a fake payload, or no media the own
 - **Archives:** stored (uncompressed) RAR4, RAR5 and 7z members, including multi-volume sets whose filename changes after volume 1.
 - **Nested RAR inside encrypted 7z** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>: stored RAR volumes packed inside an encrypted 7z archive import as one playable video.
 
-Compressed archive members cannot be streamed. infinidysk detects them and fails the import cleanly so the Arr can grab another release.
+Compressed archive members cannot be streamed. infinidysk detects them and fails the import cleanly so the Arr can grab another release. Compressed subtitles beside a stored video are left out <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">since 2.5.0</a>, and the video imports without them.
 
 ## Encrypted archives
 
