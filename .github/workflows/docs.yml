@@ -71,9 +71,9 @@ jobs:
           wranglerVersion: "4.154.0"
           command: deploy
 
-  # Fork PRs get no secrets, so they build without a preview.
+  # Fork and Dependabot PRs get no secrets, so they build without a preview.
   preview:
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -122,8 +122,9 @@ jobs:
         run: |
           gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "Docs preview: $URL (commit $SHA)"
 
+  # Skips the PRs that never had a preview to delete.
   cleanup:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Wrangler config
