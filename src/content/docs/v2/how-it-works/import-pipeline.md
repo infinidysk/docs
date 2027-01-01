@@ -13,7 +13,7 @@ Before a job completes, infinidysk checks that its media can be streamed. It:
 
 A confirmed missing article in a media file, a fake payload, or no media the owning Arr can import fails the job, so the Arr can blocklist the release and grab another. Timeouts and provider errors never fail a job; it waits and tries again.
 
-<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">Since 2.5.0</a>, a missing or repeated part of a split video also fails the job. So does a lost file that could be media, when neither its name nor the PAR2 data shows that it is not needed. A lost subtitle, text file or image is left out.
+A missing or repeated part of a split video also fails the job <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">since 2.5.0</a>. So does a lost file that could be media, when neither its name nor the PAR2 data shows that it is not needed. A lost subtitle, text file or image is left out.
 
 ## Supported NZBs and archives
 
