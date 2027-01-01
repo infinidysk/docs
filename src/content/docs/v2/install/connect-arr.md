@@ -24,6 +24,14 @@ Set the Arr's root folder to a normal folder, for example `/data/media/tv`, neve
 
 Press **Test** in the Arr, then save. To check the whole path, send one download from the Arr. It shows on the **Queue** page in infinidysk, and the Arr imports it when it is done.
 
+### Remove Completed
+
+Leave **Remove Completed** on in the download client settings of the Arr. Sonarr, Radarr and Lidarr turn it on for every new download client. A client you added years ago can still have it off, so check older ones.
+
+After an import, the Arr removes the download from the infinidysk history. Your files stay, and your library links keep working.
+
+With it off, the history entry stays until infinidysk forgets it, by default 30 days after the download finished. Until then, [Remove unlinked files](/v2/operate/maintenance/#remove-unlinked-files) skips that download, even when nothing in your library uses it anymore.
+
 ## Add the Arr to infinidysk
 
 Add each Arr under Settings > Automation > Arr instances with its URL and API key. Choose the type for each instance. Use **HolyArrs** for both of its compatibility APIs. See [HolyArrs setup](#holyarrs) before adding it.
