@@ -9,7 +9,7 @@ A torrent file is a file in your library that comes from a debrid service. It is
 
 | Service | What happens |
 |---------|--------------|
-| TorBox | Removes the files of a torrent 30 days after anybody at TorBox last downloaded them. |
+| TorBox | Removes the files of a torrent 30 days after anybody at TorBox last downloaded them. Files that you put in AirLock at TorBox stay. |
 | Real-Debrid | Links to the files stop working after some months, even when the torrent still shows as finished in your account. |
 
 These are rules of the services, and they can change. infinidysk does not read files only to keep them there.

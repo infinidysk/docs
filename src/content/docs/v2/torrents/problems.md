@@ -31,7 +31,7 @@ To change a login, open Settings > Automation > Download client and edit it.
 - **This torrent holds its files in archives, which cannot be streamed.** Take another release. See [Archives](#archives).
 - **Full disc releases are not supported.** The torrent is a Blu-ray or DVD folder. Take another release.
 - **No importable files found.** or **No video files found.** The torrent has nothing that this Arr can import. Take another release.
-- **Real-Debrid refused this torrent.** Real-Debrid blocks this torrent for good, or it paused your account after many adds. Real-Debrid sends the same error for both. Wait a few minutes. If it happens again, take another release.
+- **Real-Debrid calls this torrent an infringing file and refused it.** Real-Debrid blocks such torrents for good, and its terms forbid them. It also sends this error for some minutes after many adds. Wait a few minutes. If it happens again, take another release.
 - **TorBox holds these files under another torrent, which infinidysk cannot use yet.** Take another release.
 - **… none of its trackers is a plain public announce address, so they are not passed on.** The service does not have the torrent ready, and infinidysk does not let it download this one. See [Private torrents](#private-torrents).
 - **This torrent is already in another category or has failed. Remove it there first.** The Arr sent this torrent before. Remove it under Queue > **Torrents**.
@@ -52,9 +52,10 @@ These are not in the list and not counted. The reason is in the [log](/v2/operat
 
 - **Real-Debrid takes a new torrent every 20 seconds. Waiting for its turn.** Several torrents were added at once, or infinidysk has just started. Wait.
 - **The debrid account has no free download slot.** Wait, or stop a **running** download at the service that you do not need.
+- **TorBox keeps this torrent in its own queue until a download slot is free.** All download slots of your plan are taken. TorBox starts the torrent by itself, but it can take many hours. Wait, or stop a running download at TorBox that you do not need.
 - **The debrid account has used up its allowance.** Wait until the service resets it.
 - **Real-Debrid's firewall refused the request.** The firewall of the service stopped this request. Your account is fine. infinidysk tries again later.
-- **The debrid service finds no details of this torrent. Nobody may be sharing it.** or **Real-Debrid could not read the magnet link.** The service did not get the file list. TorBox tries for 24 hours, and Real-Debrid gives up after a few minutes. Take another release.
+- **The debrid service finds no details of this torrent. Nobody may be sharing it.** or **Real-Debrid could not read the magnet link.** The service did not get the file list. infinidysk waits 24 hours for TorBox, and Real-Debrid gives up after a few minutes. Take another release. TorBox can go on after that and keep a download slot busy, so remove the torrent there too.
 - **The debrid service makes no progress with this download. Nobody may be sharing it.** There was no progress for 24 hours. Take another release.
 - **TorBox packed this torrent into an archive, which cannot be played.** or **Real-Debrid packed several files of this torrent into one archive.** Take another release. See [Archives](#archives).
 - **The torrent is no longer in the … account.** Somebody or another program removed it at the service. Press **Retry**.

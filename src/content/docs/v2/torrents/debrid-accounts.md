@@ -12,6 +12,7 @@ infinidysk does not connect to other torrent users, and it does not seed. You ca
 - You need a TorBox or Real-Debrid account with a plan that allows access through the API.
 - Read the terms of the service. They decide what you may do with the account.
 - Use the account from one place at a time. The service sees the IP address of your server. Real-Debrid warns accounts that are used from several addresses, and it can refuse an address.
+- Real-Debrid's terms forbid its use from a rented server, a VPS or a cloud service, unless you pay for its Remote Traffic. infinidysk was not tested with Remote Traffic. The account is for your personal use only.
 - The [provider proxy](/v2/install/providers/#provider-proxy) is for Usenet only.
 
 Players never contact the service. All data goes through infinidysk, so your server downloads every byte that a player reads.
@@ -30,6 +31,8 @@ If your accounts come from environment variables, you cannot change them here. S
 
 :::caution
 The token gives full access to your account at the service. Do not share it. infinidysk never shows or logs it, but [database backups](/v2/operate/backups/) contain it.
+
+Real-Debrid advises against its private token in public apps. Enter it only in an infinidysk that you run yourself.
 :::
 
 You can add up to 16 accounts. Each one must be a different account at the service. To use an account from Sonarr or Radarr, go on with [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/).
@@ -41,7 +44,7 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 | **Connected** | infinidysk can use the account. | Nothing. |
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
 | **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents may have to wait. Files that already play may go on, and others may fail. | Wait. The account shows when infinidysk tries again. The account may need longer than that. |
-| **No access with this plan** | The plan ended, or it does not allow this use. Files cannot be played. | Renew or change the plan at the service. Then press **Reconnect**. |
+| **No access** | The plan ended, the service locked the account, or it does not allow the address of your server. Files cannot be played. | Check the account and the plan at the service. Then press **Reconnect**. |
 | **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
 | **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
 
@@ -94,7 +97,7 @@ Media server scans count too. See [A media server reads files nobody plays](/v2/
 
 ### The first scan of a large library
 
-A scan opens every file, and the service has to make a new link for each one. infinidysk asks Real-Debrid for about 50 links a minute, and TorBox for about 90. When TorBox does not name its limit, it is about 12. So the first scan of a large library can take hours.
+A scan opens every file, and the service has to make a new link for each one. infinidysk gets about 50 links a minute from Real-Debrid and about 120 from TorBox. So the first scan of a large library can take more than an hour.
 
 Scan the library once. Then turn off frequent full scans, and let Sonarr and Radarr tell your media server about new files.
 
