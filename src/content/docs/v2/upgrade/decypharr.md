@@ -5,7 +5,7 @@ description: Check a Decypharr library, import completed Usenet, TorBox and Real
 
 Use this one-time import to move a **Decypharr 2.5–2.7.2 library that uses symlinks** to a fresh infinidysk 2.x install. It covers files from Usenet, TorBox and Real-Debrid. Your Arr library stays in place. infinidysk reads the saved metadata and rewrites matching symlinks without downloading the whole library.
 
-The import of Usenet files works <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>. Run the report of [step 2](#2-check-the-library-without-making-changes) with the image you will use. Go on with the debrid part only if the report lists your TorBox or Real-Debrid files.
+The import of Usenet files works <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.3.0">since 2.3.0</a>, that of files at TorBox and Real-Debrid <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>. Run the report of [step 2](#2-check-the-library-without-making-changes) with the image you will use. Go on with the debrid part only if the report lists your TorBox or Real-Debrid files.
 
 ## What carries over
 

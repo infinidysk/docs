@@ -67,7 +67,7 @@ infinidysk groups completed and failed imports separately for up to 30 seconds. 
 
 An empty selection sends no events.
 
-With a [debrid account](/v2/torrents/debrid-accounts/), these events cover torrents too:
+With a [debrid account](/v2/torrents/debrid-accounts/), these events cover torrents too <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>:
 
 | Event | Also fires when |
 | --- | --- |

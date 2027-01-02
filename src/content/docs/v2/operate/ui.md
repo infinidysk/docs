@@ -22,7 +22,7 @@ The Queue page combines active jobs at the top with finished history below (50 r
 - **Failed filter:** by default, the unfiltered view hides failed imports older than 24 hours; switch the status filter to **Failed** to view and retry older failures.
 - **Mark all as seen** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.4.0">since 2.4.0</a>: hides finished imports from the default view in this browser, including failed ones. Search or filter by status to find them again. It deletes nothing.
 - **History** goes back 30 days. infinidysk then forgets the entry and keeps the files; see [what infinidysk deletes](/v2/operate/maintenance/#what-infinidysk-deletes-and-when).
-- **Usenet and Torrents tabs:** with a [debrid account](/v2/torrents/debrid-accounts/), torrents have a tab of their own. It shows running, finished and refused torrents with the reason. See [Add torrents by hand](/v2/torrents/add-by-hand/).
+- **Usenet and Torrents tabs** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>: with a [debrid account](/v2/torrents/debrid-accounts/), torrents have a tab of their own. It shows running, finished and refused torrents with the reason. See [Add torrents by hand](/v2/torrents/add-by-hand/).
 - **Arr queue alerts:** surfaces finished downloads and failed torrents that need manual intervention in an Arr, plus warnings when an Arr queue exceeds 10,000 entries.
 
 ## Explorer
@@ -33,7 +33,7 @@ Explorer lets you browse, filter, inspect and manage every virtual file in your 
 - **Filters:** filter by filename, health state, item kind (plain file, archive/multipart, folder), repair state, encryption, category, minimum size (GB) and age (`24 h`, `7 d`, `30 d`).
 - **File details drawer:** click any file to view its segments, encryption status, `ffprobe` media codecs (video, audio, subtitles, HDR), 90-day read history, mount paths and health history. From here you can **Play**, **Download**, **Copy stream link** (a signed 6-hour `/view` URL), **Export NZB**, **Re-check**, **Repair via Arr**, **Analyze**, or run [PAR2 availability and repair](/v2/how-it-works/health/#par2-repair).
 - **Remove files or folders** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a>: remove a single file or a whole release folder straight from the row menu or details drawer, with a live preview of affected items and an option to remove the matching history entry too. Deleting in Explorer does not notify an Arr; if an Arr imported the file, remove it in the Arr instead.
-- **Torrent files:** the details show the debrid account and offer [**Check access**](/v2/torrents/health/#check-access). To list them, set the **Kind** filter to **Torrent file**.
+- **Torrent files** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>: the details show the debrid account and offer [**Check access**](/v2/torrents/health/#check-access). To list them, set the **Kind** filter to **Torrent file**.
 
 ## Playback tester
 
@@ -52,7 +52,7 @@ The Stats page breaks down historical performance across `1 h`, `24 h`, `7 d`, `
 - **By workload:** traffic, errors, misses and latency split across Playback, Imports and Health checks.
 - **Fallback rescues:** how many segments fallback providers saved, which provider needed rescuing most, and why primary requests missed.
 - **Most read files & By app:** top files and top clients across FUSE and WebDAV in the chosen window. `All` covers the last 90 days.
-- **Debrid accounts:** **Received** from each service, **Used** by players and checks, **Unused**, requests and waits in the chosen window. **Open now** is the current value.
+- **Debrid accounts** <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>: **Received** from each service, **Used** by players and checks, **Unused**, requests and waits in the chosen window. **Open now** is the current value.
 - **Library & All time:** total playable catalog size and lifetime read totals.
 
 ## Settings

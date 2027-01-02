@@ -7,6 +7,8 @@ A debrid service downloads torrents to its own servers. infinidysk shows the fin
 
 infinidysk does not connect to other torrent users, and it does not seed. You can use this with or without Usenet.
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 ## Before you start
 
 - You need a TorBox or Real-Debrid account with a plan that allows access through the API.

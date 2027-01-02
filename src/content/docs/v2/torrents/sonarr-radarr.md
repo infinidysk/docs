@@ -5,6 +5,8 @@ description: Give Sonarr and Radarr each a torrent login in infinidysk 2.x, fill
 
 Sonarr and Radarr send torrents to infinidysk as if it were qBittorrent. infinidysk hands each torrent to your debrid account and adds the finished files to the mount. The Arr then imports a symlink or STRM file, the same as for Usenet.
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 You need a [debrid account](/v2/torrents/debrid-accounts/) in infinidysk, and a torrent indexer in the Arr.
 
 ## 1. Add the Arr to infinidysk

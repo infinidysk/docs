@@ -5,7 +5,7 @@ description: Add infinidysk 2.x as a SABnzbd download client in Sonarr, Radarr a
 
 infinidysk speaks the SABnzbd API, so every Arr adds it as a SABnzbd download client for Usenet.
 
-Sonarr and Radarr can also send torrents, when you have a TorBox or Real-Debrid account. For that they add infinidysk a second time, as a qBittorrent client. See [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/).
+Sonarr and Radarr can also send torrents, when you have a TorBox or Real-Debrid account. For that they add infinidysk a second time, as a qBittorrent client. See [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
 
 ## Add the download client
 

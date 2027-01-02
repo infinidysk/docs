@@ -43,7 +43,7 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 |--------|------|--------|-------------|
 | `infinidysk_served_bytes_total` | counter | `delivery` (`fuse`, `webdav`) | Bytes returned to readers. |
 | `infinidysk_open_reads` | gauge | — | Files being read right now. |
-| `infinidysk_waiting_reads` | gauge | — | **Not in a release yet**, only in `nightly`. Open reads that wait for bytes at the time of the scrape. Short waits are normal. The value does not show the cause, or that playback is buffering. Waits before the stream read starts are not counted. |
+| `infinidysk_waiting_reads` | gauge | — | Open reads that wait for bytes at the time of the scrape. Short waits are normal. The value does not show the cause, or that playback is buffering. Waits before the stream read starts are not counted. <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.5.0">since 2.5.0</a> |
 
 ### Providers and failover
 
@@ -64,7 +64,9 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 
 ### Debrid accounts and torrents
 
-**Not in a release yet.** These metrics appear only when a [debrid account](/v2/torrents/debrid-accounts/) is in the settings. `account` is the name of the account in the settings, and `service` is `torbox` or `real_debrid`. Names of torrents and files are never labels.
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
+These metrics appear only when a [debrid account](/v2/torrents/debrid-accounts/) is in the settings. `account` is the name of the account in the settings, and `service` is `torbox` or `real_debrid`. Names of torrents and files are never labels.
 
 | Metric | Type | Labels | Description |
 |--------|------|--------|-------------|

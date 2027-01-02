@@ -88,6 +88,8 @@ You can confirm a held report or a dry run. Files a run found unlinked at least 
 
 ## Remove unused torrent files
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 Removes files of [debrid accounts](/v2/torrents/debrid-accounts/) that nothing needs any more. It removes them from infinidysk only. **Nothing at the debrid service is deleted.** The job runs in every window when there are torrent files.
 
 When an Arr deletes a torrent file, infinidysk only stops tracking it. This job removes the file later. A file is unused when all of these are true:

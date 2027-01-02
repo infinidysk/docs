@@ -227,6 +227,8 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 
 ### Debrid accounts (`debrid`)
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 `INFINIDYSK__DEBRID__ACCOUNTS` is a JSON list of at most 16 accounts. See [Connect a debrid account](/v2/torrents/debrid-accounts/). Each account takes these fields:
 
 | Field | Default | Values |
@@ -238,6 +240,8 @@ infinidysk calls the RC server of an rclone mount of the WebDAV root; rclone nev
 | `enabled` | `true` | `true` or `false`. |
 
 ### Torrent logins (`torrents`)
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
 
 `INFINIDYSK__TORRENTS__CLIENTS` is a JSON list of at most 64 logins, one for each Arr. See [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). Each login takes these fields:
 

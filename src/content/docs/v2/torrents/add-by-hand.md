@@ -5,6 +5,8 @@ description: Add magnet links and torrent files on the Queue page of infinidysk 
 
 You can add a torrent yourself, without Sonarr or Radarr. You need a [debrid account](/v2/torrents/debrid-accounts/) that is enabled.
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 ## Add torrents
 
 1. Open **Queue** and select the **Torrents** tab.

@@ -5,6 +5,8 @@ description: Why files at TorBox and Real-Debrid can disappear, what the Health 
 
 A torrent file is a file in your library that comes from a debrid service. It is not on your disk, and the service decides how long it stays. Your library link can be fine while the file behind it is gone.
 
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
 ## What the services do
 
 | Service | What happens |
