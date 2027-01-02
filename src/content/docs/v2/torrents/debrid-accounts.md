@@ -55,7 +55,7 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
 | **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents may have to wait. Files that already play may go on, and others may fail. | Wait. The account shows when infinidysk tries again. The account may need longer than that. |
 | **No access** | The plan ended, the service locked the account, or it does not allow the address of your server. Files cannot be played. | Check the account and the plan at the service. Then press **Reconnect**. |
-| **Signed out** | The service no longer accepts the sign-in or the token. Files cannot be played. | Press **Sign in again**. |
+| **Signed out** | The service no longer accepts the sign-in or the token. Files cannot be played. | Press **Sign in again**. You can also enter a new token there. For an account from an environment variable, change the variable. |
 | **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
 
 When an account is disabled or signed out, or its plan ended, torrents that were accepted before wait. New ones are refused.
