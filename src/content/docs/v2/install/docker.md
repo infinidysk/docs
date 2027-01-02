@@ -1,7 +1,7 @@
 ---
 title: Run with Docker
 description: Start a new infinidysk 2.x install with Docker Compose.
-next: { label: Providers, link: /v2/install/providers/ }
+next: { label: Usenet providers, link: /v2/install/providers/ }
 ---
 
 This sets up a new 2.x install. Coming from 1.x? Follow [Upgrade from 1.x](/v2/upgrade/) instead, so your library and history carry over.

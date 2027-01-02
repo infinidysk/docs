@@ -48,7 +48,7 @@ Click **Play** on any audio or video file in Explorer to open the built-in brows
 
 The Stats page breaks down historical performance across `1 h`, `24 h`, `7 d`, `30 d` and `All` windows:
 
-- **Providers:** live status, fallback level, outages, request/byte share, peak and busy average rates, error and missing rates, and `p50`/`p95`/`p99` latency.
+- **Usenet providers:** live status, fallback level, outages, request/byte share, peak and busy average rates, error and missing rates, and `p50`/`p95`/`p99` latency.
 - **By workload:** traffic, errors, misses and latency split across Playback, Imports and Health checks.
 - **Fallback rescues:** how many segments fallback providers saved, which provider needed rescuing most, and why primary requests missed.
 - **Most read files & By app:** top files and top clients across FUSE and WebDAV in the chosen window. `All` covers the last 90 days.
