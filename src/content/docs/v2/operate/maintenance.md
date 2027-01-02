@@ -11,9 +11,10 @@ Maintenance jobs are housekeeping tasks. Each one can run by hand or once in eve
 |------|------|---------------|
 | Download history entries | 30 days after the download finished. The files stay. | Always |
 | Unused NZBs | After **Keep unused NZBs**, 30 days by default | Yes |
-| Files whose copy in the Arr is gone | When the Arr reports it, or at the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) | Yes, with an Arr connected |
+| Files that the Arr no longer has and no library link leads to | When the Arr reports it, or at the [daily check](/v2/install/connect-arr/#daily-library-reconciliation) | Yes, with an Arr connected |
 | Broken files no Arr imported | When a [health check](/v2/how-it-works/health/#settings) confirms the damage | Yes on a new install. After an upgrade from 1.x or a migration, they stay in **Needs action**. |
 | STRM files no Arr imported | Once a day, when the download or its history entry is gone | Always |
+| Unused torrent files | [Remove unused torrent files](#remove-unused-torrent-files) | Always, when there are torrent files |
 | Library links to files that are gone | [Remove dead links](#remove-dead-links) | Yes |
 | Unlinked files | [Remove unlinked files](#remove-unlinked-files) | No |
 | Downloads nobody played for a number of days | [Remove unread downloads](#remove-unread-downloads) | No |
@@ -49,9 +50,15 @@ It needs your [library folders](/v2/operate/library-folders/). The job refuses t
 - no library folder is set, or one is missing, unreadable or empty;
 - fewer than 5 pointers are found;
 - a library conversion is running or unfinished;
-- an Arr does not answer, or one of its root folders is outside every library folder.
+- an Arr does not answer, or one of its root folders is outside every library folder. A root folder that is a symlink counts by where it leads, and the report names the folder to add. See [A root folder behind a link](#a-root-folder-behind-a-link).
 
 Files open in a player are skipped.
+
+### A root folder behind a link
+
+An Arr's root folder can lie behind a symlink to another disk. When infinidysk cannot follow that link, it does not see what is used there. **Remove unlinked files** and **Remove unused torrent files** then delete nothing. The report says **… leads through the link … to a folder that infinidysk does not see. Mount the disk behind the link in this container too**.
+
+Mount that disk in the infinidysk container at the path the link leads to. If the report then asks you to add the folder, add it to your [library folders](/v2/operate/library-folders/).
 
 ### The 20-hour wait
 
@@ -78,6 +85,29 @@ The job deletes nothing and waits for you to review the list when it finds newly
 A newly unlinked file is one no earlier run recorded. The held report names the check that held it.
 
 You can confirm a held report or a dry run. Files a run found unlinked at least 20 hours ago go when you confirm. For the other files, confirming starts the 20-hour wait. The button says which: **Remove N files now**, **Schedule removal of N files**, or both. The next run does not hold again for the same files. After a library folder is removed from settings, every file's wait starts over.
+
+## Remove unused torrent files
+
+<a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>
+
+Removes files of [debrid accounts](/v2/torrents/debrid-accounts/) that nothing needs any more. It removes them from infinidysk only. **Nothing at the debrid service is deleted.** The job runs in every window when there are torrent files.
+
+When an Arr deletes a torrent file, infinidysk only stops tracking it. This job removes the file later. A file is unused when all of these are true:
+
+- no Arr has it or waits for it;
+- no symlink or STRM file in your library folders points to it;
+- it is in no download list or history;
+- nobody plays it.
+
+A file goes only when two runs at least 20 hours apart both found it unused.
+
+The job needs your [library folders](/v2/operate/library-folders/). They must cover every root folder of every enabled Arr, and hold at least five symlinks or STRM files in total. A root folder that is a symlink counts by where it leads; see [A root folder behind a link](#a-root-folder-behind-a-link). Until then every file stays, and the report says which folder to add.
+
+Files that no Arr ever had, such as [torrents you added by hand](/v2/torrents/add-by-hand/), stay until you confirm. Press **Dry run**, read the list and confirm it. Files that have not waited 20 hours yet need another review later.
+
+The job also waits for your review when a library folder was removed from settings or lost most of its links since the last run, or when too many files are unused at once. It keeps waiting for your review until you confirm a report that names that folder.
+
+The other jobs on this page do not remove torrent files. **Remove dead links** only names library links to torrent files that are gone. It never removes them. Delete them yourself if you do not need them.
 
 ## Remove unread downloads
 

@@ -1,6 +1,6 @@
 ---
 title: infinidysk (formerly NzbDAV) — stream Usenet media over WebDAV and FUSE
-description: infinidysk, formerly NzbDAV, mounts NZB files as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr. 2.x is rewritten in Rust.
+description: infinidysk (formerly NzbDAV) mounts Usenet NZBs and TorBox or Real-Debrid torrents as a virtual filesystem for Plex, Jellyfin, Sonarr and Radarr.
 template: splash
 editUrl: false
 head:
@@ -10,11 +10,11 @@ head:
     content: >-
       {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":"https://www.infinidysk.com/#website","name":"infinidysk","alternateName":["NzbDAV","The NzbDAV SuperFork"],"url":"https://www.infinidysk.com/"},
-      {"@type":"SoftwareApplication","name":"infinidysk","alternateName":["NzbDAV","The NzbDAV SuperFork"],"description":"Mounts NZB files as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux","url":"https://www.infinidysk.com/","sameAs":["https://github.com/infinidysk/infinidysk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+      {"@type":"SoftwareApplication","name":"infinidysk","alternateName":["NzbDAV","The NzbDAV SuperFork"],"description":"Mounts NZB files as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr. Also plays torrents from a TorBox or Real-Debrid account.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux","url":"https://www.infinidysk.com/","sameAs":["https://github.com/infinidysk/infinidysk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
       ]}
 hero:
   title: Stream straight <br />from <span class="wordmark-accent">Usenet.</span>
-  tagline: infinidysk makes your NZBs look like local files. Stream in Plex or Jellyfin without storing full downloads on disk.
+  tagline: infinidysk makes your NZBs look like local files. Stream in Plex or Jellyfin without storing full downloads on disk. 2.x also plays torrents from a TorBox or Real-Debrid account.
   actions:
     - text: Install with Docker
       link: /v2/install/docker/
@@ -70,7 +70,7 @@ Match the image in your Compose file to the names above. Both images have a `lat
 	<ol class="not-content">
 		<li>
 			<h3>Send an NZB</h3>
-			<p>Sonarr or Radarr sends an NZB to infinidysk through the SABnzbd API. infinidysk reads a few headers to identify the files.</p>
+			<p>Sonarr or Radarr sends an NZB to infinidysk through the SABnzbd API. infinidysk reads a few headers to identify the files. With a debrid account, they can send torrents too.</p>
 			<a href="/v2/install/connect-arr/">Connect your Arrs <Icon name="right-arrow" /></a>
 		</li>
 		<li>

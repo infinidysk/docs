@@ -29,12 +29,22 @@ const v2Sidebar = [
 			{ label: 'Run on Kubernetes with Helm', slug: 'v2/install/kubernetes' },
 			{ label: 'Unattended deployment', slug: 'v2/install/unattended' },
 			{ label: 'Run from a Linux archive', slug: 'v2/install/linux-archive' },
-			{ label: 'Providers', slug: 'v2/install/providers' },
+			{ label: 'Usenet providers', slug: 'v2/install/providers' },
 			{ label: 'Choose an import strategy', slug: 'v2/install/import-strategy' },
 			{ label: 'Which path goes where', slug: 'v2/install/paths' },
 			{ label: 'Connect Arr instances', slug: 'v2/install/connect-arr' },
 			{ label: 'Connect your media server', slug: 'v2/install/media-servers' },
 			{ label: 'Stremio via AIOStreams', slug: 'v2/install/stremio' },
+		],
+	},
+	{
+		label: 'Torrents and debrid',
+		items: [
+			{ label: 'Connect a debrid account', slug: 'v2/torrents/debrid-accounts' },
+			{ label: 'Use torrents with Sonarr and Radarr', slug: 'v2/torrents/sonarr-radarr' },
+			{ label: 'Add torrents by hand', slug: 'v2/torrents/add-by-hand' },
+			{ label: 'Health of torrent files', slug: 'v2/torrents/health' },
+			{ label: 'Problems with torrents', slug: 'v2/torrents/problems' },
 		],
 	},
 	{
@@ -106,7 +116,7 @@ export default defineConfig({
 		starlight({
 			title: 'infinidysk',
 			description:
-				'infinidysk (formerly NzbDAV) mounts NZBs as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr.',
+				'infinidysk (formerly NzbDAV) mounts NZBs as a virtual filesystem and streams media directly from Usenet, with a SABnzbd-compatible API for Sonarr and Radarr. 2.x also plays torrents from a TorBox or Real-Debrid account.',
 			logo: { src: './src/assets/logo.svg' },
 			favicon: '/favicon.svg',
 			customCss: [

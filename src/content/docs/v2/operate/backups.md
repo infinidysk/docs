@@ -8,7 +8,7 @@ infinidysk backs up its SQLite database: settings, logins, providers, Arr instan
 For PostgreSQL, follow [Backups on PostgreSQL](/v2/operate/postgresql/#backups-on-postgresql). The built-in backup page covers SQLite only.
 
 :::caution[Backups hold secrets]
-A backup holds saved provider passwords, Arr API keys, repair bucket credentials and the infinidysk API key. Keep downloaded backups as safe as the server itself.
+A backup holds saved provider passwords, debrid sign-ins and API tokens, torrent login passwords, Arr API keys, repair bucket credentials and the infinidysk API key. Keep downloaded backups as safe as the server itself.
 :::
 
 ## Repairs in a backup
@@ -16,6 +16,12 @@ A backup holds saved provider passwords, Arr API keys, repair bucket credentials
 A SQLite backup contains the verified repair bytes it needs, even for repairs kept only in a [PAR2 repair bucket](/v2/operate/repair-bucket/). Check the estimated disk space and download size before starting a manual backup. If a required bucket object cannot be read and verified, the backup fails. The last good backup stays in place.
 
 The database keeps references to archived PAR2 indexes and recovery packets. Keep those objects if you want to use them for future repairs.
+
+## Before you move to another disk
+
+A backup does not contain the STRM files that infinidysk writes for the Arrs. A finished download that no Arr has imported yet then points to a folder that does not exist. Let your Arrs import everything first, or copy the STRM folder as well.
+
+A backup does not contain your library folders either. The symlinks and STRM files in them are your library, so copy them too if they are on the old disk.
 
 ## Back up every night
 

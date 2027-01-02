@@ -3,7 +3,7 @@ title: Performance and caching
 description: Choose a performance preset, size read-ahead, memory cache and disk cache, limit download speed, and tune infinidysk 2.x for low-memory hosts.
 ---
 
-Performance settings live under Settings > Platform > Performance. The top of the page shows your **Since start** cache hit rate and how many bytes were served from memory, disk, shared fetches and known-missing skips without hitting Usenet.
+Performance settings live under Settings > Delivery > Performance. The top of the page shows your **Since start** cache hit rate and how many bytes were served from memory, disk, shared fetches and known-missing skips without hitting Usenet.
 
 ## Presets
 
@@ -14,6 +14,8 @@ Pick a preset first, then override individual controls only if you need to. Ever
 | **Balanced** (default) | Most Docker and Linux hosts with 2 GB+ free RAM. | 60 MB | 600 MB | 600 MB | 5,000 KB | 256 (64 before 2.4.0) |
 | **Max playback** | High-bitrate 4K libraries, multiple simultaneous streams, plenty of RAM. | 150 MB | 2,000 MB | 1,250 MB | 10,000 KB | 128 |
 | **Low resources** | Memory-constrained containers, small VPSes or single-stream setups. | 20 MB | 100 MB | 150 MB | 1,250 KB | 32 |
+
+The preset also decides how far infinidysk reads ahead in [torrent files](/v2/torrents/debrid-accounts/). They have their own memory limit and do not use the memory cache or the disk cache.
 
 Changes to **Read-ahead memory, all files**, **Mount read-ahead** and **Mount background requests** apply after a restart. Everything else applies immediately.
 
@@ -41,7 +43,7 @@ The System page shows live disk cache usage, segment count, volume free space, h
 
 A pin keeps all the segments a file needs in the shared disk cache. Playback through the mount, WebDAV and STRM can use the same local data. You can keep a file indefinitely or pin it for a few days before you expect to play it.
 
-1. Enable **Disk cache** under Settings > Platform > Performance.
+1. Enable **Disk cache** under Settings > Delivery > Performance.
 2. Open the file in **Explorer** and find **Disk cache** in its details.
 3. Choose **Until unpinned**, a preset or a custom number of days. Select **Pin to disk cache**.
 4. Wait for **Pinned**. While the file is **Queued** or **Pinning**, playing it may still need a provider. You can keep watching while it fills.
@@ -65,10 +67,11 @@ After a restart, infinidysk checks the local copies again and fetches missing da
 
 ## Download speed limit
 
-Turn on **Limit download speed** (`network.download_limit_mb_per_s`) under Settings > Platform > Performance to cap the combined download rate from all Usenet providers (in decimal MB/s, where 125 MB/s is 1 Gbit/s).
+Turn on **Limit download speed** (`network.download_limit_mb_per_s`) under Settings > Delivery > Performance to cap the combined download rate from all Usenet providers (in decimal MB/s, where 125 MB/s is 1 Gbit/s).
 
 - The UI slider offers common stops (`31`, `63`, `94`, `125`, `250` MB/s); the API and environment variable accept any value from `1` to `12,500` MB/s.
 - Serving already-cached bytes to players is not throttled.
+- Traffic from [debrid accounts](/v2/torrents/debrid-accounts/) is not limited.
 
 ## Memory-constrained hosts
 

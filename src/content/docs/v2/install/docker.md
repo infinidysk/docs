@@ -1,7 +1,7 @@
 ---
 title: Run with Docker
 description: Start a new infinidysk 2.x install with Docker Compose.
-next: { label: Providers, link: /v2/install/providers/ }
+next: { label: Usenet providers, link: /v2/install/providers/ }
 ---
 
 This sets up a new 2.x install. Coming from 1.x? Follow [Upgrade from 1.x](/v2/upgrade/) instead, so your library and history carry over.
@@ -12,8 +12,8 @@ You need:
 
 - A Linux host on x64 or arm64, with Docker Compose.
 - `/dev/fuse` on that host, for the mount. Without it, infinidysk serves [WebDAV](/v2/operate/webdav/) only.
-- An account at a Usenet provider.
-- Something that sends NZBs: an Arr with an indexer, [AIOStreams](/v2/install/stremio/), or NZB files that you upload yourself.
+- An account at a Usenet provider, or a TorBox or Real-Debrid account for [torrents](/v2/torrents/debrid-accounts/). One of them is enough.
+- Something that sends NZBs or torrents: an Arr with an indexer, [AIOStreams](/v2/install/stremio/) for NZBs, or files that you add yourself.
 
 ## Compose file
 
@@ -56,10 +56,10 @@ Without `/dev/fuse`, leave out `devices`, `cap_add`, `security_opt` and the last
 
 1. Run `docker compose up -d`.
 2. Open `http://<host>:3000` and create the admin account.
-3. Add your providers. See [Providers](/v2/install/providers/).
+3. Add your [Usenet providers](/v2/install/providers/) or connect a [debrid account](/v2/torrents/debrid-accounts/).
 4. Choose between symlinks and STRM files. See [Choose an import strategy](/v2/install/import-strategy/).
 5. Plan your folders. See [Which path goes where](/v2/install/paths/).
-6. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/).
+6. Connect your Arrs. See [Connect Arr instances](/v2/install/connect-arr/), and for torrents [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/). With only a debrid account, skip the SABnzbd part.
 7. Share the mount or public URL with your media server. See [Connect your media server](/v2/install/media-servers/).
 
 :::caution
@@ -83,8 +83,8 @@ A container never updates itself. The System page shows **Container image** on i
 
 ## Where things are
 
-- **Port 3000** serves the UI, the SABnzbd API and WebDAV.
-- **The mount** is at `/mnt/infinidysk` by default. Change it under Settings > Platform > Mount, or with `INFINIDYSK__MOUNT__DIR`. It is not your library: your Arrs and media server use normal folders. See [Which path goes where](/v2/install/paths/).
+- **Port 3000** serves the UI, the SABnzbd API, the qBittorrent API for torrents and WebDAV.
+- **The mount** is at `/mnt/infinidysk` by default. Change it under Settings > Delivery > Mount, or with `INFINIDYSK__MOUNT__DIR`. It is not your library: your Arrs and media server use normal folders. See [Which path goes where](/v2/install/paths/).
 - **The database** is `/config/infinidysk.sqlite`. To use PostgreSQL instead, see [Move to PostgreSQL](/v2/operate/postgresql/).
 - **Logs** go to `/config/logs/infinidysk.log` and the System page.
 
@@ -106,7 +106,7 @@ The mount works without this volume. It only makes sequential reads faster.
 
 With 128 KB, a player reading a file from start to end sends many small reads to infinidysk. A larger window means fewer, larger reads, and more of the file is on its way before the player asks for it. That gives smoother playback, mostly on high-bitrate files.
 
-The value comes from the preset under Settings > Platform > Performance, or from `performance.fuse_max_readahead_kb` (see [Environment variables](/v2/reference/environment/)).
+The value comes from the preset under Settings > Delivery > Performance, or from `performance.fuse_max_readahead_kb` (see [Environment variables](/v2/reference/environment/)).
 
 If infinidysk cannot write the readahead setting, it logs `FUSE readahead could not be set from this process` (older versions say `FUSE readahead stays at the kernel default`). The mount still works, but this warning does not establish whether an external service tunes it later.
 

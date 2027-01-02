@@ -24,13 +24,17 @@ Select a trace in the table to open its detail page (`/system/traces/<id>`). It 
 - **Read-ahead:** a 1-second timeline of ready and in-flight segments against your window and connection limits.
 - **Segments waterfall:** per-segment provider attempts, waits, stalls and serve times.
 
+For a [torrent file](/v2/torrents/debrid-accounts/), the page lists the requests to the debrid service under **Requests for the file**. One line says how the waiting time splits into the link, the first byte, the transfer and the rest. A long time for the link points to the API of the service. A long time for the first byte points to its file host.
+
 Download the raw trace as **JSON lines** (`.jsonl`) for your own inspection, or use **Export for a bug report** (`.ndjson`). The bug-report export keeps only the extension of each path, blanks item ids and replaces provider names. It keeps who read the file (the process or the WebDAV client).
 
 ## Support pack
 
 **Download support pack** on the System page builds a ZIP file for a bug report. You can add a short note (saved as `NOTE.txt`, up to 10,000 characters) and choose whether to include read traces. The pack holds recent log events, warnings and errors from the log files, your settings with secrets masked, system status, and optionally read traces.
 
-Passwords, API keys, provider usernames, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
+With a debrid account, it also holds the state of each account, the latest torrents with the reason of a failure, and up to 50 torrent files in trouble. It never holds a token, a link or a login of a debrid service.
+
+Passwords, API keys, debrid sign-ins and tokens, the usernames of providers and torrent logins, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
 
 ## Who is reading
 

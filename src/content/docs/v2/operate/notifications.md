@@ -40,17 +40,17 @@ If the list is read-only, check the [environment settings](/v2/reference/environ
 
 ## Choose events
 
-Import alerts show the submitted NZB name without its password, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error.
+Import alerts show the name of the torrent, or of the NZB without its password, the category and the size when available. Completed imports show the file count. Failed imports include a short reason when available. Open History for the full error.
 
-An alert shows **Unnamed NZB** when infinidysk cannot verify the original name. This includes names that might contain part of an archive password, jobs restored after a restart and jobs retried from History.
+An alert shows **Unnamed import** when infinidysk cannot verify the original name. This includes names that might contain part of an archive password, jobs restored after a restart and jobs retried from History.
 
-infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed NZB**. The alert still includes the other available details.
+infinidysk keeps up to 4,096 queued names in memory for alerts. Older jobs beyond that limit also show **Unnamed import**. The alert still includes the other available details.
 
 File alerts show the file name without its folder path. A video or subtitle can inherit its name from an NZB. When the file name matches the job folder, the alert shows **Unnamed file** unless infinidysk verified the name during import. This can hide ordinary matching names in older or migrated libraries, even if the NZB had no password.
 
 infinidysk remembers up to 4,096 verified file IDs in memory. After a restart, files that match their job folder show **Unnamed file** again. Files with unrelated names still show their names.
 
-Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
+Provider alerts show the display name from Settings > Sources > Usenet. For a custom provider, the display name defaults to its hostname.
 
 Anyone who can read the destination can see the names in its alerts. This also applies to existing destinations after an upgrade. Clear the events you want to keep private before sending alerts to a shared destination.
 
@@ -66,6 +66,17 @@ infinidysk groups completed and failed imports separately for up to 30 seconds. 
 | Provider recovered | Yes | After an outage, the provider has a live connection and its circuit breaker has closed. |
 
 An empty selection sends no events.
+
+With a [debrid account](/v2/torrents/debrid-accounts/), these events cover torrents too <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.6.0">since 2.6.0</a>:
+
+| Event | Also fires when |
+| --- | --- |
+| Import failed | A torrent fails after it was accepted. Its details in the Queue say why. A refused torrent sends nothing. |
+| Import completed | A torrent is ready. |
+| File needs action | A debrid service lost a torrent file. The first one is sent at once. More from the same hour come in one message. |
+| File recovered | A lost torrent file is back, and a read proved it. |
+| Provider unavailable | A debrid service no longer accepts the sign-in or the token, or the plan ended. A service that does not answer sends no event. |
+| Provider recovered | A debrid account worked for an hour without trouble. |
 
 ## Check delivery
 

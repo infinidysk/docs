@@ -3,6 +3,8 @@ title: Import pipeline
 description: What infinidysk 2.x checks before a job completes, and why a job fails.
 ---
 
+This page is about NZBs. For torrents, see [which files you get](/v2/torrents/add-by-hand/#which-files-you-get) and [what each state means](/v2/torrents/add-by-hand/#what-each-state-means).
+
 Before a job completes, infinidysk checks that its media can be streamed. It:
 
 1. reads the NZB, PAR2 names and archive headers (stored RAR4, RAR5 and 7z members, multipart files);
