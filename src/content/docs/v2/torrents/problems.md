@@ -63,9 +63,9 @@ These are not in the list and not counted. The reason is in the [log](/v2/operat
 
 ## Account errors
 
-The states of an account, such as **Token rejected**, are in [What the states mean](/v2/torrents/debrid-accounts/#what-the-states-mean).
+The states of an account, such as **Signed out**, are in [What the states mean](/v2/torrents/debrid-accounts/#what-the-states-mean).
 
-- **This token belongs to a different account. Add it as a new account.** Press **Add account** for this token.
+- **This is a different account at the service. Add it as a new account.** Press **Add account** and sign in there.
 - **This debrid account is already in the list.** Use the entry that is there.
 - **… file cannot be played because its … account was removed.** Press **Add the account again**.
 

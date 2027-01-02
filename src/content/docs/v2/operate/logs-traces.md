@@ -34,7 +34,7 @@ Download the raw trace as **JSON lines** (`.jsonl`) for your own inspection, or 
 
 With a debrid account, it also holds the state of each account, the latest torrents with the reason of a failure, and up to 50 torrent files in trouble. It never holds a token, a link or a login of a debrid service.
 
-Passwords, API keys, debrid tokens, the usernames of providers and torrent logins, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
+Passwords, API keys, debrid sign-ins and tokens, the usernames of providers and torrent logins, credentials in URLs and public IP addresses are removed. Paths, hostnames, release names and private addresses stay, so check it before you post it publicly.
 
 ## Who is reading
 

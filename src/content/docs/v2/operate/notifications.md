@@ -75,7 +75,7 @@ With a [debrid account](/v2/torrents/debrid-accounts/), these events cover torre
 | Import completed | A torrent is ready. |
 | File needs action | A debrid service lost a torrent file. The first one is sent at once. More from the same hour come in one message. |
 | File recovered | A lost torrent file is back, and a read proved it. |
-| Provider unavailable | A debrid service rejects the token, or the plan ended. A service that does not answer sends no event. |
+| Provider unavailable | A debrid service no longer accepts the sign-in or the token, or the plan ended. A service that does not answer sends no event. |
 | Provider recovered | A debrid account worked for an hour without trouble. |
 
 ## Check delivery

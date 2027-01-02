@@ -8,7 +8,7 @@ infinidysk backs up its SQLite database: settings, logins, providers, Arr instan
 For PostgreSQL, follow [Backups on PostgreSQL](/v2/operate/postgresql/#backups-on-postgresql). The built-in backup page covers SQLite only.
 
 :::caution[Backups hold secrets]
-A backup holds saved provider passwords, debrid API tokens, torrent login passwords, Arr API keys, repair bucket credentials and the infinidysk API key. Keep downloaded backups as safe as the server itself.
+A backup holds saved provider passwords, debrid sign-ins and API tokens, torrent login passwords, Arr API keys, repair bucket credentials and the infinidysk API key. Keep downloaded backups as safe as the server itself.
 :::
 
 ## Repairs in a backup

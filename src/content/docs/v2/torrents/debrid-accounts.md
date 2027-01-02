@@ -21,18 +21,28 @@ Players never contact the service. All data goes through infinidysk, so your ser
 
 1. Open Settings > Sources > Debrid and press **Add account**.
 2. Pick the **Service**.
-3. Get the **API token** from your account page at the service. The link below the field opens it: [TorBox](https://torbox.app/settings) or [Real-Debrid](https://real-debrid.com/apitoken).
-4. Paste the token and press **Test connection**. It should say **The token works**. Without a paid plan, the test fails and says so.
-5. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
+3. Press **Sign in with TorBox** or **Sign in with Real-Debrid**. infinidysk shows a code.
+4. Press **Open TorBox** or **Open Real-Debrid**, sign in there and confirm the code. You can also open the page on another device and type the code.
+5. Go back to infinidysk. After a few seconds it says **Signed in** and **The account works**. Without a paid plan, it says so here.
+6. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
 
 The account shows **Connected** and its plan. It also shows when the plan ends, if the service says so.
+
+### Paste a token instead
+
+You can paste the **API token** of your account in place of signing in. Get it from [TorBox](https://torbox.app/settings) or [Real-Debrid](https://real-debrid.com/apitoken), and press **Test connection**.
+
+### What infinidysk gets
+
+- **Real-Debrid:** signing in gives infinidysk its own access to your torrents and links. It renews that access by itself. To end it, take the permission back in your Real-Debrid account. Your private token stays the same.
+- **TorBox:** signing in gives infinidysk your normal API key. To end it, reset the key in your TorBox settings. Every other app that uses the key then has to sign in again too.
+
+When infinidysk starts while the sign-in of Real-Debrid is down, files of that account cannot be played until it answers.
 
 If your accounts come from environment variables, you cannot change them here. See [Debrid accounts](/v2/reference/environment/#debrid-accounts-debrid).
 
 :::caution
-The token gives full access to your account at the service. Do not share it. infinidysk never shows or logs it, but [database backups](/v2/operate/backups/) contain it.
-
-Real-Debrid advises against its private token in public apps. Enter it only in an infinidysk that you run yourself.
+A sign-in or a token gives access to your account at the service. infinidysk never shows or logs it, but [database backups](/v2/operate/backups/) contain it. Do not share them.
 :::
 
 You can add up to 16 accounts. Each one must be a different account at the service. To use an account from Sonarr or Radarr, go on with [Use torrents with Sonarr and Radarr](/v2/torrents/sonarr-radarr/).
@@ -45,10 +55,10 @@ You can add up to 16 accounts. Each one must be a different account at the servi
 | **Not confirmed yet** | The service has not answered yet. Files of this account cannot be played until it does. | Wait, or press **Reconnect**. infinidysk also tries again by itself. |
 | **Allowance used up** | An allowance, the traffic or all download slots are used up, or the service starts no new downloads for now. New torrents may have to wait. Files that already play may go on, and others may fail. | Wait. The account shows when infinidysk tries again. The account may need longer than that. |
 | **No access** | The plan ended, the service locked the account, or it does not allow the address of your server. Files cannot be played. | Check the account and the plan at the service. Then press **Reconnect**. |
-| **Token rejected** | The service does not accept the token any more. Files cannot be played. | Create a new token at the service. Press **Enter new token**. |
+| **Signed out** | The service no longer accepts the sign-in or the token. Files cannot be played. | Press **Sign in again**. |
 | **Disabled** | You disabled the account. | Turn on **Enabled** in the account. |
 
-When an account is disabled, its token is rejected or its plan ended, torrents that were accepted before wait. New ones are refused.
+When an account is disabled or signed out, or its plan ended, torrents that were accepted before wait. New ones are refused.
 
 ## Plan limits
 
@@ -85,7 +95,7 @@ To bring the files back, add the same account again. infinidysk knows it from be
 
 ## Change the token or the account
 
-**A new token for the same account:** open the account, enter the new token and save. The files go on working. A file that plays at that moment can stop. Start it again.
+**A new sign-in or token for the same account:** open the account, sign in again or enter the new token, and save. The files go on working. A file that plays at that moment can stop. Start it again.
 
 **A different account:** add it as a new account. You cannot use its token in an existing one. Files of the old account do not move to the new one.
 
