@@ -22,7 +22,7 @@ Players never contact the service. All data goes through infinidysk, so your ser
 1. Open Settings > Sources > Debrid and press **Add account**.
 2. Pick the **Service**.
 3. Press **Sign in with TorBox** or **Sign in with Real-Debrid**. infinidysk shows a code.
-4. Press **Open TorBox** or **Open Real-Debrid**, sign in there and confirm the code. You can also open the page on another device and type the code.
+4. Press **Open TorBox** or **Open Real-Debrid**, sign in there and confirm the code. You can also open the page on another device and type the code. Real-Debrid also asks for a name: enter `infinidysk`, so that you recognize it later.
 5. Go back to infinidysk. After a few seconds it says **Signed in** and **The account works**. Without a paid plan, it says so here.
 6. Give the account a **Name**, for example `TorBox`. Then press **Add account**.
 
@@ -34,7 +34,7 @@ You can paste the **API token** of your account in place of signing in. Get it f
 
 ### What infinidysk gets
 
-- **Real-Debrid:** signing in gives infinidysk its own access to your torrents and links. It renews that access by itself. To end it, remove the entry on the [devices page](https://real-debrid.com/devices) of Real-Debrid. The access ends at once, and your private token stays the same.
+- **Real-Debrid:** signing in gives infinidysk its own access to your torrents and links. It renews that access by itself. To end it, open [My Devices](https://real-debrid.com/devices) at Real-Debrid and remove the entry with the name you gave it. The application is called **Opensource App** there, like every other open-source program. The access ends at once, and your private token stays the same.
 - **TorBox:** signing in gives infinidysk your normal API key. To end it, reset the key in your TorBox settings. Every other app that uses the key then has to sign in again too.
 
 When infinidysk starts while the sign-in of Real-Debrid is down, files of that account cannot be played until it answers.
