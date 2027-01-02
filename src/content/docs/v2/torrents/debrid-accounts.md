@@ -101,7 +101,7 @@ To bring the files back, add the same account again. infinidysk knows it from be
 
 ## Usage
 
-Open an account to see its **Usage**: the data **Received from the service**, the data **Used** by players and checks, and the number of requests. These numbers start at zero again when infinidysk restarts or the token changes. The Stats page shows the traffic for the time you choose, under **Debrid accounts**.
+Open an account to see its **Usage**: the data **Received from the service**, the data **Used** by players and checks, and the number of requests. These numbers start at zero again when infinidysk restarts or the token changes. The Stats page shows the traffic for the time you choose, under **Debrid accounts**. The chart on the Overview page shows when it happened.
 
 Media server scans count too. See [A media server reads files nobody plays](/v2/help/troubleshooting/#a-media-server-reads-files-nobody-plays).
 

@@ -69,12 +69,13 @@ Labels are bounded: paths, release names, filenames, client addresses and articl
 | Metric | Type | Labels | Description |
 |--------|------|--------|-------------|
 | `infinidysk_debrid_account_ready` | gauge | `account`, `service` | `1` while the account serves files. A disabled account is `0`. |
-| `infinidysk_debrid_received_bytes_total` | counter | `account`, `service` | Bytes received from the service. |
+| `infinidysk_debrid_received_bytes_total` | counter | `account`, `service`, `workload` (`stream`, `queue`, `health`) | Bytes received from the service, for playback, imports and checks. |
 | `infinidysk_debrid_served_bytes_total` | counter | `account`, `service` | Bytes given to players and checks. |
 | `infinidysk_debrid_unused_bytes_total` | counter | `account`, `service` | Bytes received and then not needed, for example after a seek. |
 | `infinidysk_debrid_requests_total` | counter | `account`, `service`, `kind` (`api`, `file`) | Requests to the API of the service and to its file hosts. |
 | `infinidysk_debrid_waits_total` | counter | `account`, `service` | Reads that had to wait for bytes. Short waits are normal. |
 | `infinidysk_debrid_wait_seconds_total` | counter | `account`, `service` | Time that reads waited for bytes. |
+| `infinidysk_debrid_failed_reads_total` | counter | `account`, `service` | Reads that failed after every retry, for a player, an import or a check. |
 | `infinidysk_debrid_open_reads` | gauge | `account`, `service` | Files of the account being read right now. |
 | `infinidysk_debrid_files` | gauge | `account`, `service`, `state` (`available`, `unchecked`, `unknown`, `unavailable`, `returned`, `read_failed`, `suspected`, `missing`) | Files of the account by their [state on the Health page](/v2/torrents/health/#what-health-shows). `missing` is **Lost** there. |
 | `infinidysk_torrent_jobs` | gauge | `state` (`submitted`, `adding`, `resolving`, `downloading`, `verifying`, `publishing`, `failed`) | Unfinished torrents, and failed ones in the history. Refused torrents are not counted. |

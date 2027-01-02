@@ -10,8 +10,8 @@ The web UI runs on port 3000 by default (change it with [`INFINIDYSK_LISTEN`](/v
 The Overview page gives a live operational summary:
 
 - **Needs attention** appears at the top only when something needs action (broken files, stuck Arr downloads, truncated Arr queues, circuit-broken or paused providers, paused queue, unmounted FUSE, or overdue backups).
-- **Right now** shows active reads, live throughput, requests per second, article memory usage and fetch errors, with a per-file table showing delivery (`FUSE` or `WebDAV`), client, provider split, read progress, first-byte time and stalls.
-- **History** lets you inspect `1 h`, `24 h`, `7 d`, `30 d` or `All` activity across Playback, Imports, Health checks and Errors, plus sparkline tiles and expandable **Recent reads**.
+- **Right now** shows active reads, live throughput, requests per second, article memory usage and fetch errors, with a per-file table showing delivery (`FUSE` or `WebDAV`), client, provider split, read progress, first-byte time and stalls. With a [debrid account](/v2/torrents/debrid-accounts/) it also shows how fast data comes from there.
+- **History** lets you inspect `1 h`, `24 h`, `7 d`, `30 d` or `All` activity across Playback, Imports, Health checks and Errors, plus sparkline tiles and expandable **Recent reads**. Usenet and debrid accounts share the chart: solid bars came from Usenet, lined ones from debrid. Click **Usenet** or **Debrid** in the legend to hide one of them.
 
 ## Queue
 
