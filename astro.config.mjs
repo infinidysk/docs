@@ -29,7 +29,7 @@ const v2Sidebar = [
 			{ label: 'Run on Kubernetes with Helm', slug: 'v2/install/kubernetes' },
 			{ label: 'Unattended deployment', slug: 'v2/install/unattended' },
 			{ label: 'Run from a Linux archive', slug: 'v2/install/linux-archive' },
-			{ label: 'Providers', slug: 'v2/install/providers' },
+			{ label: 'Usenet providers', slug: 'v2/install/providers' },
 			{ label: 'Choose an import strategy', slug: 'v2/install/import-strategy' },
 			{ label: 'Which path goes where', slug: 'v2/install/paths' },
 			{ label: 'Connect Arr instances', slug: 'v2/install/connect-arr' },

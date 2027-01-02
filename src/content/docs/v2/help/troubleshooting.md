@@ -73,7 +73,7 @@ These steps rule out one part at a time, from your provider to the player.
 
 1. **Play the file without your media server.** Press **Play** on it in Explorer. The [playback tester](/v2/operate/ui/#playback-tester) uses neither the media server nor the mount, and it warns when your browser cannot play the format. If the file plays well there, go to step 5.
 2. **Check whether it is only this file.** Open its details in Explorer and press **Check availability**. When articles are missing, see [Health checks and repair](/v2/how-it-works/health/). For a torrent file, press **Check access** instead; see [A file does not play](/v2/torrents/problems/#a-file-does-not-play).
-3. **Check your providers.** Under Settings > Sources > Providers, none should show [Login rejected or Paused](#provider-shows-login-rejected-or-paused). Run the [speed test](/v2/install/providers/#speed-test) for each one. If you use a [download speed limit](/v2/operate/performance/#download-speed-limit), check that it is not too low.
+3. **Check your providers.** Under Settings > Sources > Usenet, none should show [Login rejected or Paused](#provider-shows-login-rejected-or-paused). Run the [speed test](/v2/install/providers/#speed-test) for each one. If you use a [download speed limit](/v2/operate/performance/#download-speed-limit), check that it is not too low.
 4. **Check the performance preset.** The preset **Max playback** reads further ahead, for high-bitrate files or several streams at once. It needs more memory. See [Presets](/v2/operate/performance/#presets).
 5. **Check the mount.** Look in the log for a warning about [readahead](#warning-fuse-readahead-stays-at-the-kernel-default) or [background limits](#warning-fuse-background-limits-are-not-the-configured-ones). Both can slow playback.
 6. **Check the reverse proxy,** if players reach infinidysk through one. Turn off response buffering and raise the timeouts. See [Reverse proxy](/v2/operate/reverse-proxy/#streaming-live-updates-and-uploads).
@@ -108,7 +108,7 @@ The Arr says the path does not exist, the folder is not writable, or access is d
 
 ### Provider shows Login rejected or Paused
 
-- **Login rejected:** the provider refused your username or password (or your subscription expired). infinidysk stops retrying automatically so it does not lock your account. Fix the credentials under Settings > Sources > Providers and press **Retry login**.
+- **Login rejected:** the provider refused your username or password (or your subscription expired). infinidysk stops retrying automatically so it does not lock your account. Fix the credentials under Settings > Sources > Usenet and press **Retry login**.
 - **Paused:** the provider's circuit breaker opened after repeated connection failures or timeouts. infinidysk tries again automatically once the cooldown ends. If you use a [SOCKS5 proxy](/v2/install/providers/#provider-proxy), check the proxy status first; proxy failures wait for the proxy without blaming the provider.
 
 ## Sign-in

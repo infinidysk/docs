@@ -34,7 +34,7 @@ The fields of a provider, an Arr instance or a notification are not separate res
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| Provider proxy<br/>`network.provider_proxy` | Off | Settings > Sources > Providers. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
+| Provider proxy<br/>`network.provider_proxy` | Off | Settings > Sources > Usenet. One SOCKS5 proxy for every Usenet provider connection. See [Provider proxy](/v2/install/providers/#provider-proxy). <a class="since" href="https://github.com/infinidysk/infinidysk/releases/tag/v2.1.0">since 2.1.0</a> |
 | Debrid accounts<br/>`debrid.accounts` | None | Settings > Sources > Debrid. TorBox and Real-Debrid accounts; see [Connect a debrid account](/v2/torrents/debrid-accounts/). |
 
 ### Delivery

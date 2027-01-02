@@ -50,7 +50,7 @@ File alerts show the file name without its folder path. A video or subtitle can 
 
 infinidysk remembers up to 4,096 verified file IDs in memory. After a restart, files that match their job folder show **Unnamed file** again. Files with unrelated names still show their names.
 
-Provider alerts show the display name from Providers. For a custom provider, the display name defaults to its hostname.
+Provider alerts show the display name from Settings > Sources > Usenet. For a custom provider, the display name defaults to its hostname.
 
 Anyone who can read the destination can see the names in its alerts. This also applies to existing destinations after an upgrade. Clear the events you want to keep private before sending alerts to a shared destination.
 
