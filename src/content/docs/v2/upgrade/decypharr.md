@@ -98,10 +98,10 @@ Keep the original `strm.secret`, `strm.path`, `strm.enabled`, `app_url` and `url
 
 ## 4. Verify playback and finish the switch
 
-1. Create the admin account and review the import report on **System**. Check providers, categories, WebDAV credentials and any URL prefix. Update the [SABnzbd connection](/v2/install/connect-arr/) in each Arr with the new address and API key.
+1. Create the admin account and review the import report on **System**. Check providers, categories, WebDAV credentials and any URL prefix. If you use Usenet, update the [SABnzbd connection](/v2/install/connect-arr/) in each Arr with the new address and API key.
 2. For torrents, open Settings > Sources > Debrid and check that each account shows **Connected**. Then open Settings > Automation > Download client, open each torrent login, pick the **Debrid account** if it is empty, and choose [what the service may do](/v2/torrents/sonarr-radarr/#3-choose-what-the-service-may-do). Every Arr needs [a login of its own](/v2/torrents/sonarr-radarr/#2-make-one-login-for-each-arr). In each Arr, change the qBittorrent client to [these values](/v2/torrents/sonarr-radarr/#4-add-the-download-client-in-the-arr).
 3. Add all [library folders](/v2/operate/library-folders/) in settings. The background scan rewrites matching symlinks to `.ids` links. It recognizes old `nzbs/` links under the Decypharr mount. The new mount keeps its own `/nzbs`.
-4. Check the scan progress and any skipped links. Play one file from Usenet and one from each debrid account, seek within a stored archive, verify an existing Arr item and test one new grab. If some files stay with Decypharr, wait for the rewrite to finish, then restart Decypharr for those files only and test their links too.
+4. Check the scan progress and any skipped links. Play one file from each source that you use: Usenet and every debrid account. With Usenet, also seek within a stored archive. Verify an existing Arr item and test one new grab. If some files stay with Decypharr, wait for the rewrite to finish, then restart Decypharr for those files only and test their links too.
 5. Remove `INFINIDYSK_IMPORT_FROM` and the read-only `/source` volume from Compose. Keep the backup, library volumes and mount settings. Recreate the service with `docker compose up -d infinidysk`. Resume automation and trash removal only after checking the library. For a trial, leave automation paused.
 
 :::caution[Rollback has a deadline]

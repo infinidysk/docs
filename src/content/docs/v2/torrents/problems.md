@@ -119,7 +119,7 @@ A season pack that still waits for a file can show a warning too. Then wait.
 
 1. Open the file in **Explorer**. A message at the top says when the account is the reason.
 2. Press **Check access**.
-3. If the check works, the service delivers the file. The cause is then the player, the mount or the network. Follow [Playback buffers or stops](/v2/help/troubleshooting/#playback-buffers-or-stops).
+3. If the check works, the service delivers the parts that it read. When more than 8 MB of the file failed before, press it again until all of them are checked. After that the cause is the player, the mount or the network. Follow [Playback buffers or stops](/v2/help/troubleshooting/#playback-buffers-or-stops).
 4. If the check fails, read the state. [What Health shows](/v2/torrents/health/#what-health-shows) says what to do.
 
 ## Still stuck?

@@ -21,6 +21,8 @@ The database keeps references to archived PAR2 indexes and recovery packets. Kee
 
 A backup does not contain the STRM files that infinidysk writes for the Arrs. A finished download that no Arr has imported yet then points to a folder that does not exist. Let your Arrs import everything first, or copy the STRM folder as well.
 
+A backup does not contain your library folders either. The symlinks and STRM files in them are your library, so copy them too if they are on the old disk.
+
 ## Back up every night
 
 The **Back up database** job writes a backup. Turn on **Run daily** to run it in the [maintenance window](/v2/operate/maintenance/#the-window), or press **Run now**. It is off by default.
