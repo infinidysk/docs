@@ -34,7 +34,7 @@ You can paste the **API token** of your account in place of signing in. Get it f
 
 ### What infinidysk gets
 
-- **Real-Debrid:** signing in gives infinidysk its own access to your torrents and links. It renews that access by itself. To end it, take the permission back in your Real-Debrid account. Your private token stays the same.
+- **Real-Debrid:** signing in gives infinidysk its own access to your torrents and links. It renews that access by itself. To end it, remove the entry on the [devices page](https://real-debrid.com/devices) of Real-Debrid. The access ends at once, and your private token stays the same.
 - **TorBox:** signing in gives infinidysk your normal API key. To end it, reset the key in your TorBox settings. Every other app that uses the key then has to sign in again too.
 
 When infinidysk starts while the sign-in of Real-Debrid is down, files of that account cannot be played until it answers.
